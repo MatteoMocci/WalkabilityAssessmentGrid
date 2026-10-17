@@ -1,0 +1,134 @@
+2026-10-16 03:58:23  INFO   late_deit_base_cls3  run=late_deit_base_cls3 view=late device=cuda points=4410 with images=4410
+2026-10-16 03:58:23  INFO   late_deit_base_cls3  [fold 0] train=3375 val=503 (fold 1) test=532
+2026-10-16 03:58:24  INFO   late_deit_base_cls3  [fold 0] late fusion: street encoder from results/cls_grid/street_deit_base_cls3/fold_0_best.pt
+2026-10-16 03:58:25  INFO   late_deit_base_cls3  [fold 0] late fusion: aerial encoder from results/cls_grid/aerial_deit_base_cls3/fold_0_best.pt
+2026-10-16 03:58:25  INFO   late_deit_base_cls3  [fold 0] view=late backbone=deit_base weights=trained results/cls_grid/street_deit_base_cls3 + results/cls_grid/aerial_deit_base_cls3
+2026-10-16 03:58:25  INFO   late_deit_base_cls3  [fold 0] phase=fusion_head trainable params=788,483 lr=0.001
+2026-10-16 03:59:16  INFO   late_deit_base_cls3  [fold 0] fusion_head epoch 1/20 train_loss=0.6209 val_loss=1.0706 val_qwk=0.5560 val_f1=0.6155 lr=1.00e-03 * (50s)
+2026-10-16 03:59:59  INFO   late_deit_base_cls3  [fold 0] fusion_head epoch 2/20 train_loss=0.4812 val_loss=1.0120 val_qwk=0.5171 val_f1=0.6065 lr=1.00e-03 * (43s)
+2026-10-16 04:00:42  INFO   late_deit_base_cls3  [fold 0] fusion_head epoch 3/20 train_loss=0.4154 val_loss=1.0663 val_qwk=0.5038 val_f1=0.5785 lr=1.00e-03 (43s)
+2026-10-16 04:01:25  INFO   late_deit_base_cls3  [fold 0] fusion_head epoch 4/20 train_loss=0.3494 val_loss=1.1659 val_qwk=0.5358 val_f1=0.6279 lr=1.00e-03 (43s)
+2026-10-16 04:02:08  INFO   late_deit_base_cls3  [fold 0] fusion_head epoch 5/20 train_loss=0.3176 val_loss=1.2735 val_qwk=0.5241 val_f1=0.6061 lr=1.00e-03 (43s)
+2026-10-16 04:02:52  INFO   late_deit_base_cls3  [fold 0] fusion_head epoch 6/20 train_loss=0.2752 val_loss=1.4280 val_qwk=0.5247 val_f1=0.5986 lr=1.00e-03 (43s)
+2026-10-16 04:03:35  INFO   late_deit_base_cls3  [fold 0] fusion_head epoch 7/20 train_loss=0.2525 val_loss=1.3950 val_qwk=0.4975 val_f1=0.5946 lr=1.00e-03 (43s)
+2026-10-16 04:03:35  INFO   late_deit_base_cls3  [fold 0] fusion_head: early stop after 7 epochs, best so far epoch 2 (fusion_head) val_loss=1.0120 val_qwk=0.5171
+2026-10-16 04:03:43  INFO   late_deit_base_cls3  [fold 0] test accuracy=0.5169 f1=0.5101 qwk=0.4073 mean_absolute_error=0.5226 one_off_accuracy=0.9605 majority_accuracy=0.4868
+2026-10-16 04:03:43  INFO   late_deit_base_cls3  [fold 1] train=3443 val=464 (fold 2) test=503
+2026-10-16 04:03:44  INFO   late_deit_base_cls3  [fold 1] late fusion: street encoder from results/cls_grid/street_deit_base_cls3/fold_1_best.pt
+2026-10-16 04:03:45  INFO   late_deit_base_cls3  [fold 1] late fusion: aerial encoder from results/cls_grid/aerial_deit_base_cls3/fold_1_best.pt
+2026-10-16 04:03:45  INFO   late_deit_base_cls3  [fold 1] view=late backbone=deit_base weights=trained results/cls_grid/street_deit_base_cls3 + results/cls_grid/aerial_deit_base_cls3
+2026-10-16 04:03:45  INFO   late_deit_base_cls3  [fold 1] phase=fusion_head trainable params=788,483 lr=0.001
+2026-10-16 04:04:30  INFO   late_deit_base_cls3  [fold 1] fusion_head epoch 1/20 train_loss=0.5799 val_loss=1.0458 val_qwk=0.4445 val_f1=0.5384 lr=1.00e-03 * (45s)
+2026-10-16 04:05:14  INFO   late_deit_base_cls3  [fold 1] fusion_head epoch 2/20 train_loss=0.4466 val_loss=1.1209 val_qwk=0.3962 val_f1=0.5034 lr=1.00e-03 (44s)
+2026-10-16 04:05:58  INFO   late_deit_base_cls3  [fold 1] fusion_head epoch 3/20 train_loss=0.3768 val_loss=1.3425 val_qwk=0.4106 val_f1=0.5257 lr=1.00e-03 (44s)
+2026-10-16 04:06:42  INFO   late_deit_base_cls3  [fold 1] fusion_head epoch 4/20 train_loss=0.3383 val_loss=1.3650 val_qwk=0.4077 val_f1=0.5219 lr=1.00e-03 (44s)
+2026-10-16 04:07:26  INFO   late_deit_base_cls3  [fold 1] fusion_head epoch 5/20 train_loss=0.3023 val_loss=1.3798 val_qwk=0.4294 val_f1=0.5325 lr=1.00e-03 (44s)
+2026-10-16 04:08:09  INFO   late_deit_base_cls3  [fold 1] fusion_head epoch 6/20 train_loss=0.2727 val_loss=1.5802 val_qwk=0.4323 val_f1=0.5247 lr=1.00e-03 (44s)
+2026-10-16 04:08:09  INFO   late_deit_base_cls3  [fold 1] fusion_head: early stop after 6 epochs, best so far epoch 1 (fusion_head) val_loss=1.0458 val_qwk=0.4445
+2026-10-16 04:08:17  INFO   late_deit_base_cls3  [fold 1] test accuracy=0.6223 f1=0.6256 qwk=0.5835 mean_absolute_error=0.3956 one_off_accuracy=0.9821 majority_accuracy=0.4672
+2026-10-16 04:08:17  INFO   late_deit_base_cls3  [fold 2] train=3462 val=484 (fold 3) test=464
+2026-10-16 04:08:18  INFO   late_deit_base_cls3  [fold 2] late fusion: street encoder from results/cls_grid/street_deit_base_cls3/fold_2_best.pt
+2026-10-16 04:08:19  INFO   late_deit_base_cls3  [fold 2] late fusion: aerial encoder from results/cls_grid/aerial_deit_base_cls3/fold_2_best.pt
+2026-10-16 04:08:19  INFO   late_deit_base_cls3  [fold 2] view=late backbone=deit_base weights=trained results/cls_grid/street_deit_base_cls3 + results/cls_grid/aerial_deit_base_cls3
+2026-10-16 04:08:19  INFO   late_deit_base_cls3  [fold 2] phase=fusion_head trainable params=788,483 lr=0.001
+2026-10-16 04:09:05  INFO   late_deit_base_cls3  [fold 2] fusion_head epoch 1/20 train_loss=0.6041 val_loss=1.3753 val_qwk=0.3251 val_f1=0.4467 lr=1.00e-03 * (46s)
+2026-10-16 04:09:49  INFO   late_deit_base_cls3  [fold 2] fusion_head epoch 2/20 train_loss=0.4726 val_loss=1.2413 val_qwk=0.3625 val_f1=0.4938 lr=1.00e-03 * (44s)
+2026-10-16 04:10:33  INFO   late_deit_base_cls3  [fold 2] fusion_head epoch 3/20 train_loss=0.4022 val_loss=1.3103 val_qwk=0.3563 val_f1=0.5128 lr=1.00e-03 (44s)
+2026-10-16 04:11:18  INFO   late_deit_base_cls3  [fold 2] fusion_head epoch 4/20 train_loss=0.3517 val_loss=1.4037 val_qwk=0.3729 val_f1=0.4925 lr=1.00e-03 (44s)
+2026-10-16 04:12:02  INFO   late_deit_base_cls3  [fold 2] fusion_head epoch 5/20 train_loss=0.3094 val_loss=1.8706 val_qwk=0.4106 val_f1=0.4912 lr=1.00e-03 (44s)
+2026-10-16 04:12:46  INFO   late_deit_base_cls3  [fold 2] fusion_head epoch 6/20 train_loss=0.2802 val_loss=1.5820 val_qwk=0.4352 val_f1=0.5304 lr=1.00e-03 (44s)
+2026-10-16 04:13:30  INFO   late_deit_base_cls3  [fold 2] fusion_head epoch 7/20 train_loss=0.2616 val_loss=1.6413 val_qwk=0.3860 val_f1=0.4941 lr=1.00e-03 (44s)
+2026-10-16 04:13:30  INFO   late_deit_base_cls3  [fold 2] fusion_head: early stop after 7 epochs, best so far epoch 2 (fusion_head) val_loss=1.2413 val_qwk=0.3625
+2026-10-16 04:13:38  INFO   late_deit_base_cls3  [fold 2] test accuracy=0.5474 f1=0.5043 qwk=0.3867 mean_absolute_error=0.4871 one_off_accuracy=0.9655 majority_accuracy=0.5431
+2026-10-16 04:13:38  INFO   late_deit_base_cls3  [fold 3] train=3489 val=437 (fold 4) test=484
+2026-10-16 04:13:39  INFO   late_deit_base_cls3  [fold 3] late fusion: street encoder from results/cls_grid/street_deit_base_cls3/fold_3_best.pt
+2026-10-16 04:13:39  INFO   late_deit_base_cls3  [fold 3] late fusion: aerial encoder from results/cls_grid/aerial_deit_base_cls3/fold_3_best.pt
+2026-10-16 04:13:39  INFO   late_deit_base_cls3  [fold 3] view=late backbone=deit_base weights=trained results/cls_grid/street_deit_base_cls3 + results/cls_grid/aerial_deit_base_cls3
+2026-10-16 04:13:40  INFO   late_deit_base_cls3  [fold 3] phase=fusion_head trainable params=788,483 lr=0.001
+2026-10-16 04:14:25  INFO   late_deit_base_cls3  [fold 3] fusion_head epoch 1/20 train_loss=0.5973 val_loss=1.0813 val_qwk=0.4584 val_f1=0.5450 lr=1.00e-03 * (45s)
+2026-10-16 04:15:09  INFO   late_deit_base_cls3  [fold 3] fusion_head epoch 2/20 train_loss=0.4567 val_loss=1.1473 val_qwk=0.4964 val_f1=0.5496 lr=1.00e-03 (44s)
+2026-10-16 04:15:53  INFO   late_deit_base_cls3  [fold 3] fusion_head epoch 3/20 train_loss=0.3909 val_loss=1.2018 val_qwk=0.4913 val_f1=0.5447 lr=1.00e-03 (44s)
+2026-10-16 04:16:37  INFO   late_deit_base_cls3  [fold 3] fusion_head epoch 4/20 train_loss=0.3357 val_loss=1.2621 val_qwk=0.5237 val_f1=0.5720 lr=1.00e-03 (44s)
+2026-10-16 04:17:21  INFO   late_deit_base_cls3  [fold 3] fusion_head epoch 5/20 train_loss=0.2944 val_loss=1.3904 val_qwk=0.5184 val_f1=0.5705 lr=1.00e-03 (44s)
+2026-10-16 04:18:05  INFO   late_deit_base_cls3  [fold 3] fusion_head epoch 6/20 train_loss=0.2552 val_loss=1.5895 val_qwk=0.4812 val_f1=0.5641 lr=1.00e-03 (44s)
+2026-10-16 04:18:05  INFO   late_deit_base_cls3  [fold 3] fusion_head: early stop after 6 epochs, best so far epoch 1 (fusion_head) val_loss=1.0813 val_qwk=0.4584
+2026-10-16 04:18:13  INFO   late_deit_base_cls3  [fold 3] test accuracy=0.5992 f1=0.5203 qwk=0.4385 mean_absolute_error=0.4091 one_off_accuracy=0.9917 majority_accuracy=0.5310
+2026-10-16 04:18:13  INFO   late_deit_base_cls3  [fold 4] train=3545 val=428 (fold 5) test=437
+2026-10-16 04:18:14  INFO   late_deit_base_cls3  [fold 4] late fusion: street encoder from results/cls_grid/street_deit_base_cls3/fold_4_best.pt
+2026-10-16 04:18:14  INFO   late_deit_base_cls3  [fold 4] late fusion: aerial encoder from results/cls_grid/aerial_deit_base_cls3/fold_4_best.pt
+2026-10-16 04:18:14  INFO   late_deit_base_cls3  [fold 4] view=late backbone=deit_base weights=trained results/cls_grid/street_deit_base_cls3 + results/cls_grid/aerial_deit_base_cls3
+2026-10-16 04:18:14  INFO   late_deit_base_cls3  [fold 4] phase=fusion_head trainable params=788,483 lr=0.001
+2026-10-16 04:19:01  INFO   late_deit_base_cls3  [fold 4] fusion_head epoch 1/20 train_loss=0.6313 val_loss=1.1118 val_qwk=0.5125 val_f1=0.5602 lr=1.00e-03 * (47s)
+2026-10-16 04:19:46  INFO   late_deit_base_cls3  [fold 4] fusion_head epoch 2/20 train_loss=0.5006 val_loss=1.1921 val_qwk=0.5037 val_f1=0.5489 lr=1.00e-03 (45s)
+2026-10-16 04:20:30  INFO   late_deit_base_cls3  [fold 4] fusion_head epoch 3/20 train_loss=0.4261 val_loss=1.4097 val_qwk=0.5133 val_f1=0.5617 lr=1.00e-03 (45s)
+2026-10-16 04:21:15  INFO   late_deit_base_cls3  [fold 4] fusion_head epoch 4/20 train_loss=0.3757 val_loss=1.4902 val_qwk=0.4812 val_f1=0.5321 lr=1.00e-03 (45s)
+2026-10-16 04:22:00  INFO   late_deit_base_cls3  [fold 4] fusion_head epoch 5/20 train_loss=0.3339 val_loss=1.6152 val_qwk=0.4928 val_f1=0.5299 lr=1.00e-03 (44s)
+2026-10-16 04:22:44  INFO   late_deit_base_cls3  [fold 4] fusion_head epoch 6/20 train_loss=0.3006 val_loss=1.6571 val_qwk=0.4389 val_f1=0.5138 lr=1.00e-03 (45s)
+2026-10-16 04:22:44  INFO   late_deit_base_cls3  [fold 4] fusion_head: early stop after 6 epochs, best so far epoch 1 (fusion_head) val_loss=1.1118 val_qwk=0.5125
+2026-10-16 04:22:52  INFO   late_deit_base_cls3  [fold 4] test accuracy=0.6339 f1=0.6134 qwk=0.5475 mean_absolute_error=0.3799 one_off_accuracy=0.9863 majority_accuracy=0.5011
+2026-10-16 04:22:52  INFO   late_deit_base_cls3  [fold 5] train=3620 val=362 (fold 6) test=428
+2026-10-16 04:22:53  INFO   late_deit_base_cls3  [fold 5] late fusion: street encoder from results/cls_grid/street_deit_base_cls3/fold_5_best.pt
+2026-10-16 04:22:54  INFO   late_deit_base_cls3  [fold 5] late fusion: aerial encoder from results/cls_grid/aerial_deit_base_cls3/fold_5_best.pt
+2026-10-16 04:22:54  INFO   late_deit_base_cls3  [fold 5] view=late backbone=deit_base weights=trained results/cls_grid/street_deit_base_cls3 + results/cls_grid/aerial_deit_base_cls3
+2026-10-16 04:22:54  INFO   late_deit_base_cls3  [fold 5] phase=fusion_head trainable params=788,483 lr=0.001
+2026-10-16 04:23:41  INFO   late_deit_base_cls3  [fold 5] fusion_head epoch 1/20 train_loss=0.5939 val_loss=1.2629 val_qwk=0.3224 val_f1=0.4460 lr=1.00e-03 * (47s)
+2026-10-16 04:24:26  INFO   late_deit_base_cls3  [fold 5] fusion_head epoch 2/20 train_loss=0.4657 val_loss=1.3234 val_qwk=0.3032 val_f1=0.4262 lr=1.00e-03 (45s)
+2026-10-16 04:25:11  INFO   late_deit_base_cls3  [fold 5] fusion_head epoch 3/20 train_loss=0.4016 val_loss=1.3807 val_qwk=0.3112 val_f1=0.4449 lr=1.00e-03 (45s)
+2026-10-16 04:25:56  INFO   late_deit_base_cls3  [fold 5] fusion_head epoch 4/20 train_loss=0.3629 val_loss=1.4709 val_qwk=0.2916 val_f1=0.4223 lr=1.00e-03 (45s)
+2026-10-16 04:26:42  INFO   late_deit_base_cls3  [fold 5] fusion_head epoch 5/20 train_loss=0.3272 val_loss=1.6813 val_qwk=0.2770 val_f1=0.4236 lr=1.00e-03 (45s)
+2026-10-16 04:27:27  INFO   late_deit_base_cls3  [fold 5] fusion_head epoch 6/20 train_loss=0.2915 val_loss=1.9133 val_qwk=0.1941 val_f1=0.3742 lr=1.00e-03 (45s)
+2026-10-16 04:27:27  INFO   late_deit_base_cls3  [fold 5] fusion_head: early stop after 6 epochs, best so far epoch 1 (fusion_head) val_loss=1.2629 val_qwk=0.3224
+2026-10-16 04:27:33  INFO   late_deit_base_cls3  [fold 5] test accuracy=0.5748 f1=0.5650 qwk=0.5193 mean_absolute_error=0.4322 one_off_accuracy=0.9930 majority_accuracy=0.5164
+2026-10-16 04:27:33  INFO   late_deit_base_cls3  [fold 6] train=3659 val=389 (fold 7) test=362
+2026-10-16 04:27:34  INFO   late_deit_base_cls3  [fold 6] late fusion: street encoder from results/cls_grid/street_deit_base_cls3/fold_6_best.pt
+2026-10-16 04:27:35  INFO   late_deit_base_cls3  [fold 6] late fusion: aerial encoder from results/cls_grid/aerial_deit_base_cls3/fold_6_best.pt
+2026-10-16 04:27:35  INFO   late_deit_base_cls3  [fold 6] view=late backbone=deit_base weights=trained results/cls_grid/street_deit_base_cls3 + results/cls_grid/aerial_deit_base_cls3
+2026-10-16 04:27:35  INFO   late_deit_base_cls3  [fold 6] phase=fusion_head trainable params=788,483 lr=0.001
+2026-10-16 04:28:24  INFO   late_deit_base_cls3  [fold 6] fusion_head epoch 1/20 train_loss=0.5866 val_loss=1.1282 val_qwk=0.4321 val_f1=0.5198 lr=1.00e-03 * (48s)
+2026-10-16 04:29:09  INFO   late_deit_base_cls3  [fold 6] fusion_head epoch 2/20 train_loss=0.4613 val_loss=1.1506 val_qwk=0.4237 val_f1=0.5179 lr=1.00e-03 (46s)
+2026-10-16 04:29:55  INFO   late_deit_base_cls3  [fold 6] fusion_head epoch 3/20 train_loss=0.3934 val_loss=1.5514 val_qwk=0.2900 val_f1=0.4337 lr=1.00e-03 (45s)
+2026-10-16 04:30:41  INFO   late_deit_base_cls3  [fold 6] fusion_head epoch 4/20 train_loss=0.3509 val_loss=1.4087 val_qwk=0.3915 val_f1=0.5172 lr=1.00e-03 (46s)
+2026-10-16 04:31:27  INFO   late_deit_base_cls3  [fold 6] fusion_head epoch 5/20 train_loss=0.3022 val_loss=1.4565 val_qwk=0.4519 val_f1=0.5568 lr=1.00e-03 (46s)
+2026-10-16 04:32:12  INFO   late_deit_base_cls3  [fold 6] fusion_head epoch 6/20 train_loss=0.2740 val_loss=1.4930 val_qwk=0.3920 val_f1=0.5171 lr=1.00e-03 (46s)
+2026-10-16 04:32:12  INFO   late_deit_base_cls3  [fold 6] fusion_head: early stop after 6 epochs, best so far epoch 1 (fusion_head) val_loss=1.1282 val_qwk=0.4321
+2026-10-16 04:32:19  INFO   late_deit_base_cls3  [fold 6] test accuracy=0.5912 f1=0.5172 qwk=0.3928 mean_absolute_error=0.4254 one_off_accuracy=0.9834 majority_accuracy=0.5276
+2026-10-16 04:32:19  INFO   late_deit_base_cls3  [fold 7] train=3635 val=386 (fold 8) test=389
+2026-10-16 04:32:20  INFO   late_deit_base_cls3  [fold 7] late fusion: street encoder from results/cls_grid/street_deit_base_cls3/fold_7_best.pt
+2026-10-16 04:32:21  INFO   late_deit_base_cls3  [fold 7] late fusion: aerial encoder from results/cls_grid/aerial_deit_base_cls3/fold_7_best.pt
+2026-10-16 04:32:21  INFO   late_deit_base_cls3  [fold 7] view=late backbone=deit_base weights=trained results/cls_grid/street_deit_base_cls3 + results/cls_grid/aerial_deit_base_cls3
+2026-10-16 04:32:21  INFO   late_deit_base_cls3  [fold 7] phase=fusion_head trainable params=788,483 lr=0.001
+2026-10-16 04:33:08  INFO   late_deit_base_cls3  [fold 7] fusion_head epoch 1/20 train_loss=0.6597 val_loss=0.9880 val_qwk=0.4377 val_f1=0.5283 lr=1.00e-03 * (47s)
+2026-10-16 04:33:53  INFO   late_deit_base_cls3  [fold 7] fusion_head epoch 2/20 train_loss=0.5497 val_loss=1.0978 val_qwk=0.3770 val_f1=0.4945 lr=1.00e-03 (46s)
+2026-10-16 04:34:39  INFO   late_deit_base_cls3  [fold 7] fusion_head epoch 3/20 train_loss=0.4784 val_loss=1.2623 val_qwk=0.4490 val_f1=0.5450 lr=1.00e-03 (45s)
+2026-10-16 04:35:24  INFO   late_deit_base_cls3  [fold 7] fusion_head epoch 4/20 train_loss=0.4385 val_loss=1.3008 val_qwk=0.3841 val_f1=0.4810 lr=1.00e-03 (46s)
+2026-10-16 04:36:10  INFO   late_deit_base_cls3  [fold 7] fusion_head epoch 5/20 train_loss=0.3845 val_loss=1.5828 val_qwk=0.4017 val_f1=0.4983 lr=1.00e-03 (45s)
+2026-10-16 04:36:55  INFO   late_deit_base_cls3  [fold 7] fusion_head epoch 6/20 train_loss=0.3582 val_loss=1.2285 val_qwk=0.4490 val_f1=0.5241 lr=1.00e-03 (46s)
+2026-10-16 04:36:55  INFO   late_deit_base_cls3  [fold 7] fusion_head: early stop after 6 epochs, best so far epoch 1 (fusion_head) val_loss=0.9880 val_qwk=0.4377
+2026-10-16 04:37:02  INFO   late_deit_base_cls3  [fold 7] test accuracy=0.5835 f1=0.5112 qwk=0.4026 mean_absolute_error=0.4293 one_off_accuracy=0.9871 majority_accuracy=0.5141
+2026-10-16 04:37:02  INFO   late_deit_base_cls3  [fold 8] train=3599 val=425 (fold 9) test=386
+2026-10-16 04:37:03  INFO   late_deit_base_cls3  [fold 8] late fusion: street encoder from results/cls_grid/street_deit_base_cls3/fold_8_best.pt
+2026-10-16 04:37:04  INFO   late_deit_base_cls3  [fold 8] late fusion: aerial encoder from results/cls_grid/aerial_deit_base_cls3/fold_8_best.pt
+2026-10-16 04:37:04  INFO   late_deit_base_cls3  [fold 8] view=late backbone=deit_base weights=trained results/cls_grid/street_deit_base_cls3 + results/cls_grid/aerial_deit_base_cls3
+2026-10-16 04:37:04  INFO   late_deit_base_cls3  [fold 8] phase=fusion_head trainable params=788,483 lr=0.001
+2026-10-16 04:37:51  INFO   late_deit_base_cls3  [fold 8] fusion_head epoch 1/20 train_loss=0.6157 val_loss=1.2601 val_qwk=0.4151 val_f1=0.5082 lr=1.00e-03 * (47s)
+2026-10-16 04:38:37  INFO   late_deit_base_cls3  [fold 8] fusion_head epoch 2/20 train_loss=0.4805 val_loss=1.3037 val_qwk=0.4014 val_f1=0.5217 lr=1.00e-03 (45s)
+2026-10-16 04:39:22  INFO   late_deit_base_cls3  [fold 8] fusion_head epoch 3/20 train_loss=0.4139 val_loss=1.5345 val_qwk=0.2895 val_f1=0.4419 lr=1.00e-03 (45s)
+2026-10-16 04:40:07  INFO   late_deit_base_cls3  [fold 8] fusion_head epoch 4/20 train_loss=0.3602 val_loss=1.6040 val_qwk=0.2973 val_f1=0.4552 lr=1.00e-03 (45s)
+2026-10-16 04:40:52  INFO   late_deit_base_cls3  [fold 8] fusion_head epoch 5/20 train_loss=0.3358 val_loss=1.7073 val_qwk=0.3492 val_f1=0.4965 lr=1.00e-03 (45s)
+2026-10-16 04:41:38  INFO   late_deit_base_cls3  [fold 8] fusion_head epoch 6/20 train_loss=0.2985 val_loss=1.6853 val_qwk=0.3737 val_f1=0.5112 lr=1.00e-03 (45s)
+2026-10-16 04:41:38  INFO   late_deit_base_cls3  [fold 8] fusion_head: early stop after 6 epochs, best so far epoch 1 (fusion_head) val_loss=1.2601 val_qwk=0.4151
+2026-10-16 04:41:44  INFO   late_deit_base_cls3  [fold 8] test accuracy=0.5492 f1=0.5430 qwk=0.4904 mean_absolute_error=0.4793 one_off_accuracy=0.9715 majority_accuracy=0.5337
+2026-10-16 04:41:45  INFO   late_deit_base_cls3  [fold 9] train=3453 val=532 (fold 0) test=425
+2026-10-16 04:41:46  INFO   late_deit_base_cls3  [fold 9] late fusion: street encoder from results/cls_grid/street_deit_base_cls3/fold_9_best.pt
+2026-10-16 04:41:46  INFO   late_deit_base_cls3  [fold 9] late fusion: aerial encoder from results/cls_grid/aerial_deit_base_cls3/fold_9_best.pt
+2026-10-16 04:41:46  INFO   late_deit_base_cls3  [fold 9] view=late backbone=deit_base weights=trained results/cls_grid/street_deit_base_cls3 + results/cls_grid/aerial_deit_base_cls3
+2026-10-16 04:41:46  INFO   late_deit_base_cls3  [fold 9] phase=fusion_head trainable params=788,483 lr=0.001
+2026-10-16 04:42:32  INFO   late_deit_base_cls3  [fold 9] fusion_head epoch 1/20 train_loss=0.5759 val_loss=1.1477 val_qwk=0.4430 val_f1=0.5356 lr=1.00e-03 * (46s)
+2026-10-16 04:43:16  INFO   late_deit_base_cls3  [fold 9] fusion_head epoch 2/20 train_loss=0.4380 val_loss=1.2786 val_qwk=0.4080 val_f1=0.5183 lr=1.00e-03 (44s)
+2026-10-16 04:44:01  INFO   late_deit_base_cls3  [fold 9] fusion_head epoch 3/20 train_loss=0.3643 val_loss=1.3703 val_qwk=0.4441 val_f1=0.5353 lr=1.00e-03 (44s)
+2026-10-16 04:44:45  INFO   late_deit_base_cls3  [fold 9] fusion_head epoch 4/20 train_loss=0.3280 val_loss=1.4387 val_qwk=0.4412 val_f1=0.5112 lr=1.00e-03 (44s)
+2026-10-16 04:45:29  INFO   late_deit_base_cls3  [fold 9] fusion_head epoch 5/20 train_loss=0.2861 val_loss=1.5459 val_qwk=0.4124 val_f1=0.5148 lr=1.00e-03 (44s)
+2026-10-16 04:46:14  INFO   late_deit_base_cls3  [fold 9] fusion_head epoch 6/20 train_loss=0.2568 val_loss=1.5361 val_qwk=0.4340 val_f1=0.5171 lr=1.00e-03 (44s)
+2026-10-16 04:46:14  INFO   late_deit_base_cls3  [fold 9] fusion_head: early stop after 6 epochs, best so far epoch 1 (fusion_head) val_loss=1.1477 val_qwk=0.4430
+2026-10-16 04:46:21  INFO   late_deit_base_cls3  [fold 9] test accuracy=0.5435 f1=0.5006 qwk=0.3922 mean_absolute_error=0.4800 one_off_accuracy=0.9765 majority_accuracy=0.5012
+2026-10-16 04:46:22  INFO   late_deit_base_cls3  [summary] 10 folds -> results/cls_grid/late_deit_base_cls3/summary.csv

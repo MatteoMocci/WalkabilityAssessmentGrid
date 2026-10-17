@@ -1,0 +1,115 @@
+2026-10-16 13:29:36  INFO   dual_alexnet_cls3  run=dual_alexnet_cls3 view=dual device=cuda points=4410 with images=4410
+2026-10-16 13:29:36  INFO   dual_alexnet_cls3  [fold 0] train=3375 val=503 (fold 1) test=532
+2026-10-16 13:29:37  INFO   dual_alexnet_cls3  [fold 0] view=dual backbone=alexnet weights=torchvision IMAGENET1K
+2026-10-16 13:29:37  INFO   dual_alexnet_cls3  [fold 0] phase=full trainable params=126,398,035 lr=0.001
+2026-10-16 13:30:18  INFO   dual_alexnet_cls3  [fold 0] full epoch 1/20 train_loss=0.8772 val_loss=0.8315 val_qwk=0.5597 val_f1=0.6147 lr=1.00e-03 * (42s)
+2026-10-16 13:31:00  INFO   dual_alexnet_cls3  [fold 0] full epoch 2/20 train_loss=0.8036 val_loss=0.8367 val_qwk=0.5360 val_f1=0.6029 lr=1.00e-03 (41s)
+2026-10-16 13:31:41  INFO   dual_alexnet_cls3  [fold 0] full epoch 3/20 train_loss=0.7367 val_loss=0.8854 val_qwk=0.5231 val_f1=0.5774 lr=1.00e-03 (41s)
+2026-10-16 13:32:22  INFO   dual_alexnet_cls3  [fold 0] full epoch 4/20 train_loss=0.6492 val_loss=0.9589 val_qwk=0.5301 val_f1=0.6232 lr=1.00e-03 (41s)
+2026-10-16 13:33:04  INFO   dual_alexnet_cls3  [fold 0] full epoch 5/20 train_loss=0.5556 val_loss=1.0343 val_qwk=0.5201 val_f1=0.5689 lr=1.00e-03 (41s)
+2026-10-16 13:33:45  INFO   dual_alexnet_cls3  [fold 0] full epoch 6/20 train_loss=0.4493 val_loss=1.2538 val_qwk=0.4988 val_f1=0.5611 lr=1.00e-03 (41s)
+2026-10-16 13:33:45  INFO   dual_alexnet_cls3  [fold 0] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.8315 val_qwk=0.5597
+2026-10-16 13:33:49  INFO   dual_alexnet_cls3  [fold 0] test accuracy=0.5395 f1=0.4918 qwk=0.4120 mean_absolute_error=0.4624 one_off_accuracy=0.9981 majority_accuracy=0.4868
+2026-10-16 13:33:50  INFO   dual_alexnet_cls3  [fold 1] train=3443 val=464 (fold 2) test=503
+2026-10-16 13:33:50  INFO   dual_alexnet_cls3  [fold 1] view=dual backbone=alexnet weights=torchvision IMAGENET1K
+2026-10-16 13:33:50  INFO   dual_alexnet_cls3  [fold 1] phase=full trainable params=126,398,035 lr=0.001
+2026-10-16 13:34:33  INFO   dual_alexnet_cls3  [fold 1] full epoch 1/20 train_loss=0.8783 val_loss=0.8429 val_qwk=0.4349 val_f1=0.5284 lr=1.00e-03 * (43s)
+2026-10-16 13:35:15  INFO   dual_alexnet_cls3  [fold 1] full epoch 2/20 train_loss=0.8066 val_loss=0.8659 val_qwk=0.4653 val_f1=0.5530 lr=1.00e-03 (42s)
+2026-10-16 13:35:57  INFO   dual_alexnet_cls3  [fold 1] full epoch 3/20 train_loss=0.7439 val_loss=0.8852 val_qwk=0.4277 val_f1=0.5567 lr=1.00e-03 (42s)
+2026-10-16 13:36:39  INFO   dual_alexnet_cls3  [fold 1] full epoch 4/20 train_loss=0.6597 val_loss=0.9194 val_qwk=0.4224 val_f1=0.5474 lr=1.00e-03 (42s)
+2026-10-16 13:37:21  INFO   dual_alexnet_cls3  [fold 1] full epoch 5/20 train_loss=0.5509 val_loss=1.0225 val_qwk=0.4093 val_f1=0.5419 lr=1.00e-03 (42s)
+2026-10-16 13:38:03  INFO   dual_alexnet_cls3  [fold 1] full epoch 6/20 train_loss=0.4554 val_loss=1.1288 val_qwk=0.4321 val_f1=0.5464 lr=1.00e-03 (42s)
+2026-10-16 13:38:03  INFO   dual_alexnet_cls3  [fold 1] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.8429 val_qwk=0.4349
+2026-10-16 13:38:07  INFO   dual_alexnet_cls3  [fold 1] test accuracy=0.6461 f1=0.6407 qwk=0.5986 mean_absolute_error=0.3678 one_off_accuracy=0.9861 majority_accuracy=0.4672
+2026-10-16 13:38:07  INFO   dual_alexnet_cls3  [fold 2] train=3462 val=484 (fold 3) test=464
+2026-10-16 13:38:08  INFO   dual_alexnet_cls3  [fold 2] view=dual backbone=alexnet weights=torchvision IMAGENET1K
+2026-10-16 13:38:08  INFO   dual_alexnet_cls3  [fold 2] phase=full trainable params=126,398,035 lr=0.001
+2026-10-16 13:38:51  INFO   dual_alexnet_cls3  [fold 2] full epoch 1/20 train_loss=0.8700 val_loss=0.9127 val_qwk=0.4333 val_f1=0.5405 lr=1.00e-03 * (43s)
+2026-10-16 13:39:33  INFO   dual_alexnet_cls3  [fold 2] full epoch 2/20 train_loss=0.7957 val_loss=0.9292 val_qwk=0.4208 val_f1=0.5007 lr=1.00e-03 (42s)
+2026-10-16 13:40:16  INFO   dual_alexnet_cls3  [fold 2] full epoch 3/20 train_loss=0.7325 val_loss=0.9218 val_qwk=0.3912 val_f1=0.5323 lr=1.00e-03 (42s)
+2026-10-16 13:40:58  INFO   dual_alexnet_cls3  [fold 2] full epoch 4/20 train_loss=0.6480 val_loss=1.0246 val_qwk=0.3549 val_f1=0.4795 lr=1.00e-03 (42s)
+2026-10-16 13:41:40  INFO   dual_alexnet_cls3  [fold 2] full epoch 5/20 train_loss=0.5576 val_loss=1.0987 val_qwk=0.4436 val_f1=0.5372 lr=1.00e-03 (42s)
+2026-10-16 13:42:23  INFO   dual_alexnet_cls3  [fold 2] full epoch 6/20 train_loss=0.4571 val_loss=1.2558 val_qwk=0.3638 val_f1=0.5008 lr=1.00e-03 (43s)
+2026-10-16 13:42:23  INFO   dual_alexnet_cls3  [fold 2] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.9127 val_qwk=0.4333
+2026-10-16 13:42:27  INFO   dual_alexnet_cls3  [fold 2] test accuracy=0.5776 f1=0.5650 qwk=0.4821 mean_absolute_error=0.4483 one_off_accuracy=0.9741 majority_accuracy=0.5431
+2026-10-16 13:42:27  INFO   dual_alexnet_cls3  [fold 3] train=3489 val=437 (fold 4) test=484
+2026-10-16 13:42:28  INFO   dual_alexnet_cls3  [fold 3] view=dual backbone=alexnet weights=torchvision IMAGENET1K
+2026-10-16 13:42:28  INFO   dual_alexnet_cls3  [fold 3] phase=full trainable params=126,398,035 lr=0.001
+2026-10-16 13:43:11  INFO   dual_alexnet_cls3  [fold 3] full epoch 1/20 train_loss=0.8671 val_loss=0.8295 val_qwk=0.4748 val_f1=0.5433 lr=1.00e-03 * (43s)
+2026-10-16 13:43:53  INFO   dual_alexnet_cls3  [fold 3] full epoch 2/20 train_loss=0.7987 val_loss=0.8286 val_qwk=0.5912 val_f1=0.6161 lr=1.00e-03 * (42s)
+2026-10-16 13:44:36  INFO   dual_alexnet_cls3  [fold 3] full epoch 3/20 train_loss=0.7402 val_loss=0.8449 val_qwk=0.5210 val_f1=0.5721 lr=1.00e-03 (43s)
+2026-10-16 13:45:18  INFO   dual_alexnet_cls3  [fold 3] full epoch 4/20 train_loss=0.6649 val_loss=0.9876 val_qwk=0.4068 val_f1=0.5001 lr=1.00e-03 (43s)
+2026-10-16 13:46:01  INFO   dual_alexnet_cls3  [fold 3] full epoch 5/20 train_loss=0.5630 val_loss=1.1368 val_qwk=0.4307 val_f1=0.4996 lr=1.00e-03 (42s)
+2026-10-16 13:46:43  INFO   dual_alexnet_cls3  [fold 3] full epoch 6/20 train_loss=0.4584 val_loss=1.1018 val_qwk=0.4645 val_f1=0.5446 lr=1.00e-03 (42s)
+2026-10-16 13:47:25  INFO   dual_alexnet_cls3  [fold 3] full epoch 7/20 train_loss=0.3816 val_loss=1.2426 val_qwk=0.4903 val_f1=0.5653 lr=1.00e-03 (42s)
+2026-10-16 13:47:25  INFO   dual_alexnet_cls3  [fold 3] full: early stop after 7 epochs, best so far epoch 2 (full) val_loss=0.8286 val_qwk=0.5912
+2026-10-16 13:47:29  INFO   dual_alexnet_cls3  [fold 3] test accuracy=0.5620 f1=0.5471 qwk=0.4300 mean_absolute_error=0.4711 one_off_accuracy=0.9669 majority_accuracy=0.5310
+2026-10-16 13:47:30  INFO   dual_alexnet_cls3  [fold 4] train=3545 val=428 (fold 5) test=437
+2026-10-16 13:47:30  INFO   dual_alexnet_cls3  [fold 4] view=dual backbone=alexnet weights=torchvision IMAGENET1K
+2026-10-16 13:47:30  INFO   dual_alexnet_cls3  [fold 4] phase=full trainable params=126,398,035 lr=0.001
+2026-10-16 13:48:14  INFO   dual_alexnet_cls3  [fold 4] full epoch 1/20 train_loss=0.8764 val_loss=0.8474 val_qwk=0.5148 val_f1=0.5682 lr=1.00e-03 * (44s)
+2026-10-16 13:48:57  INFO   dual_alexnet_cls3  [fold 4] full epoch 2/20 train_loss=0.8086 val_loss=0.8852 val_qwk=0.4294 val_f1=0.4886 lr=1.00e-03 (43s)
+2026-10-16 13:49:40  INFO   dual_alexnet_cls3  [fold 4] full epoch 3/20 train_loss=0.7456 val_loss=0.8936 val_qwk=0.5246 val_f1=0.5596 lr=1.00e-03 (43s)
+2026-10-16 13:50:22  INFO   dual_alexnet_cls3  [fold 4] full epoch 4/20 train_loss=0.6614 val_loss=1.0518 val_qwk=0.3791 val_f1=0.4808 lr=1.00e-03 (43s)
+2026-10-16 13:51:05  INFO   dual_alexnet_cls3  [fold 4] full epoch 5/20 train_loss=0.5628 val_loss=1.1853 val_qwk=0.4272 val_f1=0.5148 lr=1.00e-03 (43s)
+2026-10-16 13:51:48  INFO   dual_alexnet_cls3  [fold 4] full epoch 6/20 train_loss=0.4646 val_loss=1.2392 val_qwk=0.4428 val_f1=0.4905 lr=1.00e-03 (43s)
+2026-10-16 13:51:48  INFO   dual_alexnet_cls3  [fold 4] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.8474 val_qwk=0.5148
+2026-10-16 13:51:52  INFO   dual_alexnet_cls3  [fold 4] test accuracy=0.5973 f1=0.5657 qwk=0.5069 mean_absolute_error=0.4119 one_off_accuracy=0.9908 majority_accuracy=0.5011
+2026-10-16 13:51:53  INFO   dual_alexnet_cls3  [fold 5] train=3620 val=362 (fold 6) test=428
+2026-10-16 13:51:53  INFO   dual_alexnet_cls3  [fold 5] view=dual backbone=alexnet weights=torchvision IMAGENET1K
+2026-10-16 13:51:53  INFO   dual_alexnet_cls3  [fold 5] phase=full trainable params=126,398,035 lr=0.001
+2026-10-16 13:52:38  INFO   dual_alexnet_cls3  [fold 5] full epoch 1/20 train_loss=0.8706 val_loss=0.8847 val_qwk=0.3144 val_f1=0.4351 lr=1.00e-03 * (45s)
+2026-10-16 13:53:22  INFO   dual_alexnet_cls3  [fold 5] full epoch 2/20 train_loss=0.7964 val_loss=0.9167 val_qwk=0.3797 val_f1=0.4645 lr=1.00e-03 (44s)
+2026-10-16 13:54:05  INFO   dual_alexnet_cls3  [fold 5] full epoch 3/20 train_loss=0.7228 val_loss=1.0045 val_qwk=0.3292 val_f1=0.4399 lr=1.00e-03 (44s)
+2026-10-16 13:54:49  INFO   dual_alexnet_cls3  [fold 5] full epoch 4/20 train_loss=0.6526 val_loss=1.0023 val_qwk=0.3500 val_f1=0.4716 lr=1.00e-03 (44s)
+2026-10-16 13:55:33  INFO   dual_alexnet_cls3  [fold 5] full epoch 5/20 train_loss=0.5589 val_loss=1.0827 val_qwk=0.3722 val_f1=0.4785 lr=1.00e-03 (44s)
+2026-10-16 13:56:16  INFO   dual_alexnet_cls3  [fold 5] full epoch 6/20 train_loss=0.4468 val_loss=1.3649 val_qwk=0.3016 val_f1=0.4254 lr=1.00e-03 (44s)
+2026-10-16 13:56:16  INFO   dual_alexnet_cls3  [fold 5] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.8847 val_qwk=0.3144
+2026-10-16 13:56:20  INFO   dual_alexnet_cls3  [fold 5] test accuracy=0.6005 f1=0.5510 qwk=0.4825 mean_absolute_error=0.4019 one_off_accuracy=0.9977 majority_accuracy=0.5164
+2026-10-16 13:56:20  INFO   dual_alexnet_cls3  [fold 6] train=3659 val=389 (fold 7) test=362
+2026-10-16 13:56:21  INFO   dual_alexnet_cls3  [fold 6] view=dual backbone=alexnet weights=torchvision IMAGENET1K
+2026-10-16 13:56:21  INFO   dual_alexnet_cls3  [fold 6] phase=full trainable params=126,398,035 lr=0.001
+2026-10-16 13:57:06  INFO   dual_alexnet_cls3  [fold 6] full epoch 1/20 train_loss=0.8664 val_loss=0.9101 val_qwk=0.4444 val_f1=0.5254 lr=1.00e-03 * (45s)
+2026-10-16 13:57:51  INFO   dual_alexnet_cls3  [fold 6] full epoch 2/20 train_loss=0.7931 val_loss=0.9408 val_qwk=0.3615 val_f1=0.4333 lr=1.00e-03 (45s)
+2026-10-16 13:58:35  INFO   dual_alexnet_cls3  [fold 6] full epoch 3/20 train_loss=0.7334 val_loss=0.9272 val_qwk=0.4292 val_f1=0.5284 lr=1.00e-03 (44s)
+2026-10-16 13:59:19  INFO   dual_alexnet_cls3  [fold 6] full epoch 4/20 train_loss=0.6616 val_loss=0.9214 val_qwk=0.4875 val_f1=0.5653 lr=1.00e-03 (44s)
+2026-10-16 14:00:04  INFO   dual_alexnet_cls3  [fold 6] full epoch 5/20 train_loss=0.5783 val_loss=1.1556 val_qwk=0.4321 val_f1=0.5335 lr=1.00e-03 (45s)
+2026-10-16 14:00:48  INFO   dual_alexnet_cls3  [fold 6] full epoch 6/20 train_loss=0.4817 val_loss=1.3176 val_qwk=0.4698 val_f1=0.5292 lr=1.00e-03 (44s)
+2026-10-16 14:00:48  INFO   dual_alexnet_cls3  [fold 6] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.9101 val_qwk=0.4444
+2026-10-16 14:00:52  INFO   dual_alexnet_cls3  [fold 6] test accuracy=0.5442 f1=0.4874 qwk=0.4023 mean_absolute_error=0.4696 one_off_accuracy=0.9862 majority_accuracy=0.5276
+2026-10-16 14:00:52  INFO   dual_alexnet_cls3  [fold 7] train=3635 val=386 (fold 8) test=389
+2026-10-16 14:00:52  INFO   dual_alexnet_cls3  [fold 7] view=dual backbone=alexnet weights=torchvision IMAGENET1K
+2026-10-16 14:00:52  INFO   dual_alexnet_cls3  [fold 7] phase=full trainable params=126,398,035 lr=0.001
+2026-10-16 14:01:38  INFO   dual_alexnet_cls3  [fold 7] full epoch 1/20 train_loss=0.8709 val_loss=0.9280 val_qwk=0.4349 val_f1=0.5247 lr=1.00e-03 * (45s)
+2026-10-16 14:02:22  INFO   dual_alexnet_cls3  [fold 7] full epoch 2/20 train_loss=0.7980 val_loss=0.8844 val_qwk=0.4150 val_f1=0.5128 lr=1.00e-03 * (44s)
+2026-10-16 14:03:06  INFO   dual_alexnet_cls3  [fold 7] full epoch 3/20 train_loss=0.7380 val_loss=0.9163 val_qwk=0.4119 val_f1=0.5202 lr=1.00e-03 (44s)
+2026-10-16 14:03:50  INFO   dual_alexnet_cls3  [fold 7] full epoch 4/20 train_loss=0.6680 val_loss=0.9525 val_qwk=0.4412 val_f1=0.5258 lr=1.00e-03 (44s)
+2026-10-16 14:04:34  INFO   dual_alexnet_cls3  [fold 7] full epoch 5/20 train_loss=0.5642 val_loss=1.1059 val_qwk=0.4178 val_f1=0.5038 lr=1.00e-03 (44s)
+2026-10-16 14:05:18  INFO   dual_alexnet_cls3  [fold 7] full epoch 6/20 train_loss=0.4796 val_loss=1.1226 val_qwk=0.3871 val_f1=0.5110 lr=1.00e-03 (44s)
+2026-10-16 14:06:02  INFO   dual_alexnet_cls3  [fold 7] full epoch 7/20 train_loss=0.3705 val_loss=1.5330 val_qwk=0.2802 val_f1=0.4131 lr=1.00e-03 (44s)
+2026-10-16 14:06:02  INFO   dual_alexnet_cls3  [fold 7] full: early stop after 7 epochs, best so far epoch 2 (full) val_loss=0.8844 val_qwk=0.4150
+2026-10-16 14:06:06  INFO   dual_alexnet_cls3  [fold 7] test accuracy=0.5758 f1=0.4928 qwk=0.4025 mean_absolute_error=0.4499 one_off_accuracy=0.9743 majority_accuracy=0.5141
+2026-10-16 14:06:06  INFO   dual_alexnet_cls3  [fold 8] train=3599 val=425 (fold 9) test=386
+2026-10-16 14:06:06  INFO   dual_alexnet_cls3  [fold 8] view=dual backbone=alexnet weights=torchvision IMAGENET1K
+2026-10-16 14:06:06  INFO   dual_alexnet_cls3  [fold 8] phase=full trainable params=126,398,035 lr=0.001
+2026-10-16 14:06:51  INFO   dual_alexnet_cls3  [fold 8] full epoch 1/20 train_loss=0.8608 val_loss=0.9601 val_qwk=0.4618 val_f1=0.5108 lr=1.00e-03 * (45s)
+2026-10-16 14:07:35  INFO   dual_alexnet_cls3  [fold 8] full epoch 2/20 train_loss=0.7894 val_loss=0.9545 val_qwk=0.4347 val_f1=0.5327 lr=1.00e-03 * (44s)
+2026-10-16 14:08:19  INFO   dual_alexnet_cls3  [fold 8] full epoch 3/20 train_loss=0.7214 val_loss=1.0159 val_qwk=0.3449 val_f1=0.4838 lr=1.00e-03 (44s)
+2026-10-16 14:09:02  INFO   dual_alexnet_cls3  [fold 8] full epoch 4/20 train_loss=0.6386 val_loss=1.0623 val_qwk=0.3757 val_f1=0.4907 lr=1.00e-03 (44s)
+2026-10-16 14:09:46  INFO   dual_alexnet_cls3  [fold 8] full epoch 5/20 train_loss=0.5533 val_loss=1.1849 val_qwk=0.3588 val_f1=0.4796 lr=1.00e-03 (43s)
+2026-10-16 14:10:29  INFO   dual_alexnet_cls3  [fold 8] full epoch 6/20 train_loss=0.4428 val_loss=1.2632 val_qwk=0.3077 val_f1=0.4684 lr=1.00e-03 (43s)
+2026-10-16 14:11:13  INFO   dual_alexnet_cls3  [fold 8] full epoch 7/20 train_loss=0.3579 val_loss=1.5986 val_qwk=0.3441 val_f1=0.4735 lr=1.00e-03 (44s)
+2026-10-16 14:11:13  INFO   dual_alexnet_cls3  [fold 8] full: early stop after 7 epochs, best so far epoch 2 (full) val_loss=0.9545 val_qwk=0.4347
+2026-10-16 14:11:17  INFO   dual_alexnet_cls3  [fold 8] test accuracy=0.6010 f1=0.5589 qwk=0.4715 mean_absolute_error=0.4171 one_off_accuracy=0.9819 majority_accuracy=0.5337
+2026-10-16 14:11:17  INFO   dual_alexnet_cls3  [fold 9] train=3453 val=532 (fold 0) test=425
+2026-10-16 14:11:17  INFO   dual_alexnet_cls3  [fold 9] view=dual backbone=alexnet weights=torchvision IMAGENET1K
+2026-10-16 14:11:17  INFO   dual_alexnet_cls3  [fold 9] phase=full trainable params=126,398,035 lr=0.001
+2026-10-16 14:12:01  INFO   dual_alexnet_cls3  [fold 9] full epoch 1/20 train_loss=0.8642 val_loss=0.8975 val_qwk=0.5084 val_f1=0.5541 lr=1.00e-03 * (43s)
+2026-10-16 14:12:43  INFO   dual_alexnet_cls3  [fold 9] full epoch 2/20 train_loss=0.7831 val_loss=0.9480 val_qwk=0.3953 val_f1=0.4918 lr=1.00e-03 (42s)
+2026-10-16 14:13:25  INFO   dual_alexnet_cls3  [fold 9] full epoch 3/20 train_loss=0.7168 val_loss=0.9655 val_qwk=0.4017 val_f1=0.4852 lr=1.00e-03 (42s)
+2026-10-16 14:14:08  INFO   dual_alexnet_cls3  [fold 9] full epoch 4/20 train_loss=0.6394 val_loss=1.0100 val_qwk=0.4093 val_f1=0.4876 lr=1.00e-03 (42s)
+2026-10-16 14:14:50  INFO   dual_alexnet_cls3  [fold 9] full epoch 5/20 train_loss=0.5471 val_loss=1.1030 val_qwk=0.3828 val_f1=0.4681 lr=1.00e-03 (42s)
+2026-10-16 14:15:32  INFO   dual_alexnet_cls3  [fold 9] full epoch 6/20 train_loss=0.4430 val_loss=1.2332 val_qwk=0.3604 val_f1=0.4672 lr=1.00e-03 (42s)
+2026-10-16 14:15:32  INFO   dual_alexnet_cls3  [fold 9] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.8975 val_qwk=0.5084
+2026-10-16 14:15:37  INFO   dual_alexnet_cls3  [fold 9] test accuracy=0.5341 f1=0.5109 qwk=0.4138 mean_absolute_error=0.5082 one_off_accuracy=0.9576 majority_accuracy=0.5012
+2026-10-16 14:15:37  INFO   dual_alexnet_cls3  [summary] 10 folds -> results/cls_grid/dual_alexnet_cls3/summary.csv

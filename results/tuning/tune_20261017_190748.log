@@ -1,0 +1,3 @@
+2026-10-17 19:07:48  tuning start: 15 configurations + baseline, tuning folds [0, 3, 6], report folds [1, 2, 4, 5, 7, 8, 9], extra args: 
+2026-10-17 19:07:48  ranking written: results/tuning/ranking.md
+2026-10-17 19:07:48  tuning finished: results/tuning/ranking.md, results/tuning/comparison.md

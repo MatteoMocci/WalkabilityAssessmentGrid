@@ -1,0 +1,114 @@
+2026-10-15 23:37:58  INFO   street_alexnet_cls3  run=street_alexnet_cls3 view=street device=cuda points=4410 with images=4410
+2026-10-15 23:37:58  INFO   street_alexnet_cls3  [fold 0] train=3375 val=503 (fold 1) test=532
+2026-10-15 23:37:59  INFO   street_alexnet_cls3  [fold 0] view=street backbone=alexnet weights=torchvision IMAGENET1K
+2026-10-15 23:37:59  INFO   street_alexnet_cls3  [fold 0] phase=full trainable params=61,113,131 lr=0.001
+2026-10-15 23:38:34  INFO   street_alexnet_cls3  [fold 0] full epoch 1/20 train_loss=0.8905 val_loss=0.8276 val_qwk=0.5897 val_f1=0.6407 lr=1.00e-03 * (35s)
+2026-10-15 23:39:08  INFO   street_alexnet_cls3  [fold 0] full epoch 2/20 train_loss=0.8051 val_loss=0.8372 val_qwk=0.5554 val_f1=0.6226 lr=1.00e-03 (34s)
+2026-10-15 23:39:43  INFO   street_alexnet_cls3  [fold 0] full epoch 3/20 train_loss=0.7408 val_loss=0.9653 val_qwk=0.4469 val_f1=0.4967 lr=1.00e-03 (34s)
+2026-10-15 23:40:17  INFO   street_alexnet_cls3  [fold 0] full epoch 4/20 train_loss=0.6565 val_loss=0.9525 val_qwk=0.5726 val_f1=0.6149 lr=1.00e-03 (34s)
+2026-10-15 23:40:52  INFO   street_alexnet_cls3  [fold 0] full epoch 5/20 train_loss=0.5642 val_loss=1.1298 val_qwk=0.5019 val_f1=0.5556 lr=1.00e-03 (34s)
+2026-10-15 23:41:26  INFO   street_alexnet_cls3  [fold 0] full epoch 6/20 train_loss=0.4551 val_loss=1.2145 val_qwk=0.4293 val_f1=0.5096 lr=1.00e-03 (35s)
+2026-10-15 23:41:26  INFO   street_alexnet_cls3  [fold 0] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.8276 val_qwk=0.5897
+2026-10-15 23:41:30  INFO   street_alexnet_cls3  [fold 0] test accuracy=0.5282 f1=0.5115 qwk=0.4282 mean_absolute_error=0.4906 one_off_accuracy=0.9812 majority_accuracy=0.4868
+2026-10-15 23:41:30  INFO   street_alexnet_cls3  [fold 1] train=3443 val=464 (fold 2) test=503
+2026-10-15 23:41:30  INFO   street_alexnet_cls3  [fold 1] view=street backbone=alexnet weights=torchvision IMAGENET1K
+2026-10-15 23:41:30  INFO   street_alexnet_cls3  [fold 1] phase=full trainable params=61,113,131 lr=0.001
+2026-10-15 23:42:06  INFO   street_alexnet_cls3  [fold 1] full epoch 1/20 train_loss=0.8824 val_loss=0.8680 val_qwk=0.3698 val_f1=0.5062 lr=1.00e-03 * (36s)
+2026-10-15 23:42:41  INFO   street_alexnet_cls3  [fold 1] full epoch 2/20 train_loss=0.7994 val_loss=0.9005 val_qwk=0.4537 val_f1=0.5711 lr=1.00e-03 (35s)
+2026-10-15 23:43:16  INFO   street_alexnet_cls3  [fold 1] full epoch 3/20 train_loss=0.7361 val_loss=0.9182 val_qwk=0.3471 val_f1=0.4766 lr=1.00e-03 (35s)
+2026-10-15 23:43:51  INFO   street_alexnet_cls3  [fold 1] full epoch 4/20 train_loss=0.6471 val_loss=0.9492 val_qwk=0.4362 val_f1=0.5645 lr=1.00e-03 (35s)
+2026-10-15 23:44:26  INFO   street_alexnet_cls3  [fold 1] full epoch 5/20 train_loss=0.5467 val_loss=1.0772 val_qwk=0.4082 val_f1=0.5354 lr=1.00e-03 (35s)
+2026-10-15 23:45:02  INFO   street_alexnet_cls3  [fold 1] full epoch 6/20 train_loss=0.4464 val_loss=1.1210 val_qwk=0.3825 val_f1=0.5242 lr=1.00e-03 (35s)
+2026-10-15 23:45:02  INFO   street_alexnet_cls3  [fold 1] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.8680 val_qwk=0.3698
+2026-10-15 23:45:05  INFO   street_alexnet_cls3  [fold 1] test accuracy=0.6421 f1=0.6369 qwk=0.5722 mean_absolute_error=0.3777 one_off_accuracy=0.9801 majority_accuracy=0.4672
+2026-10-15 23:45:05  INFO   street_alexnet_cls3  [fold 2] train=3462 val=484 (fold 3) test=464
+2026-10-15 23:45:06  INFO   street_alexnet_cls3  [fold 2] view=street backbone=alexnet weights=torchvision IMAGENET1K
+2026-10-15 23:45:06  INFO   street_alexnet_cls3  [fold 2] phase=full trainable params=61,113,131 lr=0.001
+2026-10-15 23:45:42  INFO   street_alexnet_cls3  [fold 2] full epoch 1/20 train_loss=0.8765 val_loss=0.9278 val_qwk=0.4556 val_f1=0.5331 lr=1.00e-03 * (36s)
+2026-10-15 23:46:17  INFO   street_alexnet_cls3  [fold 2] full epoch 2/20 train_loss=0.7951 val_loss=0.9239 val_qwk=0.4218 val_f1=0.5276 lr=1.00e-03 * (35s)
+2026-10-15 23:46:52  INFO   street_alexnet_cls3  [fold 2] full epoch 3/20 train_loss=0.7219 val_loss=0.9340 val_qwk=0.3487 val_f1=0.4844 lr=1.00e-03 (35s)
+2026-10-15 23:47:27  INFO   street_alexnet_cls3  [fold 2] full epoch 4/20 train_loss=0.6378 val_loss=1.0011 val_qwk=0.3201 val_f1=0.4780 lr=1.00e-03 (35s)
+2026-10-15 23:48:03  INFO   street_alexnet_cls3  [fold 2] full epoch 5/20 train_loss=0.5442 val_loss=1.1538 val_qwk=0.3785 val_f1=0.5014 lr=1.00e-03 (35s)
+2026-10-15 23:48:38  INFO   street_alexnet_cls3  [fold 2] full epoch 6/20 train_loss=0.4421 val_loss=1.2028 val_qwk=0.3738 val_f1=0.5138 lr=1.00e-03 (35s)
+2026-10-15 23:49:13  INFO   street_alexnet_cls3  [fold 2] full epoch 7/20 train_loss=0.3612 val_loss=1.3053 val_qwk=0.3500 val_f1=0.4930 lr=1.00e-03 (35s)
+2026-10-15 23:49:13  INFO   street_alexnet_cls3  [fold 2] full: early stop after 7 epochs, best so far epoch 2 (full) val_loss=0.9239 val_qwk=0.4218
+2026-10-15 23:49:17  INFO   street_alexnet_cls3  [fold 2] test accuracy=0.5948 f1=0.5097 qwk=0.3669 mean_absolute_error=0.4310 one_off_accuracy=0.9741 majority_accuracy=0.5431
+2026-10-15 23:49:17  INFO   street_alexnet_cls3  [fold 3] train=3489 val=437 (fold 4) test=484
+2026-10-15 23:49:17  INFO   street_alexnet_cls3  [fold 3] view=street backbone=alexnet weights=torchvision IMAGENET1K
+2026-10-15 23:49:17  INFO   street_alexnet_cls3  [fold 3] phase=full trainable params=61,113,131 lr=0.001
+2026-10-15 23:49:53  INFO   street_alexnet_cls3  [fold 3] full epoch 1/20 train_loss=0.8771 val_loss=0.8549 val_qwk=0.4906 val_f1=0.5538 lr=1.00e-03 * (36s)
+2026-10-15 23:50:29  INFO   street_alexnet_cls3  [fold 3] full epoch 2/20 train_loss=0.8021 val_loss=0.8652 val_qwk=0.5298 val_f1=0.5751 lr=1.00e-03 (35s)
+2026-10-15 23:51:04  INFO   street_alexnet_cls3  [fold 3] full epoch 3/20 train_loss=0.7374 val_loss=0.8761 val_qwk=0.5621 val_f1=0.5944 lr=1.00e-03 (35s)
+2026-10-15 23:51:40  INFO   street_alexnet_cls3  [fold 3] full epoch 4/20 train_loss=0.6585 val_loss=0.9168 val_qwk=0.4791 val_f1=0.5552 lr=1.00e-03 (36s)
+2026-10-15 23:52:15  INFO   street_alexnet_cls3  [fold 3] full epoch 5/20 train_loss=0.5508 val_loss=1.1562 val_qwk=0.4835 val_f1=0.5570 lr=1.00e-03 (36s)
+2026-10-15 23:52:51  INFO   street_alexnet_cls3  [fold 3] full epoch 6/20 train_loss=0.4530 val_loss=1.1021 val_qwk=0.4659 val_f1=0.5605 lr=1.00e-03 (35s)
+2026-10-15 23:52:51  INFO   street_alexnet_cls3  [fold 3] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.8549 val_qwk=0.4906
+2026-10-15 23:52:54  INFO   street_alexnet_cls3  [fold 3] test accuracy=0.5868 f1=0.4973 qwk=0.3624 mean_absolute_error=0.4298 one_off_accuracy=0.9835 majority_accuracy=0.5310
+2026-10-15 23:52:55  INFO   street_alexnet_cls3  [fold 4] train=3545 val=428 (fold 5) test=437
+2026-10-15 23:52:55  INFO   street_alexnet_cls3  [fold 4] view=street backbone=alexnet weights=torchvision IMAGENET1K
+2026-10-15 23:52:55  INFO   street_alexnet_cls3  [fold 4] phase=full trainable params=61,113,131 lr=0.001
+2026-10-15 23:53:31  INFO   street_alexnet_cls3  [fold 4] full epoch 1/20 train_loss=0.8834 val_loss=0.8612 val_qwk=0.4954 val_f1=0.5410 lr=1.00e-03 * (37s)
+2026-10-15 23:54:07  INFO   street_alexnet_cls3  [fold 4] full epoch 2/20 train_loss=0.8060 val_loss=0.8899 val_qwk=0.4458 val_f1=0.5241 lr=1.00e-03 (36s)
+2026-10-15 23:54:43  INFO   street_alexnet_cls3  [fold 4] full epoch 3/20 train_loss=0.7478 val_loss=0.8808 val_qwk=0.5056 val_f1=0.5688 lr=1.00e-03 (36s)
+2026-10-15 23:55:19  INFO   street_alexnet_cls3  [fold 4] full epoch 4/20 train_loss=0.6633 val_loss=1.0410 val_qwk=0.4765 val_f1=0.5384 lr=1.00e-03 (36s)
+2026-10-15 23:55:55  INFO   street_alexnet_cls3  [fold 4] full epoch 5/20 train_loss=0.5653 val_loss=1.1313 val_qwk=0.4739 val_f1=0.5338 lr=1.00e-03 (36s)
+2026-10-15 23:56:31  INFO   street_alexnet_cls3  [fold 4] full epoch 6/20 train_loss=0.4562 val_loss=1.2838 val_qwk=0.4174 val_f1=0.5040 lr=1.00e-03 (36s)
+2026-10-15 23:56:31  INFO   street_alexnet_cls3  [fold 4] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.8612 val_qwk=0.4954
+2026-10-15 23:56:34  INFO   street_alexnet_cls3  [fold 4] test accuracy=0.6064 f1=0.5830 qwk=0.5130 mean_absolute_error=0.4096 one_off_accuracy=0.9840 majority_accuracy=0.5011
+2026-10-15 23:56:35  INFO   street_alexnet_cls3  [fold 5] train=3620 val=362 (fold 6) test=428
+2026-10-15 23:56:35  INFO   street_alexnet_cls3  [fold 5] view=street backbone=alexnet weights=torchvision IMAGENET1K
+2026-10-15 23:56:35  INFO   street_alexnet_cls3  [fold 5] phase=full trainable params=61,113,131 lr=0.001
+2026-10-15 23:57:13  INFO   street_alexnet_cls3  [fold 5] full epoch 1/20 train_loss=0.8771 val_loss=0.8939 val_qwk=0.3465 val_f1=0.4471 lr=1.00e-03 * (38s)
+2026-10-15 23:57:49  INFO   street_alexnet_cls3  [fold 5] full epoch 2/20 train_loss=0.7971 val_loss=0.9259 val_qwk=0.3265 val_f1=0.4232 lr=1.00e-03 (37s)
+2026-10-15 23:58:26  INFO   street_alexnet_cls3  [fold 5] full epoch 3/20 train_loss=0.7277 val_loss=1.0209 val_qwk=0.3642 val_f1=0.4660 lr=1.00e-03 (37s)
+2026-10-15 23:59:03  INFO   street_alexnet_cls3  [fold 5] full epoch 4/20 train_loss=0.6461 val_loss=1.0351 val_qwk=0.3655 val_f1=0.4775 lr=1.00e-03 (37s)
+2026-10-15 23:59:40  INFO   street_alexnet_cls3  [fold 5] full epoch 5/20 train_loss=0.5415 val_loss=1.1906 val_qwk=0.3270 val_f1=0.4538 lr=1.00e-03 (37s)
+2026-10-16 00:00:17  INFO   street_alexnet_cls3  [fold 5] full epoch 6/20 train_loss=0.4511 val_loss=1.3343 val_qwk=0.3073 val_f1=0.4498 lr=1.00e-03 (37s)
+2026-10-16 00:00:17  INFO   street_alexnet_cls3  [fold 5] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.8939 val_qwk=0.3465
+2026-10-16 00:00:20  INFO   street_alexnet_cls3  [fold 5] test accuracy=0.5958 f1=0.5606 qwk=0.5040 mean_absolute_error=0.4065 one_off_accuracy=0.9977 majority_accuracy=0.5164
+2026-10-16 00:00:20  INFO   street_alexnet_cls3  [fold 6] train=3659 val=389 (fold 7) test=362
+2026-10-16 00:00:20  INFO   street_alexnet_cls3  [fold 6] view=street backbone=alexnet weights=torchvision IMAGENET1K
+2026-10-16 00:00:20  INFO   street_alexnet_cls3  [fold 6] phase=full trainable params=61,113,131 lr=0.001
+2026-10-16 00:00:58  INFO   street_alexnet_cls3  [fold 6] full epoch 1/20 train_loss=0.8703 val_loss=0.9149 val_qwk=0.4471 val_f1=0.5447 lr=1.00e-03 * (38s)
+2026-10-16 00:01:35  INFO   street_alexnet_cls3  [fold 6] full epoch 2/20 train_loss=0.7950 val_loss=0.9331 val_qwk=0.3629 val_f1=0.4554 lr=1.00e-03 (37s)
+2026-10-16 00:02:12  INFO   street_alexnet_cls3  [fold 6] full epoch 3/20 train_loss=0.7272 val_loss=0.9272 val_qwk=0.3902 val_f1=0.5274 lr=1.00e-03 (37s)
+2026-10-16 00:02:49  INFO   street_alexnet_cls3  [fold 6] full epoch 4/20 train_loss=0.6533 val_loss=0.9575 val_qwk=0.4133 val_f1=0.5344 lr=1.00e-03 (37s)
+2026-10-16 00:03:26  INFO   street_alexnet_cls3  [fold 6] full epoch 5/20 train_loss=0.5570 val_loss=1.1758 val_qwk=0.4425 val_f1=0.5637 lr=1.00e-03 (37s)
+2026-10-16 00:04:03  INFO   street_alexnet_cls3  [fold 6] full epoch 6/20 train_loss=0.4611 val_loss=1.2260 val_qwk=0.4321 val_f1=0.5457 lr=1.00e-03 (37s)
+2026-10-16 00:04:03  INFO   street_alexnet_cls3  [fold 6] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.9149 val_qwk=0.4471
+2026-10-16 00:04:06  INFO   street_alexnet_cls3  [fold 6] test accuracy=0.5276 f1=0.4776 qwk=0.3793 mean_absolute_error=0.4890 one_off_accuracy=0.9834 majority_accuracy=0.5276
+2026-10-16 00:04:06  INFO   street_alexnet_cls3  [fold 7] train=3635 val=386 (fold 8) test=389
+2026-10-16 00:04:07  INFO   street_alexnet_cls3  [fold 7] view=street backbone=alexnet weights=torchvision IMAGENET1K
+2026-10-16 00:04:07  INFO   street_alexnet_cls3  [fold 7] phase=full trainable params=61,113,131 lr=0.001
+2026-10-16 00:04:44  INFO   street_alexnet_cls3  [fold 7] full epoch 1/20 train_loss=0.8816 val_loss=0.9397 val_qwk=0.4132 val_f1=0.5173 lr=1.00e-03 * (37s)
+2026-10-16 00:05:21  INFO   street_alexnet_cls3  [fold 7] full epoch 2/20 train_loss=0.8001 val_loss=0.8875 val_qwk=0.3846 val_f1=0.4632 lr=1.00e-03 * (37s)
+2026-10-16 00:05:58  INFO   street_alexnet_cls3  [fold 7] full epoch 3/20 train_loss=0.7356 val_loss=0.9050 val_qwk=0.3891 val_f1=0.5064 lr=1.00e-03 (37s)
+2026-10-16 00:06:35  INFO   street_alexnet_cls3  [fold 7] full epoch 4/20 train_loss=0.6626 val_loss=0.9694 val_qwk=0.4047 val_f1=0.4966 lr=1.00e-03 (37s)
+2026-10-16 00:07:12  INFO   street_alexnet_cls3  [fold 7] full epoch 5/20 train_loss=0.5595 val_loss=1.0260 val_qwk=0.3462 val_f1=0.4757 lr=1.00e-03 (37s)
+2026-10-16 00:07:49  INFO   street_alexnet_cls3  [fold 7] full epoch 6/20 train_loss=0.4660 val_loss=1.1002 val_qwk=0.3296 val_f1=0.4807 lr=1.00e-03 (37s)
+2026-10-16 00:08:26  INFO   street_alexnet_cls3  [fold 7] full epoch 7/20 train_loss=0.3604 val_loss=1.2080 val_qwk=0.3501 val_f1=0.4784 lr=1.00e-03 (37s)
+2026-10-16 00:08:26  INFO   street_alexnet_cls3  [fold 7] full: early stop after 7 epochs, best so far epoch 2 (full) val_loss=0.8875 val_qwk=0.3846
+2026-10-16 00:08:29  INFO   street_alexnet_cls3  [fold 7] test accuracy=0.6170 f1=0.5236 qwk=0.4015 mean_absolute_error=0.4139 one_off_accuracy=0.9692 majority_accuracy=0.5141
+2026-10-16 00:08:30  INFO   street_alexnet_cls3  [fold 8] train=3599 val=425 (fold 9) test=386
+2026-10-16 00:08:30  INFO   street_alexnet_cls3  [fold 8] view=street backbone=alexnet weights=torchvision IMAGENET1K
+2026-10-16 00:08:30  INFO   street_alexnet_cls3  [fold 8] phase=full trainable params=61,113,131 lr=0.001
+2026-10-16 00:09:07  INFO   street_alexnet_cls3  [fold 8] full epoch 1/20 train_loss=0.8718 val_loss=0.9412 val_qwk=0.4583 val_f1=0.5346 lr=1.00e-03 * (37s)
+2026-10-16 00:09:44  INFO   street_alexnet_cls3  [fold 8] full epoch 2/20 train_loss=0.7939 val_loss=0.9492 val_qwk=0.3953 val_f1=0.5009 lr=1.00e-03 (37s)
+2026-10-16 00:10:20  INFO   street_alexnet_cls3  [fold 8] full epoch 3/20 train_loss=0.7192 val_loss=1.0403 val_qwk=0.2776 val_f1=0.4271 lr=1.00e-03 (37s)
+2026-10-16 00:10:57  INFO   street_alexnet_cls3  [fold 8] full epoch 4/20 train_loss=0.6429 val_loss=1.0818 val_qwk=0.3527 val_f1=0.4610 lr=1.00e-03 (36s)
+2026-10-16 00:11:33  INFO   street_alexnet_cls3  [fold 8] full epoch 5/20 train_loss=0.5513 val_loss=1.1057 val_qwk=0.4020 val_f1=0.5145 lr=1.00e-03 (36s)
+2026-10-16 00:12:10  INFO   street_alexnet_cls3  [fold 8] full epoch 6/20 train_loss=0.4541 val_loss=1.1853 val_qwk=0.3880 val_f1=0.4908 lr=1.00e-03 (36s)
+2026-10-16 00:12:10  INFO   street_alexnet_cls3  [fold 8] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.9412 val_qwk=0.4583
+2026-10-16 00:12:13  INFO   street_alexnet_cls3  [fold 8] test accuracy=0.5466 f1=0.5278 qwk=0.4547 mean_absolute_error=0.4793 one_off_accuracy=0.9741 majority_accuracy=0.5337
+2026-10-16 00:12:13  INFO   street_alexnet_cls3  [fold 9] train=3453 val=532 (fold 0) test=425
+2026-10-16 00:12:14  INFO   street_alexnet_cls3  [fold 9] view=street backbone=alexnet weights=torchvision IMAGENET1K
+2026-10-16 00:12:14  INFO   street_alexnet_cls3  [fold 9] phase=full trainable params=61,113,131 lr=0.001
+2026-10-16 00:12:50  INFO   street_alexnet_cls3  [fold 9] full epoch 1/20 train_loss=0.8674 val_loss=0.9178 val_qwk=0.3859 val_f1=0.4633 lr=1.00e-03 * (36s)
+2026-10-16 00:13:25  INFO   street_alexnet_cls3  [fold 9] full epoch 2/20 train_loss=0.7835 val_loss=0.9265 val_qwk=0.4294 val_f1=0.5090 lr=1.00e-03 (35s)
+2026-10-16 00:14:01  INFO   street_alexnet_cls3  [fold 9] full epoch 3/20 train_loss=0.7195 val_loss=0.9846 val_qwk=0.4419 val_f1=0.5244 lr=1.00e-03 (35s)
+2026-10-16 00:14:36  INFO   street_alexnet_cls3  [fold 9] full epoch 4/20 train_loss=0.6291 val_loss=1.0102 val_qwk=0.4716 val_f1=0.5134 lr=1.00e-03 (35s)
+2026-10-16 00:15:11  INFO   street_alexnet_cls3  [fold 9] full epoch 5/20 train_loss=0.5452 val_loss=1.1880 val_qwk=0.3763 val_f1=0.4436 lr=1.00e-03 (36s)
+2026-10-16 00:15:47  INFO   street_alexnet_cls3  [fold 9] full epoch 6/20 train_loss=0.4293 val_loss=1.3110 val_qwk=0.3381 val_f1=0.4572 lr=1.00e-03 (35s)
+2026-10-16 00:15:47  INFO   street_alexnet_cls3  [fold 9] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.9178 val_qwk=0.3859
+2026-10-16 00:15:51  INFO   street_alexnet_cls3  [fold 9] test accuracy=0.5600 f1=0.4917 qwk=0.4092 mean_absolute_error=0.4588 one_off_accuracy=0.9812 majority_accuracy=0.5012
+2026-10-16 00:15:51  INFO   street_alexnet_cls3  [summary] 10 folds -> results/cls_grid/street_alexnet_cls3/summary.csv

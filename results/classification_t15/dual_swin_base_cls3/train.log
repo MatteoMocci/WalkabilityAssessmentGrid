@@ -1,0 +1,4 @@
+2026-10-15 16:18:27  INFO   dual_swin_base_cls3  run=dual_swin_base_cls3 view=dual device=cuda points=4410 with images=4410
+2026-10-15 16:18:27  INFO   dual_swin_base_cls3  [fold 0] train=3375 val=503 (fold 1) test=532
+2026-10-15 16:18:29  INFO   dual_swin_base_cls3  [fold 0] view=dual backbone=swin_base weights=timm/swin_base_patch4_window7_224.ms_in22k_ft_in1k
+2026-10-15 16:18:30  INFO   dual_swin_base_cls3  [fold 0] phase=full trainable params=176,587,075 lr=2e-05

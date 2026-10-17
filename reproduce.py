@@ -168,6 +168,12 @@ def main() -> int:
 
     if not args.skip_glmm:
         rscript = _resolve_rscript()
+        # the earlier study's paths and metric (glmm_walk.R now defaults to the 3-class grid)
+        os.environ.update({"GLMM_RESPONSE": "accuracy",
+                           "GLMM_INPUT_CSV": "output/metrics_by_mode_loss_fold.csv",
+                           "TABLE2_OUT_CSV": "output/table2_glmm_contrasts.csv",
+                           "FIG8_OUT_PNG": "output/figure8_forest.png",
+                           "FIG8_OUT_PDF": "output/figure8_forest.pdf"})
         _run([rscript, "glmm_walk.R"], cwd=REPO_ROOT, label="GLMM + Figure 8")
 
     print("[reproduce] Done.")

@@ -1,0 +1,192 @@
+
+Caricamento pacchetto: ‘dplyr’
+
+I seguenti oggetti sono mascherati da ‘package:stats’:
+
+    filter, lag
+
+I seguenti oggetti sono mascherati da ‘package:base’:
+
+    intersect, setdiff, setequal, union
+
+Caricamento del pacchetto richiesto: carData
+Registered S3 method overwritten by 'car':
+  method           from
+  na.action.merMod lme4
+
+Caricamento pacchetto: ‘car’
+
+Il seguente oggetto è mascherato da ‘package:dplyr’:
+
+    recode
+
+This is DHARMa 0.5.0. For overview type '?DHARMa'. For recent changes, type news(package = 'DHARMa') 
+
+Note that the default setting in simulateResiduals was changed to conditional simulations since version 0.5.0. This is likely to change residual calculations for all hierarchical (in particular random effect) models. If you want to switch back to the old package version defaults, please use the argument simulateREs = "user-specified" in simulateResiduals(). For more details, see ?simulateREsiduals.
+
+Caricamento pacchetto: ‘rstatix’
+
+Il seguente oggetto è mascherato da ‘package:stats’:
+
+    filter
+
+Welcome to emmeans.
+Caution: You lose important information if you filter this package's results.
+See '? untidy'
+Response: f1
+Using fixed effects: mode * model
+ Family: beta  ( logit )
+Formula:          y ~ mode * model + (1 | run)
+Data: df
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+   -918.4    -827.9     485.2    -970.4       214 
+
+Random effects:
+
+Conditional model:
+ Groups Name        Variance Std.Dev.
+ run    (Intercept) 0.02279  0.151   
+Number of obs: 240, groups:  run, 60
+
+Dispersion parameter for beta family ():  433 
+
+Conditional model:
+              Estimate Std. Error z value Pr(>|z|)    
+(Intercept)   0.160809   0.020468   7.857 3.95e-15 ***
+mode1        -0.194627   0.010797 -18.026  < 2e-16 ***
+mode2         0.027796   0.010812   2.571  0.01015 *  
+mode3         0.078639   0.010836   7.257 3.96e-13 ***
+model1       -0.081184   0.045758  -1.774  0.07603 .  
+model2        0.017251   0.045768   0.377  0.70623    
+model3       -0.039617   0.045762  -0.866  0.38664    
+model4        0.067510   0.045776   1.475  0.14027    
+model5        0.029861   0.045774   0.652  0.51416    
+mode1:model1  0.006171   0.024154   0.255  0.79835    
+mode2:model1 -0.008417   0.024099  -0.349  0.72688    
+mode3:model1  0.004935   0.024163   0.204  0.83815    
+mode1:model2  0.013532   0.024102   0.561  0.57448    
+mode2:model2 -0.008934   0.024208  -0.369  0.71210    
+mode3:model2  0.014972   0.024256   0.617  0.53706    
+mode1:model3  0.019230   0.024169   0.796  0.42624    
+mode2:model3  0.034836   0.024154   1.442  0.14923    
+mode3:model3 -0.038991   0.024161  -1.614  0.10657    
+mode1:model4  0.014245   0.024133   0.590  0.55502    
+mode2:model4 -0.018518   0.024229  -0.764  0.44467    
+mode3:model4  0.011937   0.024309   0.491  0.62338    
+mode1:model5 -0.063506   0.024147  -2.630  0.00854 ** 
+mode2:model5  0.023324   0.024219   0.963  0.33552    
+mode3:model5  0.004913   0.024257   0.203  0.83948    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+         term      chisq df            p
+1 (Intercept)  61.727121  1 3.945089e-15
+2        mode 338.199234  3 5.355184e-73
+3       model   5.548663  5 3.526393e-01
+4  mode:model  12.451511 15 6.445816e-01
+Wrote Table B.1 (ANOVA) to: results/cls_grid/significance/tableB1_anova_f1.csv
+             test                       statistic_name statistic    expected
+1 uniformity (KS)                                    D  0.055000          NA
+2      dispersion                     dispersion ratio  1.071008 1.000000000
+3        outliers outliers (observed / expected share)  0.000000 0.001998002
+          p n_obs n_sim
+1 0.4622013   240  1000
+2 0.2840000   240  1000
+3 1.0000000   240  1000
+Wrote DHARMa diagnostics to: results/cls_grid/significance/dharma_tests_f1.csv, results/cls_grid/significance/dharma_residuals_f1.csv and results/cls_grid/significance/dharma_plots_f1.pdf
+NOTE: Results may be misleading due to involvement in interactions
+Wrote Table 2 contrasts to: results/cls_grid/significance/table2_glmm_contrasts_f1.csv
+NOTE: Results may be misleading due to involvement in interactions
+Wrote estimated marginal means to: results/cls_grid/significance/emmeans_by_modality_f1.csv, results/cls_grid/significance/emmeans_by_modality_f1.png and results/cls_grid/significance/emmeans_by_modality_f1.pdf
+    backbone   comparison    mean_delta n_better  n
+1     Swin-B  Late fusion -0.0173915954        1 10
+2     Swin-B Dual encoder  0.0025023435        4 10
+3      ViT-B  Late fusion -0.0227799516        2 10
+4      ViT-B Dual encoder -0.0041662214        3 10
+5     DeiT-B  Late fusion -0.0122562876        2 10
+6     DeiT-B Dual encoder  0.0061551998        6 10
+7      VGG16  Late fusion -0.0177025296        3 10
+8      VGG16 Dual encoder -0.0097180952        2 10
+9  GoogLeNet  Late fusion -0.0025526301        7 10
+10 GoogLeNet Dual encoder -0.0081385092        3 10
+11   AlexNet  Late fusion -0.0165343807        1 10
+12   AlexNet Dual encoder -0.0005476961        5 10
+Wrote Figure 8 (paired fold differences) to: results/cls_grid/significance/figure8_paired_f1.csv, results/cls_grid/significance/figure8_paired_f1.png and results/cls_grid/significance/figure8_paired_f1.pdf
+Wrote supplementary forest plot to: results/cls_grid/significance/forest_fusion_vs_street_f1.png and results/cls_grid/significance/forest_fusion_vs_street_f1.pdf
+$outliers
+$outliers$detected
+[1] 20
+
+$outliers$extreme
+[1] 3
+
+$outliers$table
+# A tibble: 20 × 12
+   mode     model  fold accuracy    f1   qwk  amae recall     y run   is.outlier
+   <fct>    <fct> <dbl>    <dbl> <dbl> <dbl> <dbl>  <dbl> <dbl> <fct> <lgl>     
+ 1 aerial   alex…     6    0.464 0.410 0.234 0.662  0.403 0.410 alex… TRUE      
+ 2 combined deit…     1    0.610 0.617 0.571 0.412  0.627 0.617 deit… TRUE      
+ 3 combined deit…     4    0.629 0.616 0.560 0.410  0.608 0.616 deit… TRUE      
+ 4 combined swin…     1    0.638 0.641 0.598 0.388  0.647 0.641 swin… TRUE      
+ 5 dual     vgg16     1    0.662 0.663 0.626 0.358  0.670 0.663 vgg1… TRUE      
+ 6 dual     vit_…     1    0.648 0.652 0.609 0.373  0.667 0.652 vit_… TRUE      
+ 7 dual     vit_…     6    0.564 0.479 0.351 0.565  0.473 0.479 vit_… TRUE      
+ 8 dual     vit_…     9    0.506 0.505 0.427 0.535  0.515 0.505 vit_… TRUE      
+ 9 street   deit…     1    0.648 0.650 0.630 0.359  0.672 0.650 deit… TRUE      
+10 street   deit…     4    0.618 0.614 0.574 0.394  0.629 0.614 deit… TRUE      
+11 street   deit…     6    0.517 0.494 0.395 0.551  0.499 0.494 deit… TRUE      
+12 street   deit…     9    0.52  0.521 0.466 0.506  0.532 0.521 deit… TRUE      
+13 street   goog…     1    0.640 0.643 0.600 0.380  0.653 0.643 goog… TRUE      
+14 street   goog…     4    0.622 0.623 0.586 0.381  0.641 0.623 goog… TRUE      
+15 street   goog…     6    0.564 0.444 0.333 0.575  0.458 0.444 goog… TRUE      
+16 street   swin…     1    0.648 0.650 0.622 0.365  0.668 0.650 swin… TRUE      
+17 street   swin…     4    0.634 0.629 0.585 0.389  0.626 0.629 swin… TRUE      
+18 street   swin…     9    0.52  0.511 0.402 0.544  0.513 0.511 swin… TRUE      
+19 street   vit_…     1    0.646 0.647 0.603 0.376  0.657 0.647 vit_… TRUE      
+20 street   vit_…     6    0.555 0.486 0.362 0.555  0.473 0.486 vit_… TRUE      
+# ℹ 1 more variable: is.extreme <lgl>
+
+
+$convergence
+[1] 0
+
+$singularity
+[1] FALSE
+
+$normality
+$normality$shapiro_p
+[1] 0.6788988
+
+$normality$pass
+[1] TRUE
+
+
+$homogeneity
+$homogeneity$levene_p
+[1] 0.1363538
+
+$homogeneity$pass
+[1] TRUE
+
+
+$collinearity
+# Check for Multicollinearity
+
+Low Correlation
+
+       Term  VIF  VIF 95% CI adj. VIF Tolerance Tolerance 95% CI
+       mode 1.00 [1.00, Inf]     1.00      1.00     [0.00, 1.00]
+      model 1.00 [1.00, Inf]     1.00      1.00     [0.00, 1.00]
+ mode:model 1.00 [1.00, Inf]     1.00      1.00     [0.00, 1.00]
+
+$DHARMa
+$DHARMa$uniformity_p
+[1] 0.4622013
+
+$DHARMa$dispersion_p
+[1] 0.284
+
+$DHARMa$outliers_p
+[1] 1
+
+

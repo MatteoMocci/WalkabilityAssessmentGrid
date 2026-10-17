@@ -1,0 +1,15 @@
+metric,mean,std,n_folds
+recall_1,0.5493,0.1214,10
+recall_2,0.6689,0.1230,10
+recall_3,0.4010,0.1611,10
+accuracy,0.5762,0.0371,10
+f1,0.5411,0.0457,10
+mean_absolute_error,0.4440,0.0459,10
+one_off_accuracy,0.9798,0.0110,10
+amae,0.4899,0.0524,10
+mmae,0.6820,0.1546,10
+qwk,0.4561,0.0732,10
+majority_accuracy,0.5122,0.0234,10
+best_val_loss,1.1279,0.1006,10
+best_val_qwk,0.4345,0.0594,10
+test_loss,1.1344,0.0718,10

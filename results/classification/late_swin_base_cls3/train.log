@@ -1,0 +1,136 @@
+2026-10-14 14:29:28  INFO   late_swin_base_cls3  run=late_swin_base_cls3 view=late device=cuda points=4410 with images=4410
+2026-10-14 14:29:28  INFO   late_swin_base_cls3  [fold 0] train=3375 val=503 (fold 1) test=532
+2026-10-14 14:29:29  INFO   late_swin_base_cls3  [fold 0] late fusion: street encoder from results/classification/street_swin_base_cls3/fold_0_best.pt
+2026-10-14 14:29:30  INFO   late_swin_base_cls3  [fold 0] late fusion: aerial encoder from results/classification/aerial_swin_base_cls3/fold_0_best.pt
+2026-10-14 14:29:30  INFO   late_swin_base_cls3  [fold 0] view=late backbone=swin_base weights=trained results/classification/street_swin_base_cls3 + results/classification/aerial_swin_base_cls3
+2026-10-14 14:29:30  INFO   late_swin_base_cls3  [fold 0] phase=fusion_head trainable params=1,050,627 lr=0.001
+2026-10-14 14:32:57  INFO   late_swin_base_cls3  [fold 0] fusion_head epoch 1/20 train_loss=0.7075 val_loss=0.9079 val_qwk=0.6201 lr=1.00e-03 * (206s)
+2026-10-14 14:33:27  INFO   late_swin_base_cls3  [fold 0] fusion_head epoch 2/20 train_loss=0.6523 val_loss=0.8998 val_qwk=0.6054 lr=1.00e-03 * (30s)
+2026-10-14 14:33:56  INFO   late_swin_base_cls3  [fold 0] fusion_head epoch 3/20 train_loss=0.5955 val_loss=0.9517 val_qwk=0.5871 lr=1.00e-03 (30s)
+2026-10-14 14:34:26  INFO   late_swin_base_cls3  [fold 0] fusion_head epoch 4/20 train_loss=0.5538 val_loss=0.9631 val_qwk=0.5845 lr=1.00e-03 (30s)
+2026-10-14 14:34:56  INFO   late_swin_base_cls3  [fold 0] fusion_head epoch 5/20 train_loss=0.5159 val_loss=1.0536 val_qwk=0.5479 lr=1.00e-03 (30s)
+2026-10-14 14:35:25  INFO   late_swin_base_cls3  [fold 0] fusion_head epoch 6/20 train_loss=0.4825 val_loss=1.1128 val_qwk=0.5601 lr=1.00e-03 (30s)
+2026-10-14 14:35:56  INFO   late_swin_base_cls3  [fold 0] fusion_head epoch 7/20 train_loss=0.4463 val_loss=1.3004 val_qwk=0.5042 lr=1.00e-03 (30s)
+2026-10-14 14:35:56  INFO   late_swin_base_cls3  [fold 0] fusion_head: early stop after 7 epochs, best so far epoch 2 (fusion_head) val_loss=0.8998 val_qwk=0.6054
+2026-10-14 14:36:05  INFO   late_swin_base_cls3  [fold 0] test accuracy=0.5827 f1=0.5763 qwk=0.5450 mean_absolute_error=0.4286 one_off_accuracy=0.9887 majority_accuracy=0.4868
+2026-10-14 14:36:05  INFO   late_swin_base_cls3  [fold 1] train=3443 val=464 (fold 2) test=503
+2026-10-14 14:36:06  INFO   late_swin_base_cls3  [fold 1] late fusion: street encoder from results/classification/street_swin_base_cls3/fold_1_best.pt
+2026-10-14 14:36:07  INFO   late_swin_base_cls3  [fold 1] late fusion: aerial encoder from results/classification/aerial_swin_base_cls3/fold_1_best.pt
+2026-10-14 14:36:07  INFO   late_swin_base_cls3  [fold 1] view=late backbone=swin_base weights=trained results/classification/street_swin_base_cls3 + results/classification/aerial_swin_base_cls3
+2026-10-14 14:36:07  INFO   late_swin_base_cls3  [fold 1] phase=fusion_head trainable params=1,050,627 lr=0.001
+2026-10-14 14:36:38  INFO   late_swin_base_cls3  [fold 1] fusion_head epoch 1/20 train_loss=0.4354 val_loss=1.3383 val_qwk=0.5001 lr=1.00e-03 * (32s)
+2026-10-14 14:37:09  INFO   late_swin_base_cls3  [fold 1] fusion_head epoch 2/20 train_loss=0.3364 val_loss=1.5195 val_qwk=0.4704 lr=1.00e-03 (30s)
+2026-10-14 14:37:39  INFO   late_swin_base_cls3  [fold 1] fusion_head epoch 3/20 train_loss=0.2839 val_loss=1.5442 val_qwk=0.4267 lr=1.00e-03 (30s)
+2026-10-14 14:38:10  INFO   late_swin_base_cls3  [fold 1] fusion_head epoch 4/20 train_loss=0.2581 val_loss=1.4790 val_qwk=0.4286 lr=1.00e-03 (31s)
+2026-10-14 14:38:40  INFO   late_swin_base_cls3  [fold 1] fusion_head epoch 5/20 train_loss=0.2341 val_loss=1.7188 val_qwk=0.4167 lr=1.00e-03 (31s)
+2026-10-14 14:39:11  INFO   late_swin_base_cls3  [fold 1] fusion_head epoch 6/20 train_loss=0.2025 val_loss=1.7911 val_qwk=0.4331 lr=1.00e-03 (30s)
+2026-10-14 14:39:11  INFO   late_swin_base_cls3  [fold 1] fusion_head: early stop after 6 epochs, best so far epoch 1 (fusion_head) val_loss=1.3383 val_qwk=0.5001
+2026-10-14 14:39:20  INFO   late_swin_base_cls3  [fold 1] test accuracy=0.5626 f1=0.5577 qwk=0.5409 mean_absolute_error=0.4811 one_off_accuracy=0.9563 majority_accuracy=0.4672
+2026-10-14 14:39:20  INFO   late_swin_base_cls3  [fold 2] train=3462 val=484 (fold 3) test=464
+2026-10-14 14:39:21  INFO   late_swin_base_cls3  [fold 2] late fusion: street encoder from results/classification/street_swin_base_cls3/fold_2_best.pt
+2026-10-14 14:39:22  INFO   late_swin_base_cls3  [fold 2] late fusion: aerial encoder from results/classification/aerial_swin_base_cls3/fold_2_best.pt
+2026-10-14 14:39:22  INFO   late_swin_base_cls3  [fold 2] view=late backbone=swin_base weights=trained results/classification/street_swin_base_cls3 + results/classification/aerial_swin_base_cls3
+2026-10-14 14:39:22  INFO   late_swin_base_cls3  [fold 2] phase=fusion_head trainable params=1,050,627 lr=0.001
+2026-10-14 14:39:54  INFO   late_swin_base_cls3  [fold 2] fusion_head epoch 1/20 train_loss=0.5210 val_loss=1.0738 val_qwk=0.4025 lr=1.00e-03 * (32s)
+2026-10-14 14:40:24  INFO   late_swin_base_cls3  [fold 2] fusion_head epoch 2/20 train_loss=0.4204 val_loss=1.4239 val_qwk=0.4087 lr=1.00e-03 (31s)
+2026-10-14 14:40:55  INFO   late_swin_base_cls3  [fold 2] fusion_head epoch 3/20 train_loss=0.3834 val_loss=1.3235 val_qwk=0.3823 lr=1.00e-03 (31s)
+2026-10-14 14:41:26  INFO   late_swin_base_cls3  [fold 2] fusion_head epoch 4/20 train_loss=0.3497 val_loss=1.3715 val_qwk=0.3988 lr=1.00e-03 (31s)
+2026-10-14 14:41:56  INFO   late_swin_base_cls3  [fold 2] fusion_head epoch 5/20 train_loss=0.3280 val_loss=1.3394 val_qwk=0.4255 lr=1.00e-03 (30s)
+2026-10-14 14:42:27  INFO   late_swin_base_cls3  [fold 2] fusion_head epoch 6/20 train_loss=0.2936 val_loss=1.5397 val_qwk=0.3784 lr=1.00e-03 (31s)
+2026-10-14 14:42:27  INFO   late_swin_base_cls3  [fold 2] fusion_head: early stop after 6 epochs, best so far epoch 1 (fusion_head) val_loss=1.0738 val_qwk=0.4025
+2026-10-14 14:42:36  INFO   late_swin_base_cls3  [fold 2] test accuracy=0.5022 f1=0.4820 qwk=0.4008 mean_absolute_error=0.5129 one_off_accuracy=0.9849 majority_accuracy=0.5431
+2026-10-14 14:42:36  INFO   late_swin_base_cls3  [fold 3] train=3489 val=437 (fold 4) test=484
+2026-10-14 14:42:37  INFO   late_swin_base_cls3  [fold 3] late fusion: street encoder from results/classification/street_swin_base_cls3/fold_3_best.pt
+2026-10-14 14:42:38  INFO   late_swin_base_cls3  [fold 3] late fusion: aerial encoder from results/classification/aerial_swin_base_cls3/fold_3_best.pt
+2026-10-14 14:42:38  INFO   late_swin_base_cls3  [fold 3] view=late backbone=swin_base weights=trained results/classification/street_swin_base_cls3 + results/classification/aerial_swin_base_cls3
+2026-10-14 14:42:38  INFO   late_swin_base_cls3  [fold 3] phase=fusion_head trainable params=1,050,627 lr=0.001
+2026-10-14 14:43:10  INFO   late_swin_base_cls3  [fold 3] fusion_head epoch 1/20 train_loss=0.7392 val_loss=0.8134 val_qwk=0.5482 lr=1.00e-03 * (32s)
+2026-10-14 14:43:40  INFO   late_swin_base_cls3  [fold 3] fusion_head epoch 2/20 train_loss=0.6789 val_loss=0.7863 val_qwk=0.5991 lr=1.00e-03 * (31s)
+2026-10-14 14:44:11  INFO   late_swin_base_cls3  [fold 3] fusion_head epoch 3/20 train_loss=0.6440 val_loss=0.8039 val_qwk=0.5544 lr=1.00e-03 (30s)
+2026-10-14 14:44:41  INFO   late_swin_base_cls3  [fold 3] fusion_head epoch 4/20 train_loss=0.6047 val_loss=0.9443 val_qwk=0.5237 lr=1.00e-03 (31s)
+2026-10-14 14:45:11  INFO   late_swin_base_cls3  [fold 3] fusion_head epoch 5/20 train_loss=0.5640 val_loss=0.9078 val_qwk=0.5200 lr=1.00e-03 (30s)
+2026-10-14 14:45:42  INFO   late_swin_base_cls3  [fold 3] fusion_head epoch 6/20 train_loss=0.5439 val_loss=0.9525 val_qwk=0.5930 lr=1.00e-03 (31s)
+2026-10-14 14:46:12  INFO   late_swin_base_cls3  [fold 3] fusion_head epoch 7/20 train_loss=0.5030 val_loss=1.0120 val_qwk=0.5772 lr=1.00e-03 (30s)
+2026-10-14 14:46:12  INFO   late_swin_base_cls3  [fold 3] fusion_head: early stop after 7 epochs, best so far epoch 2 (fusion_head) val_loss=0.7863 val_qwk=0.5991
+2026-10-14 14:46:21  INFO   late_swin_base_cls3  [fold 3] test accuracy=0.6136 f1=0.5598 qwk=0.4529 mean_absolute_error=0.4070 one_off_accuracy=0.9793 majority_accuracy=0.5310
+2026-10-14 14:46:21  INFO   late_swin_base_cls3  [fold 4] train=3545 val=428 (fold 5) test=437
+2026-10-14 14:46:22  INFO   late_swin_base_cls3  [fold 4] late fusion: street encoder from results/classification/street_swin_base_cls3/fold_4_best.pt
+2026-10-14 14:46:23  INFO   late_swin_base_cls3  [fold 4] late fusion: aerial encoder from results/classification/aerial_swin_base_cls3/fold_4_best.pt
+2026-10-14 14:46:23  INFO   late_swin_base_cls3  [fold 4] view=late backbone=swin_base weights=trained results/classification/street_swin_base_cls3 + results/classification/aerial_swin_base_cls3
+2026-10-14 14:46:23  INFO   late_swin_base_cls3  [fold 4] phase=fusion_head trainable params=1,050,627 lr=0.001
+2026-10-14 14:46:55  INFO   late_swin_base_cls3  [fold 4] fusion_head epoch 1/20 train_loss=0.7278 val_loss=0.9179 val_qwk=0.5178 lr=1.00e-03 * (32s)
+2026-10-14 14:47:26  INFO   late_swin_base_cls3  [fold 4] fusion_head epoch 2/20 train_loss=0.6648 val_loss=0.8486 val_qwk=0.5344 lr=1.00e-03 * (31s)
+2026-10-14 14:47:57  INFO   late_swin_base_cls3  [fold 4] fusion_head epoch 3/20 train_loss=0.6365 val_loss=0.8908 val_qwk=0.5710 lr=1.00e-03 (31s)
+2026-10-14 14:48:28  INFO   late_swin_base_cls3  [fold 4] fusion_head epoch 4/20 train_loss=0.6121 val_loss=0.8871 val_qwk=0.5789 lr=1.00e-03 (31s)
+2026-10-14 14:48:59  INFO   late_swin_base_cls3  [fold 4] fusion_head epoch 5/20 train_loss=0.5791 val_loss=0.9867 val_qwk=0.5742 lr=1.00e-03 (31s)
+2026-10-14 14:49:29  INFO   late_swin_base_cls3  [fold 4] fusion_head epoch 6/20 train_loss=0.5638 val_loss=0.9839 val_qwk=0.5680 lr=1.00e-03 (31s)
+2026-10-14 14:50:00  INFO   late_swin_base_cls3  [fold 4] fusion_head epoch 7/20 train_loss=0.5361 val_loss=1.0271 val_qwk=0.5295 lr=1.00e-03 (31s)
+2026-10-14 14:50:00  INFO   late_swin_base_cls3  [fold 4] fusion_head: early stop after 7 epochs, best so far epoch 2 (fusion_head) val_loss=0.8486 val_qwk=0.5344
+2026-10-14 14:50:09  INFO   late_swin_base_cls3  [fold 4] test accuracy=0.6430 f1=0.6217 qwk=0.5625 mean_absolute_error=0.3684 one_off_accuracy=0.9886 majority_accuracy=0.5011
+2026-10-14 14:50:09  INFO   late_swin_base_cls3  [fold 5] train=3620 val=362 (fold 6) test=428
+2026-10-14 14:50:10  INFO   late_swin_base_cls3  [fold 5] late fusion: street encoder from results/classification/street_swin_base_cls3/fold_5_best.pt
+2026-10-14 14:50:10  INFO   late_swin_base_cls3  [fold 5] late fusion: aerial encoder from results/classification/aerial_swin_base_cls3/fold_5_best.pt
+2026-10-14 14:50:10  INFO   late_swin_base_cls3  [fold 5] view=late backbone=swin_base weights=trained results/classification/street_swin_base_cls3 + results/classification/aerial_swin_base_cls3
+2026-10-14 14:50:10  INFO   late_swin_base_cls3  [fold 5] phase=fusion_head trainable params=1,050,627 lr=0.001
+2026-10-14 14:50:43  INFO   late_swin_base_cls3  [fold 5] fusion_head epoch 1/20 train_loss=0.6106 val_loss=1.1452 val_qwk=0.2683 lr=1.00e-03 * (32s)
+2026-10-14 14:51:13  INFO   late_swin_base_cls3  [fold 5] fusion_head epoch 2/20 train_loss=0.5201 val_loss=1.2895 val_qwk=0.2857 lr=1.00e-03 (31s)
+2026-10-14 14:51:44  INFO   late_swin_base_cls3  [fold 5] fusion_head epoch 3/20 train_loss=0.4697 val_loss=1.2616 val_qwk=0.2873 lr=1.00e-03 (31s)
+2026-10-14 14:52:15  INFO   late_swin_base_cls3  [fold 5] fusion_head epoch 4/20 train_loss=0.4271 val_loss=1.3515 val_qwk=0.3122 lr=1.00e-03 (31s)
+2026-10-14 14:52:46  INFO   late_swin_base_cls3  [fold 5] fusion_head epoch 5/20 train_loss=0.3982 val_loss=1.3935 val_qwk=0.3023 lr=1.00e-03 (31s)
+2026-10-14 14:53:17  INFO   late_swin_base_cls3  [fold 5] fusion_head epoch 6/20 train_loss=0.3580 val_loss=1.5632 val_qwk=0.3251 lr=1.00e-03 (31s)
+2026-10-14 14:53:17  INFO   late_swin_base_cls3  [fold 5] fusion_head: early stop after 6 epochs, best so far epoch 1 (fusion_head) val_loss=1.1452 val_qwk=0.2683
+2026-10-14 14:53:24  INFO   late_swin_base_cls3  [fold 5] test accuracy=0.6098 f1=0.5633 qwk=0.4841 mean_absolute_error=0.3995 one_off_accuracy=0.9907 majority_accuracy=0.5164
+2026-10-14 14:53:25  INFO   late_swin_base_cls3  [fold 6] train=3659 val=389 (fold 7) test=362
+2026-10-14 14:53:25  INFO   late_swin_base_cls3  [fold 6] late fusion: street encoder from results/classification/street_swin_base_cls3/fold_6_best.pt
+2026-10-14 14:53:26  INFO   late_swin_base_cls3  [fold 6] late fusion: aerial encoder from results/classification/aerial_swin_base_cls3/fold_6_best.pt
+2026-10-14 14:53:26  INFO   late_swin_base_cls3  [fold 6] view=late backbone=swin_base weights=trained results/classification/street_swin_base_cls3 + results/classification/aerial_swin_base_cls3
+2026-10-14 14:53:26  INFO   late_swin_base_cls3  [fold 6] phase=fusion_head trainable params=1,050,627 lr=0.001
+2026-10-14 14:53:59  INFO   late_swin_base_cls3  [fold 6] fusion_head epoch 1/20 train_loss=0.5223 val_loss=1.3661 val_qwk=0.3617 lr=1.00e-03 * (33s)
+2026-10-14 14:54:31  INFO   late_swin_base_cls3  [fold 6] fusion_head epoch 2/20 train_loss=0.4136 val_loss=1.5406 val_qwk=0.3581 lr=1.00e-03 (31s)
+2026-10-14 14:55:02  INFO   late_swin_base_cls3  [fold 6] fusion_head epoch 3/20 train_loss=0.3730 val_loss=1.4194 val_qwk=0.4292 lr=1.00e-03 (31s)
+2026-10-14 14:55:33  INFO   late_swin_base_cls3  [fold 6] fusion_head epoch 4/20 train_loss=0.3371 val_loss=1.5010 val_qwk=0.3950 lr=1.00e-03 (31s)
+2026-10-14 14:56:05  INFO   late_swin_base_cls3  [fold 6] fusion_head epoch 5/20 train_loss=0.3086 val_loss=1.6376 val_qwk=0.4410 lr=1.00e-03 (31s)
+2026-10-14 14:56:36  INFO   late_swin_base_cls3  [fold 6] fusion_head epoch 6/20 train_loss=0.2743 val_loss=1.7229 val_qwk=0.3824 lr=1.00e-03 (31s)
+2026-10-14 14:56:36  INFO   late_swin_base_cls3  [fold 6] fusion_head: early stop after 6 epochs, best so far epoch 1 (fusion_head) val_loss=1.3661 val_qwk=0.3617
+2026-10-14 14:56:43  INFO   late_swin_base_cls3  [fold 6] test accuracy=0.5387 f1=0.4651 qwk=0.3286 mean_absolute_error=0.4834 one_off_accuracy=0.9779 majority_accuracy=0.5276
+2026-10-14 14:56:43  INFO   late_swin_base_cls3  [fold 7] train=3635 val=386 (fold 8) test=389
+2026-10-14 14:56:44  INFO   late_swin_base_cls3  [fold 7] late fusion: street encoder from results/classification/street_swin_base_cls3/fold_7_best.pt
+2026-10-14 14:56:45  INFO   late_swin_base_cls3  [fold 7] late fusion: aerial encoder from results/classification/aerial_swin_base_cls3/fold_7_best.pt
+2026-10-14 14:56:45  INFO   late_swin_base_cls3  [fold 7] view=late backbone=swin_base weights=trained results/classification/street_swin_base_cls3 + results/classification/aerial_swin_base_cls3
+2026-10-14 14:56:45  INFO   late_swin_base_cls3  [fold 7] phase=fusion_head trainable params=1,050,627 lr=0.001
+2026-10-14 14:57:18  INFO   late_swin_base_cls3  [fold 7] fusion_head epoch 1/20 train_loss=0.6622 val_loss=1.0505 val_qwk=0.4844 lr=1.00e-03 * (33s)
+2026-10-14 14:57:49  INFO   late_swin_base_cls3  [fold 7] fusion_head epoch 2/20 train_loss=0.5809 val_loss=1.0122 val_qwk=0.4774 lr=1.00e-03 * (32s)
+2026-10-14 14:58:20  INFO   late_swin_base_cls3  [fold 7] fusion_head epoch 3/20 train_loss=0.5440 val_loss=1.0142 val_qwk=0.4829 lr=1.00e-03 (31s)
+2026-10-14 14:58:51  INFO   late_swin_base_cls3  [fold 7] fusion_head epoch 4/20 train_loss=0.5124 val_loss=1.0417 val_qwk=0.4492 lr=1.00e-03 (31s)
+2026-10-14 14:59:22  INFO   late_swin_base_cls3  [fold 7] fusion_head epoch 5/20 train_loss=0.4778 val_loss=1.0779 val_qwk=0.4722 lr=1.00e-03 (31s)
+2026-10-14 14:59:54  INFO   late_swin_base_cls3  [fold 7] fusion_head epoch 6/20 train_loss=0.4598 val_loss=1.1361 val_qwk=0.4796 lr=1.00e-03 (31s)
+2026-10-14 15:00:24  INFO   late_swin_base_cls3  [fold 7] fusion_head epoch 7/20 train_loss=0.4312 val_loss=1.1774 val_qwk=0.4897 lr=1.00e-03 (31s)
+2026-10-14 15:00:24  INFO   late_swin_base_cls3  [fold 7] fusion_head: early stop after 7 epochs, best so far epoch 2 (fusion_head) val_loss=1.0122 val_qwk=0.4774
+2026-10-14 15:00:32  INFO   late_swin_base_cls3  [fold 7] test accuracy=0.5578 f1=0.5276 qwk=0.4516 mean_absolute_error=0.4602 one_off_accuracy=0.9820 majority_accuracy=0.5141
+2026-10-14 15:00:32  INFO   late_swin_base_cls3  [fold 8] train=3599 val=425 (fold 9) test=386
+2026-10-14 15:00:33  INFO   late_swin_base_cls3  [fold 8] late fusion: street encoder from results/classification/street_swin_base_cls3/fold_8_best.pt
+2026-10-14 15:00:34  INFO   late_swin_base_cls3  [fold 8] late fusion: aerial encoder from results/classification/aerial_swin_base_cls3/fold_8_best.pt
+2026-10-14 15:00:34  INFO   late_swin_base_cls3  [fold 8] view=late backbone=swin_base weights=trained results/classification/street_swin_base_cls3 + results/classification/aerial_swin_base_cls3
+2026-10-14 15:00:34  INFO   late_swin_base_cls3  [fold 8] phase=fusion_head trainable params=1,050,627 lr=0.001
+2026-10-14 15:01:07  INFO   late_swin_base_cls3  [fold 8] fusion_head epoch 1/20 train_loss=0.7252 val_loss=0.9572 val_qwk=0.4773 lr=1.00e-03 * (33s)
+2026-10-14 15:01:38  INFO   late_swin_base_cls3  [fold 8] fusion_head epoch 2/20 train_loss=0.6764 val_loss=1.0343 val_qwk=0.3988 lr=1.00e-03 (31s)
+2026-10-14 15:02:10  INFO   late_swin_base_cls3  [fold 8] fusion_head epoch 3/20 train_loss=0.6466 val_loss=1.0316 val_qwk=0.3160 lr=1.00e-03 (32s)
+2026-10-14 15:02:41  INFO   late_swin_base_cls3  [fold 8] fusion_head epoch 4/20 train_loss=0.6225 val_loss=1.1595 val_qwk=0.3565 lr=1.00e-03 (31s)
+2026-10-14 15:03:12  INFO   late_swin_base_cls3  [fold 8] fusion_head epoch 5/20 train_loss=0.6049 val_loss=1.0451 val_qwk=0.3897 lr=1.00e-03 (31s)
+2026-10-14 15:03:43  INFO   late_swin_base_cls3  [fold 8] fusion_head epoch 6/20 train_loss=0.5778 val_loss=1.0408 val_qwk=0.3901 lr=1.00e-03 (31s)
+2026-10-14 15:03:43  INFO   late_swin_base_cls3  [fold 8] fusion_head: early stop after 6 epochs, best so far epoch 1 (fusion_head) val_loss=0.9572 val_qwk=0.4773
+2026-10-14 15:03:51  INFO   late_swin_base_cls3  [fold 8] test accuracy=0.5933 f1=0.5626 qwk=0.5102 mean_absolute_error=0.4119 one_off_accuracy=0.9948 majority_accuracy=0.5337
+2026-10-14 15:03:51  INFO   late_swin_base_cls3  [fold 9] train=3453 val=532 (fold 0) test=425
+2026-10-14 15:03:52  INFO   late_swin_base_cls3  [fold 9] late fusion: street encoder from results/classification/street_swin_base_cls3/fold_9_best.pt
+2026-10-14 15:03:53  INFO   late_swin_base_cls3  [fold 9] late fusion: aerial encoder from results/classification/aerial_swin_base_cls3/fold_9_best.pt
+2026-10-14 15:03:53  INFO   late_swin_base_cls3  [fold 9] view=late backbone=swin_base weights=trained results/classification/street_swin_base_cls3 + results/classification/aerial_swin_base_cls3
+2026-10-14 15:03:53  INFO   late_swin_base_cls3  [fold 9] phase=fusion_head trainable params=1,050,627 lr=0.001
+2026-10-14 15:04:25  INFO   late_swin_base_cls3  [fold 9] fusion_head epoch 1/20 train_loss=0.7399 val_loss=0.8702 val_qwk=0.5264 lr=1.00e-03 * (32s)
+2026-10-14 15:04:56  INFO   late_swin_base_cls3  [fold 9] fusion_head epoch 2/20 train_loss=0.6875 val_loss=0.8982 val_qwk=0.5282 lr=1.00e-03 (31s)
+2026-10-14 15:05:27  INFO   late_swin_base_cls3  [fold 9] fusion_head epoch 3/20 train_loss=0.6578 val_loss=0.8908 val_qwk=0.5129 lr=1.00e-03 (31s)
+2026-10-14 15:05:58  INFO   late_swin_base_cls3  [fold 9] fusion_head epoch 4/20 train_loss=0.6347 val_loss=0.9666 val_qwk=0.4584 lr=1.00e-03 (31s)
+2026-10-14 15:06:29  INFO   late_swin_base_cls3  [fold 9] fusion_head epoch 5/20 train_loss=0.6060 val_loss=0.9558 val_qwk=0.5389 lr=1.00e-03 (31s)
+2026-10-14 15:07:00  INFO   late_swin_base_cls3  [fold 9] fusion_head epoch 6/20 train_loss=0.5888 val_loss=1.0280 val_qwk=0.4999 lr=1.00e-03 (31s)
+2026-10-14 15:07:00  INFO   late_swin_base_cls3  [fold 9] fusion_head: early stop after 6 epochs, best so far epoch 1 (fusion_head) val_loss=0.8702 val_qwk=0.5264
+2026-10-14 15:07:09  INFO   late_swin_base_cls3  [fold 9] test accuracy=0.5318 f1=0.5018 qwk=0.4028 mean_absolute_error=0.4941 one_off_accuracy=0.9741 majority_accuracy=0.5012
+2026-10-14 15:07:09  INFO   late_swin_base_cls3  [summary] 10 folds -> results/classification/late_swin_base_cls3/summary.csv

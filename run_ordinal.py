@@ -47,8 +47,8 @@ from data_utils import (VIEWS_WITH_AERIAL, VIEWS_WITH_STREET, PointViewDataset, 
 from dual_encoder import FusionModel, TileMeanModel
 from logging_utils import get_logger
 from losses import get_criterion
-from metrics_utils import (cumulative_from_output, decode_thresholds, discrete_metrics_vs_raters, ordinal_metrics,
-                           tune_thresholds)
+from metrics_utils import (classification_metrics, cumulative_from_output, decode_thresholds,
+                           discrete_metrics_vs_raters, ordinal_metrics, tune_thresholds)
 from model_utils import load_model
 from run_status import fold_complete
 
@@ -61,6 +61,10 @@ ART_LR, ART_WD, ART_LAYER_DECAY, ART_WARMUP_FRAC, ART_CLIP = 1e-4, 1e-3, 0.9, 0.
 TRANSFORMER_HINTS = ("vit", "deit", "swin", "beit")
 METRIC_KEYS = ["accuracy", "f1", "mean_absolute_error", "one_off_accuracy", "amae", "qwk", "tuned_qwk",
                "alpha_ordinal", "score_mae", "score_spearman", "monotonicity_violation_pct"]
+# --head cls: the mean of the two ratings (1, 1.5, ..., 5) binned into classes 1..K
+BINS = {3: [(1.0, 1.5, 2.0), (2.5, 3.0, 3.5), (4.0, 4.5, 5.0)],
+        4: [(1.0, 1.5), (2.0, 2.5), (3.0, 3.5), (4.0, 4.5, 5.0)]}
+CLS_KEYS = ["accuracy", "f1", "qwk", "mean_absolute_error", "one_off_accuracy", "majority_accuracy"]
 DISCRETE_KEYS = ("accuracy", "f1", "mean_absolute_error", "one_off_accuracy", "amae", "mmae", "qwk",
                  "alpha_ordinal", "alpha_interval", "recall_1", "recall_5")
 
@@ -78,7 +82,7 @@ def is_transformer(model_name: str) -> bool:
     return any(h in model_name.lower() for h in TRANSFORMER_HINTS)
 
 
-def make_optimizer(model, model_name: str, schedule: str = "constant", lr=None):
+def make_optimizer(model, model_name: str, schedule: str = "constant", lr=None, wd=None):
     """
     constant: AdamW for transformers, SGD with momentum for CNNs (settings of the previous study);
               lr overrides the default learning rate.
@@ -96,8 +100,9 @@ def make_optimizer(model, model_name: str, schedule: str = "constant", lr=None):
             g["lr"] = ART_LR * g.get("lr_scale", 1.0)
         return optim.AdamW(groups, lr=ART_LR)
     if is_transformer(model_name):
-        return optim.AdamW(model.parameters(), lr=lr or TF_LR, weight_decay=TF_WD)
-    return optim.SGD(model.parameters(), lr=lr or CNN_LR, momentum=CNN_MOMENTUM, weight_decay=CNN_WD)
+        return optim.AdamW(model.parameters(), lr=lr or TF_LR, weight_decay=TF_WD if wd is None else wd)
+    return optim.SGD(model.parameters(), lr=lr or CNN_LR, momentum=CNN_MOMENTUM,
+                     weight_decay=CNN_WD if wd is None else wd)
 
 
 def last_stage_modules(backbone):
@@ -138,7 +143,7 @@ def make_loader(points, args, train: bool, seed: int, persistent: bool = False, 
     worker's augmentation stream then continues instead of being reseeded per epoch.
     """
     ds = PointViewDataset(points, args.street_dir, args.img_size, train=train, aug_copies=args.aug_copies,
-                          seed=seed, view=args.view, aerial_paths=aerial_paths)
+                          seed=seed, view=args.view, aerial_paths=aerial_paths, aerial_aug=args.aerial_aug)
     gen = torch.Generator()
     gen.manual_seed(seed)
     return DataLoader(ds, batch_size=args.batch_size, shuffle=train, num_workers=args.num_workers,
@@ -166,7 +171,8 @@ def run_epoch(model, loader, criterion, head, device, optimizer=None, scaler=Non
                 break
             # single view: tiles [B, T, 3, H, W]; fused views: (street tiles, aerial tile)
             inputs = [t.to(device, non_blocking=True) for t in (x if isinstance(x, (list, tuple)) else [x])]
-            target = (y_cum if head == "ordinal" else y_soft).to(device, non_blocking=True)
+            target = y_cum if head in ("ordinal", "cls_ord") else (y_soft.argmax(dim=1) if head == "cls" else y_soft)
+            target = target.to(device, non_blocking=True)
             with torch.autocast(device_type=device.type, enabled=use_amp):
                 out = model(*inputs)
             loss = criterion(out.float(), target)
@@ -240,6 +246,20 @@ def can_compile(device: torch.device) -> bool:
     return device.type == "cuda" and importlib.util.find_spec("triton") is not None
 
 
+def write_cls_preds(path, points, outputs, fold, head="cls"):
+    """Per-point outputs, class probabilities, true binned label and predicted class (--head cls)."""
+    probs, preds = cls_decode(outputs, head)
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["point_id", "fold", "city", "rater_lo", "rater_hi", "mean_rating", "label"]
+                   + [f"out_{j}" for j in range(outputs.shape[1])]
+                   + [f"prob_{j + 1}" for j in range(probs.shape[1])] + ["pred_class"])
+        for p, o, pr, pc in zip(points, outputs, probs, preds):
+            w.writerow([p["point_id"], fold, p["city"], p["rater_lo"], p["rater_hi"],
+                        (p["rater_lo"] + p["rater_hi"]) / 2, p["y_bin"]]
+                       + [f"{v:.5f}" for v in o] + [f"{v:.5f}" for v in pr] + [int(pc)])
+
+
 def write_preds(path, points, outputs, cum, fold):
     """Per-point outputs, cumulative probabilities, 0.5-rule class and expected score."""
     with open(path, "w", newline="", encoding="utf-8") as f:
@@ -253,13 +273,36 @@ def write_preds(path, points, outputs, cum, fold):
                        + [int(1 + (c > 0.5).sum()), f"{1 + c.sum():.4f}"])
 
 
-def validation_qwk(outputs, idx, points, head):
-    """QWK of the decoded classes on the validation fold, computed exactly like the test QWK."""
+def cls_decode(outputs, head):
+    """
+    Class probabilities and predicted classes 1..K of the classification heads:
+    cls      softmax, argmax
+    cls_ord  K-1 cumulative logits: P(1) = 1 - P(>1), P(c) = P(>c-1) - P(>c), P(K) = P(>K-1);
+             predicted class = 1 + #(P(>k) > 0.5)
+    """
+    if head == "cls_ord":
+        cum = 1.0 / (1.0 + np.exp(-outputs))
+        c = np.concatenate([np.ones((len(cum), 1)), cum, np.zeros((len(cum), 1))], axis=1)
+        probs = np.clip(c[:, :-1] - c[:, 1:], 0.0, None)
+        return probs / probs.sum(axis=1, keepdims=True), 1 + (cum > 0.5).sum(axis=1)
+    z = outputs - outputs.max(axis=1, keepdims=True)
+    probs = np.exp(z) / np.exp(z).sum(axis=1, keepdims=True)
+    return probs, probs.argmax(axis=1) + 1
+
+
+def validation_scores(outputs, idx, points, head):
+    """QWK, macro-F1 and accuracy of the decoded classes on the validation fold, computed like the test ones."""
+    if head == "cls_ord":
+        probs, pred = cls_decode(outputs, head)
+        return classification_metrics(pred, np.array([points[i]["y_bin"] for i in idx]), probs.shape[1])
+    if head == "cls":
+        labels = np.array([points[i]["y_bin"] for i in idx])
+        return classification_metrics(outputs.argmax(axis=1) + 1, labels, outputs.shape[1])
     cum = cumulative_from_output(outputs, head)
     pred = 1 + (cum > 0.5).sum(axis=1)
     lo = np.array([points[i]["rater_lo"] for i in idx])
     hi = np.array([points[i]["rater_hi"] for i in idx])
-    return discrete_metrics_vs_raters(pred, lo, hi)["qwk"]
+    return discrete_metrics_vs_raters(pred, lo, hi)
 
 
 def build_model(args, k, out_dim, logger):
@@ -311,7 +354,9 @@ def train_fold(k, points, args, device, logger, run_dir, aerial_paths=None):
 
     seed = args.seed + k
     seed_everything(seed)
-    model, weights = build_model(args, k, 4 if args.head == "ordinal" else 5, logger)
+    out_dim = 4 if args.head == "ordinal" else (5 if args.head == "ce" else
+                                                (args.levels - 1 if args.run_head == "cls_ord" else args.levels))
+    model, weights = build_model(args, k, out_dim, logger)
     if args.head_type == "coral" and args.coral_init == "prior":
         # CORAL thresholds differ only by their biases: start them at the training fold's
         # threshold rates, logit P(Y > k), so their spacing need not be learned at a small lr
@@ -331,7 +376,19 @@ def train_fold(k, points, args, device, logger, run_dir, aerial_paths=None):
         elif not args.no_compile and k == args.first_fold:
             logger.info("torch.compile is not available here (needs CUDA + Triton): running uncompiled, "
                         "slower but the same model")
-    criterion = get_criterion("ORDINAL" if args.head == "ordinal" else "SOFT_CE", num_classes=5)
+    wd = TF_WD if args.weight_decay is None else args.weight_decay
+    if args.run_head == "cls_ord":
+        criterion = torch.nn.BCEWithLogitsLoss()  # mean over the K-1 thresholds, as the ordinal head
+    elif args.head == "cls":
+        class_w = None
+        if args.class_weights == "balanced":
+            counts = np.bincount([p["y_bin"] - 1 for p in train], minlength=args.levels).astype(float)
+            class_w = torch.tensor(counts.sum() / (args.levels * np.maximum(counts, 1)), dtype=torch.float32,
+                                   device=device)
+            logger.info(f"[fold {k}] class weights " + " ".join(f"{w:.2f}" for w in class_w.tolist()))
+        criterion = torch.nn.CrossEntropyLoss(weight=class_w, label_smoothing=args.label_smoothing)
+    else:
+        criterion = get_criterion("ORDINAL" if args.head == "ordinal" else "SOFT_CE", num_classes=5)
     scaler = torch.amp.GradScaler("cuda") if (device.type == "cuda" and not args.no_amp) else None
 
     tr_ld = make_loader(train, args, train=True, seed=seed, persistent=True, aerial_paths=aerial_paths)
@@ -345,12 +402,16 @@ def train_fold(k, points, args, device, logger, run_dir, aerial_paths=None):
             p.requires_grad_(False)
         model.freeze_encoders = True  # encoders stay in eval mode: no BatchNorm updates, no dropout
         phases = [("fusion_head", lambda: optim.AdamW(model.head.parameters(), lr=args.head_lr,
-                                                      weight_decay=TF_WD), None, None)]
+                                                      weight_decay=wd), None, None)]
     elif args.finetune == "full":
         if args.schedule == "article" and args.view != "street":
             raise SystemExit("--schedule article is implemented for the street view only")
-        optimizer = make_optimizer(model, args.model, args.schedule, args.lr)
+        optimizer = make_optimizer(model, args.model, args.schedule, args.lr, args.weight_decay)
         scheduler, clip = None, None
+        if args.schedule == "cosine":
+            # same optimizer, learning rate with 10% linear warmup then cosine decay to 0 over --epochs
+            steps_per_epoch = len(tr_ld) if args.limit_batches is None else min(args.limit_batches, len(tr_ld))
+            scheduler = make_scheduler(optimizer, args.epochs * steps_per_epoch)
         if args.schedule == "article":
             steps_per_epoch = len(tr_ld) if args.limit_batches is None else min(args.limit_batches, len(tr_ld))
             scheduler, clip = make_scheduler(optimizer, args.epochs * steps_per_epoch), ART_CLIP
@@ -366,12 +427,12 @@ def train_fold(k, points, args, device, logger, run_dir, aerial_paths=None):
 
         def head_phase():
             params = set_trainable(model, [])
-            return optim.AdamW(params, lr=args.head_lr, weight_decay=TF_WD)
+            return optim.AdamW(params, lr=args.head_lr, weight_decay=wd)
 
         def last_stage_phase():
             model.load_state_dict(state["best_state"])  # continue from the best head-only model
             params = set_trainable(model, last_stage_modules(model.ex.backbone))
-            return optim.AdamW(params, lr=args.lr or TF_LR, weight_decay=TF_WD)
+            return optim.AdamW(params, lr=args.lr or TF_LR, weight_decay=wd)
 
         phases = [("head", head_phase, None, None)]
         if args.finetune == "lpft":
@@ -391,14 +452,15 @@ def train_fold(k, points, args, device, logger, run_dir, aerial_paths=None):
         ep_bar = tqdm(total=args.epochs, desc=f"fold {k} {phase} epochs", unit="ep", leave=False, dynamic_ncols=True)
         for ep in range(1, args.epochs + 1):
             t0 = time.time()
-            tr_loss, _, _ = run_epoch(model, tr_ld, criterion, args.head, device, optimizer, scaler,
+            tr_loss, _, _ = run_epoch(model, tr_ld, criterion, args.run_head, device, optimizer, scaler,
                                       limit=args.limit_batches, desc=f"{phase} epoch {ep} train",
                                       scheduler=scheduler, clip=clip)
             lr_now = max(g["lr"] for g in optimizer.param_groups)
-            vl_loss, vl_out, vl_idx = run_epoch(model, vl_ld, criterion, args.head, device,
+            vl_loss, vl_out, vl_idx = run_epoch(model, vl_ld, criterion, args.run_head, device,
                                                 limit=args.limit_batches, desc=f"{phase} epoch {ep} val")
-            vl_qwk = validation_qwk(vl_out, vl_idx, val, args.head)
-            score = vl_qwk if args.monitor == "qwk" else -vl_loss
+            vs = validation_scores(vl_out, vl_idx, val, args.run_head)
+            vl_qwk = vs["qwk"]
+            score = -vl_loss if args.monitor == "loss" else vs[{"qwk": "qwk", "f1": "f1", "acc": "accuracy"}[args.monitor]]
             improved = score > state["best_score"] + args.min_delta
             if improved:
                 state.update(best_score=score, best_loss=vl_loss, best_qwk=vl_qwk, best_epoch=done + ep,
@@ -408,7 +470,8 @@ def train_fold(k, points, args, device, logger, run_dir, aerial_paths=None):
             else:
                 bad += 1
             logger.info(f"[fold {k}] {phase} epoch {ep}/{args.epochs} train_loss={tr_loss:.4f} "
-                        f"val_loss={vl_loss:.4f} val_qwk={vl_qwk:.4f} lr={lr_now:.2e}{' *' if improved else ''} "
+                        f"val_loss={vl_loss:.4f} val_qwk={vl_qwk:.4f} val_f1={vs['f1']:.4f} "
+                        f"lr={lr_now:.2e}{' *' if improved else ''} "
                         f"({time.time() - t0:.0f}s)")
             ep_bar.update(1)
             ep_bar.set_postfix(best=f"{args.monitor}={abs(state['best_score']):.4f}@{state['best_epoch']}",
@@ -427,6 +490,12 @@ def train_fold(k, points, args, device, logger, run_dir, aerial_paths=None):
     if args.save_weights:
         torch.save(best_state, os.path.join(run_dir, f"fold_{k}_best.pt"))
         sync_to_disk(os.path.join(run_dir, f"fold_{k}_best.pt"))
+    if args.head == "cls":
+        finish_cls_fold(k, model, vl_ld, te_ld, val, test, val_fold, criterion, args, device, logger, run_dir,
+                        metrics_path, {"fold": k, "val_fold": val_fold, "weights": weights, "best_epoch": best_epoch,
+                                       "best_val_loss": best_loss, "best_val_qwk": best_qwk, "view": args.view,
+                                       "levels": args.levels, "n_train": len(train), "n_val": len(val)})
+        return
     # decision thresholds: tuned for QWK on the validation fold with the selected model
     _, vl_out, vl_idx = run_epoch(model, vl_ld, criterion, args.head, device, limit=args.limit_batches,
                                   desc="val (best)")
@@ -460,6 +529,31 @@ def train_fold(k, points, args, device, logger, run_dir, aerial_paths=None):
     logger.info(f"[fold {k}] test " + " ".join(f"{m}={metrics[m]:.4f}" for m in METRIC_KEYS))
 
 
+def finish_cls_fold(k, model, vl_ld, te_ld, val, test, val_fold, criterion, args, device, logger, run_dir,
+                    metrics_path, info):
+    """--head cls: save validation and test predictions and the classification metrics of the fold."""
+    _, vl_out, vl_idx = run_epoch(model, vl_ld, criterion, args.run_head, device, limit=args.limit_batches,
+                                  desc="val (best)")
+    write_cls_preds(os.path.join(run_dir, f"fold_{k}_val_preds.csv"), [val[i] for i in vl_idx], vl_out, val_fold,
+                    args.run_head)
+    sync_to_disk(os.path.join(run_dir, f"fold_{k}_val_preds.csv"))
+    te_loss, outputs, idx = run_epoch(model, te_ld, criterion, args.run_head, device, limit=args.limit_batches,
+                                      desc="test")
+    test_eval = [test[i] for i in idx]
+    metrics = classification_metrics(cls_decode(outputs, args.run_head)[1],
+                                     np.array([p["y_bin"] for p in test_eval]), args.levels)
+    metrics.update(info)
+    metrics["test_loss"] = te_loss
+    write_cls_preds(os.path.join(run_dir, f"fold_{k}_preds.csv"), test_eval, outputs, k, args.run_head)
+    sync_to_disk(os.path.join(run_dir, f"fold_{k}_preds.csv"))
+    with open(metrics_path + ".tmp", "w", encoding="utf-8") as f:
+        json.dump(metrics, f, indent=2)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(metrics_path + ".tmp", metrics_path)
+    logger.info(f"[fold {k}] test " + " ".join(f"{m}={metrics[m]:.4f}" for m in CLS_KEYS))
+
+
 def write_summary(run_dir, logger):
     """Mean and std of every fold metric over the folds present in run_dir."""
     rows = []
@@ -472,7 +566,7 @@ def write_summary(run_dir, logger):
         return
     keys = [k for k in rows[0] if k not in ("fold", "val_fold", "weights", "monitor", "n", "n_train", "n_val",
                                              "best_epoch", "tuned_thresholds", "finetune", "lr", "head_lr",
-                                             "best_phase", "view", "head_type")]
+                                             "best_phase", "view", "head_type", "levels")]
     with open(os.path.join(run_dir, "summary.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["metric", "mean", "std", "n_folds"])
@@ -493,7 +587,14 @@ def main():
     3) Write the per-run summary.
     """
     ap = argparse.ArgumentParser(description="Ordinal walkability: street-only, ordinal vs CE head")
-    ap.add_argument("--head", choices=["ordinal", "ce"], required=True)
+    ap.add_argument("--head", choices=["ordinal", "ce", "cls"], required=True,
+                    help="ordinal: 4 cumulative outputs, soft targets; ce: 5 classes, soft targets; "
+                         "cls: image classification of the binned mean rating (see --levels), cross-entropy")
+    ap.add_argument("--cls-head", choices=["softmax", "ordinal"], default="softmax",
+                    help="--head cls: K-way softmax with cross-entropy, or K-1 cumulative outputs with BCE "
+                         "(same binned labels)")
+    ap.add_argument("--levels", type=int, choices=[3, 4], default=3,
+                    help="--head cls: 3 classes (1-2 / 2.5-3.5 / 4-5) or 4 classes (1-1.5 / 2-2.5 / 3-3.5 / 4-5)")
     ap.add_argument("--model", default="swin_base")
     ap.add_argument("--labels", default="point_labels.csv")
     ap.add_argument("--folds-csv", default="folds.csv")
@@ -502,6 +603,9 @@ def main():
                          "street-only and aerial-only encoders")
     ap.add_argument("--street-dir", default=os.path.join("views_output", "streetview", "images"))
     ap.add_argument("--aerial-dir", default=AERIAL_DIR)
+    ap.add_argument("--aerial-aug", choices=["article", "aerial"], default="article",
+                    help="augmentation of aerial images: the article's 7 ops, or the orthophoto set (no perspective/"
+                         "shear; flips and 90-degree rotations added)")
     ap.add_argument("--street-run", default=None,
                     help="late fusion: run directory of the street-only model (default <out-dir>/street_<model>_<head>)")
     ap.add_argument("--aerial-run", default=None,
@@ -516,16 +620,20 @@ def main():
     ap.add_argument("--epochs", type=int, default=20)
     ap.add_argument("--patience", type=int, default=5)
     ap.add_argument("--min-delta", type=float, default=1e-4)
-    ap.add_argument("--schedule", choices=["constant", "article"], default="constant",
-                    help="constant lr (previous study) or the article recipe: warmup + cosine, layer-wise lr decay, "
-                         "clipping")
+    ap.add_argument("--schedule", choices=["constant", "cosine", "article"], default="constant",
+                    help="constant lr (previous study); cosine: 10%% warmup then cosine decay; article: the "
+                         "Damandeh & Saberi recipe (warmup + cosine, layer-wise lr decay, clipping)")
     ap.add_argument("--finetune", choices=["full", "frozen", "lpft"], default="full",
                     help="full: train everything; frozen: backbone fixed, train the head only; lpft: head only, "
                          "then also the last backbone stage")
     ap.add_argument("--lr", type=float, default=None,
                     help="learning rate of full fine-tuning / of the lpft last-stage phase (default 5e-5)")
     ap.add_argument("--head-lr", type=float, default=1e-3, help="learning rate of head-only training (frozen, lpft)")
-    ap.add_argument("--monitor", choices=["loss", "qwk"], default="loss",
+    ap.add_argument("--weight-decay", type=float, default=None, help="default 0.01 (AdamW) / 1e-4 (SGD)")
+    ap.add_argument("--label-smoothing", type=float, default=0.0, help="--head cls: cross-entropy label smoothing")
+    ap.add_argument("--class-weights", choices=["none", "balanced"], default="none",
+                    help="--head cls: weight classes by inverse frequency in the training fold")
+    ap.add_argument("--monitor", choices=["loss", "qwk", "f1", "acc"], default="loss",
                     help="early stopping / model selection on validation loss or validation QWK")
     ap.add_argument("--batch-size", type=int, default=16, help="points per batch (x4 tiles)")
     ap.add_argument("--img-size", type=int, default=224)
@@ -550,9 +658,14 @@ def main():
 
     if args.head_type == "coral" and (args.head != "ordinal" or args.view not in ("street", "aerial")):
         raise SystemExit("--head-type coral is for the ordinal head of single-view models")
-    args.street_run = args.street_run or os.path.join(args.out_dir, f"street_{args.model}_{args.head}")
-    args.aerial_run = args.aerial_run or os.path.join(args.out_dir, f"aerial_{args.model}_{args.head}")
-    run_name = (f"{args.view}_{args.model}_{args.head}" + ("_coral" if args.head_type == "coral" else "")
+    args.run_head = "cls_ord" if (args.head == "cls" and args.cls_head == "ordinal") else args.head
+    if args.run_head == "cls_ord" and (args.class_weights != "none" or args.label_smoothing):
+        raise SystemExit("--cls-head ordinal does not use --class-weights / --label-smoothing")
+    head_name = (f"cls{args.levels}" + ("_ord" if args.run_head == "cls_ord" else "")) if args.head == "cls" \
+        else args.head
+    args.street_run = args.street_run or os.path.join(args.out_dir, f"street_{args.model}_{head_name}")
+    args.aerial_run = args.aerial_run or os.path.join(args.out_dir, f"aerial_{args.model}_{head_name}")
+    run_name = (f"{args.view}_{args.model}_{head_name}" + ("_coral" if args.head_type == "coral" else "")
                 + ("_qwk" if args.monitor == "qwk" else "")
                 + ("_sched" if args.schedule == "article" else "")
                 + ("" if args.finetune == "full" else f"_{args.finetune}") + (f"_{args.tag}" if args.tag else ""))
@@ -564,6 +677,14 @@ def main():
 
     device = pick_device(args.device)
     points = load_points(args.labels, args.folds_csv)
+    if args.head == "cls":
+        # one hard label per point: the bin of the mean rating; one-hot targets make the soft-label CE plain CE
+        for p in points:
+            mean = (p["rater_lo"] + p["rater_hi"]) / 2
+            p["y_bin"] = next(c for c, values in enumerate(BINS[args.levels], start=1) if mean in values)
+            p["y_soft"] = np.eye(args.levels, dtype=np.float32)[p["y_bin"] - 1]
+            if args.run_head == "cls_ord":  # hard cumulative targets I[class > k], k = 1..K-1
+                p["y_cum"] = (p["y_bin"] > np.arange(1, args.levels)).astype(np.float32)
     aerial_paths = aerial_index(args.aerial_dir) if args.view in VIEWS_WITH_AERIAL else None
     usable = [p for p in points
               if (args.view not in VIEWS_WITH_STREET or has_street_images(args.street_dir, p["point_id"]))

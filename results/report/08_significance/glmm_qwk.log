@@ -1,0 +1,266 @@
+
+Caricamento pacchetto: ‘dplyr’
+
+I seguenti oggetti sono mascherati da ‘package:stats’:
+
+    filter, lag
+
+I seguenti oggetti sono mascherati da ‘package:base’:
+
+    intersect, setdiff, setequal, union
+
+Caricamento del pacchetto richiesto: carData
+Registered S3 method overwritten by 'car':
+  method           from
+  na.action.merMod lme4
+
+Caricamento pacchetto: ‘car’
+
+Il seguente oggetto è mascherato da ‘package:dplyr’:
+
+    recode
+
+This is DHARMa 0.5.0. For overview type '?DHARMa'. For recent changes, type news(package = 'DHARMa') 
+
+Note that the default setting in simulateResiduals was changed to conditional simulations since version 0.5.0. This is likely to change residual calculations for all hierarchical (in particular random effect) models. If you want to switch back to the old package version defaults, please use the argument simulateREs = "user-specified" in simulateResiduals(). For more details, see ?simulateREsiduals.
+
+Caricamento pacchetto: ‘rstatix’
+
+Il seguente oggetto è mascherato da ‘package:stats’:
+
+    filter
+
+Welcome to emmeans.
+Caution: You lose important information if you filter this package's results.
+See '? untidy'
+Response: qwk
+Using fixed effects: mode * model
+ Family: beta  ( logit )
+Formula:          y ~ mode * model + (1 | run)
+Data: df
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+   -935.9    -845.4     493.9    -987.9       214 
+
+Random effects:
+
+Conditional model:
+ Groups Name        Variance Std.Dev.
+ run    (Intercept) 0.01697  0.1303  
+Number of obs: 240, groups:  run, 60
+
+Dispersion parameter for beta family ():  422 
+
+Conditional model:
+                             Estimate Std. Error z value Pr(>|z|)    
+(Intercept)                 -0.671443   0.052498 -12.790  < 2e-16 ***
+modecombined                 0.330458   0.045121   7.324 2.41e-13 ***
+modedual                     0.398911   0.045021   8.861  < 2e-16 ***
+modestreet                   0.391961   0.044991   8.712  < 2e-16 ***
+modeldeit_base               0.135451   0.073977   1.831   0.0671 .  
+modelgooglenet               0.126008   0.074012   1.703   0.0887 .  
+modelswin_base               0.091765   0.074058   1.239   0.2153    
+modelvgg16                   0.123472   0.074002   1.668   0.0952 .  
+modelvit_base                0.081844   0.074087   1.105   0.2693    
+modecombined:modeldeit_base -0.063676   0.063412  -1.004   0.3153    
+modedual:modeldeit_base     -0.094443   0.063305  -1.492   0.1357    
+modestreet:modeldeit_base   -0.112518   0.063307  -1.777   0.0755 .  
+modecombined:modelgooglenet -0.119180   0.063520  -1.876   0.0606 .  
+modedual:modelgooglenet     -0.139461   0.063399  -2.200   0.0278 *  
+modestreet:modelgooglenet   -0.101474   0.063351  -1.602   0.1092    
+modecombined:modelswin_base  0.026267   0.063469   0.414   0.6790    
+modedual:modelswin_base     -0.019391   0.063373  -0.306   0.7596    
+modestreet:modelswin_base   -0.012560   0.063354  -0.198   0.8428    
+modecombined:modelvgg16      0.009043   0.063386   0.143   0.8866    
+modedual:modelvgg16         -0.044137   0.063310  -0.697   0.4857    
+modestreet:modelvgg16       -0.048412   0.063301  -0.765   0.4444    
+modecombined:modelvit_base  -0.038598   0.063561  -0.607   0.5437    
+modedual:modelvit_base      -0.135124   0.063553  -2.126   0.0335 *  
+modestreet:modelvit_base    -0.075027   0.063472  -1.182   0.2372    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+ Family: beta  ( logit )
+Formula:          y ~ mode * model + (1 | run)
+Data: df_noext
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+   -934.8    -844.4     493.4    -986.8       213 
+
+Random effects:
+
+Conditional model:
+ Groups Name        Variance Std.Dev.
+ run    (Intercept) 0.0163   0.1277  
+Number of obs: 239, groups:  run, 60
+
+Dispersion parameter for beta family ():  425 
+
+Conditional model:
+                             Estimate Std. Error z value Pr(>|z|)    
+(Intercept)                 -0.671440   0.051779 -12.968  < 2e-16 ***
+modecombined                 0.330476   0.044953   7.352 1.96e-13 ***
+modedual                     0.398929   0.044854   8.894  < 2e-16 ***
+modestreet                   0.391970   0.044824   8.745  < 2e-16 ***
+modeldeit_base               0.135463   0.072957   1.857   0.0633 .  
+modelgooglenet               0.126536   0.072982   1.734   0.0830 .  
+modelswin_base               0.091789   0.073040   1.257   0.2089    
+modelvgg16                   0.123490   0.072983   1.692   0.0906 .  
+modelvit_base                0.081870   0.073068   1.120   0.2625    
+modecombined:modeldeit_base -0.063699   0.063177  -1.008   0.3133    
+modedual:modeldeit_base     -0.094467   0.063069  -1.498   0.1342    
+modestreet:modeldeit_base   -0.112536   0.063072  -1.784   0.0744 .  
+modecombined:modelgooglenet -0.095146   0.064269  -1.480   0.1388    
+modedual:modelgooglenet     -0.139751   0.063142  -2.213   0.0269 *  
+modestreet:modelgooglenet   -0.101828   0.063095  -1.614   0.1066    
+modecombined:modelswin_base  0.026245   0.063233   0.415   0.6781    
+modedual:modelswin_base     -0.019418   0.063138  -0.308   0.7584    
+modestreet:modelswin_base   -0.012574   0.063118  -0.199   0.8421    
+modecombined:modelvgg16      0.009011   0.063150   0.143   0.8865    
+modedual:modelvgg16         -0.044156   0.063075  -0.700   0.4839    
+modestreet:modelvgg16       -0.048426   0.063066  -0.768   0.4426    
+modecombined:modelvit_base  -0.038636   0.063324  -0.610   0.5418    
+modedual:modelvit_base      -0.135157   0.063316  -2.135   0.0328 *  
+modestreet:modelvit_base    -0.075052   0.063236  -1.187   0.2353    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Model has interaction terms. VIFs might be inflated.
+  Try to center the variables used for the interaction, or check
+  multicollinearity among predictors of a model without interaction terms.
+Model has interaction terms. VIFs might be inflated.
+  Try to center the variables used for the interaction, or check
+  multicollinearity among predictors of a model without interaction terms.
+NOTE: Results may be misleading due to involvement in interactions
+Wrote Table 2 contrasts to: results/report/08_significance/table2_glmm_contrasts_qwk.csv
+Messaggio di avvertimento:
+`geom_errorbarh()` was deprecated in ggplot2 4.0.0.
+ℹ Please use the `orientation` argument of `geom_errorbar()` instead. 
+`height` was translated to `width`.
+`height` was translated to `width`.
+Wrote Figure 8 plots to: results/report/08_significance/figure8_forest_qwk.png and results/report/08_significance/figure8_forest_qwk.pdf
+$outliers
+$outliers$detected
+[1] 10
+
+$outliers$extreme
+[1] 1
+
+$outliers$table
+# A tibble: 10 × 15
+   mode     model     loss     fold accuracy   qwk tuned_qwk mean_absolute_error
+   <fct>    <fct>     <fct>   <dbl>    <dbl> <dbl>     <dbl>               <dbl>
+ 1 aerial   alexnet   ordinal     6    0.341 0.274     0.304               0.896
+ 2 aerial   alexnet   ordinal     8    0.320 0.273     0.381               0.872
+ 3 aerial   vgg16     ordinal     6    0.343 0.274     0.347               0.877
+ 4 combined alexnet   ordinal     1    0.395 0.507     0.522               0.789
+ 5 combined googlenet ordinal     1    0.371 0.478     0.521               0.793
+ 6 combined googlenet ordinal     6    0.343 0.303     0.413               0.880
+ 7 combined swin_base ordinal     4    0.381 0.504     0.546               0.764
+ 8 combined swin_base ordinal     6    0.344 0.381     0.432               0.822
+ 9 dual     swin_base ordinal     1    0.388 0.536     0.555               0.771
+10 street   vit_base  ordinal     1    0.392 0.525     0.558               0.789
+# ℹ 7 more variables: one_off_accuracy <dbl>, f1 <dbl>, score_spearman <dbl>,
+#   y <dbl>, run <fct>, is.outlier <lgl>, is.extreme <lgl>
+
+
+$convergence
+$convergence$full
+[1] 0
+
+$convergence$noext
+[1] 0
+
+
+$singularity
+$singularity$full
+[1] FALSE
+
+$singularity$noext
+[1] FALSE
+
+
+$normality_full
+$normality_full$shapiro_p
+[1] 0.7004899
+
+$normality_full$pass
+[1] TRUE
+
+
+$normality_noext
+$normality_noext$shapiro_p
+[1] 0.8041502
+
+$normality_noext$pass
+[1] TRUE
+
+
+$homogeneity_full
+$homogeneity_full$levene_p
+[1] 0.2697037
+
+$homogeneity_full$pass
+[1] TRUE
+
+
+$homogeneity_noext
+$homogeneity_noext$levene_p
+[1] 0.1540435
+
+$homogeneity_noext$pass
+[1] TRUE
+
+
+$collinearity
+$collinearity$full
+# Check for Multicollinearity
+
+Moderate Correlation
+
+  Term  VIF        VIF 95% CI adj. VIF Tolerance Tolerance 95% CI
+ model 5.48 [  4.49,    6.75]     2.34      0.18     [0.15, 0.22]
+
+High Correlation
+
+       Term    VIF        VIF 95% CI adj. VIF Tolerance Tolerance 95% CI
+       mode 222.72 [178.09,  278.59]    14.92  4.49e-03     [0.00, 0.01]
+ mode:model 920.22 [735.49, 1151.40]    30.34  1.09e-03     [0.00, 0.00]
+
+$collinearity$noext
+# Check for Multicollinearity
+
+Moderate Correlation
+
+  Term  VIF        VIF 95% CI adj. VIF Tolerance Tolerance 95% CI
+ model 5.69 [  4.66,    7.01]     2.39      0.18     [0.14, 0.21]
+
+High Correlation
+
+       Term    VIF        VIF 95% CI adj. VIF Tolerance Tolerance 95% CI
+       mode 219.50 [175.46,  274.66]    14.82  4.56e-03     [0.00, 0.01]
+ mode:model 935.61 [747.53, 1171.08]    30.59  1.07e-03     [0.00, 0.00]
+
+
+$DHARMa
+$DHARMa$full
+$DHARMa$full$uniformity_p
+[1] 0.6205368
+
+$DHARMa$full$dispersion_p
+[1] 0.234
+
+$DHARMa$full$outliers_p
+[1] 1
+
+
+$DHARMa$noext
+$DHARMa$noext$uniformity_p
+[1] 0.6444692
+
+$DHARMa$noext$dispersion_p
+[1] 0.222
+
+$DHARMa$noext$outliers_p
+[1] 1
+
+
+

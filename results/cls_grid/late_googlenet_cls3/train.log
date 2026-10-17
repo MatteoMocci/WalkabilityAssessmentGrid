@@ -1,0 +1,133 @@
+2026-10-16 05:31:53  INFO   late_googlenet_cls3  run=late_googlenet_cls3 view=late device=cuda points=4410 with images=4410
+2026-10-16 05:31:53  INFO   late_googlenet_cls3  [fold 0] train=3375 val=503 (fold 1) test=532
+2026-10-16 05:31:53  INFO   late_googlenet_cls3  [fold 0] late fusion: street encoder from results/cls_grid/street_googlenet_cls3/fold_0_best.pt
+2026-10-16 05:31:53  INFO   late_googlenet_cls3  [fold 0] late fusion: aerial encoder from results/cls_grid/aerial_googlenet_cls3/fold_0_best.pt
+2026-10-16 05:31:54  INFO   late_googlenet_cls3  [fold 0] view=late backbone=googlenet weights=trained results/cls_grid/street_googlenet_cls3 + results/cls_grid/aerial_googlenet_cls3
+2026-10-16 05:31:54  INFO   late_googlenet_cls3  [fold 0] phase=fusion_head trainable params=1,050,627 lr=0.001
+2026-10-16 05:32:36  INFO   late_googlenet_cls3  [fold 0] fusion_head epoch 1/20 train_loss=0.8242 val_loss=0.8399 val_qwk=0.5528 val_f1=0.6141 lr=1.00e-03 * (42s)
+2026-10-16 05:33:17  INFO   late_googlenet_cls3  [fold 0] fusion_head epoch 2/20 train_loss=0.7709 val_loss=0.8632 val_qwk=0.5342 val_f1=0.6054 lr=1.00e-03 (42s)
+2026-10-16 05:33:59  INFO   late_googlenet_cls3  [fold 0] fusion_head epoch 3/20 train_loss=0.7470 val_loss=0.8819 val_qwk=0.5256 val_f1=0.6003 lr=1.00e-03 (42s)
+2026-10-16 05:34:40  INFO   late_googlenet_cls3  [fold 0] fusion_head epoch 4/20 train_loss=0.7158 val_loss=0.9298 val_qwk=0.4805 val_f1=0.5519 lr=1.00e-03 (41s)
+2026-10-16 05:35:22  INFO   late_googlenet_cls3  [fold 0] fusion_head epoch 5/20 train_loss=0.7004 val_loss=0.9461 val_qwk=0.4918 val_f1=0.5483 lr=1.00e-03 (42s)
+2026-10-16 05:36:03  INFO   late_googlenet_cls3  [fold 0] fusion_head epoch 6/20 train_loss=0.6866 val_loss=0.9574 val_qwk=0.5339 val_f1=0.5882 lr=1.00e-03 (41s)
+2026-10-16 05:36:03  INFO   late_googlenet_cls3  [fold 0] fusion_head: early stop after 6 epochs, best so far epoch 1 (fusion_head) val_loss=0.8399 val_qwk=0.5528
+2026-10-16 05:36:08  INFO   late_googlenet_cls3  [fold 0] test accuracy=0.5094 f1=0.5049 qwk=0.4185 mean_absolute_error=0.5207 one_off_accuracy=0.9699 majority_accuracy=0.4868
+2026-10-16 05:36:08  INFO   late_googlenet_cls3  [fold 1] train=3443 val=464 (fold 2) test=503
+2026-10-16 05:36:08  INFO   late_googlenet_cls3  [fold 1] late fusion: street encoder from results/cls_grid/street_googlenet_cls3/fold_1_best.pt
+2026-10-16 05:36:09  INFO   late_googlenet_cls3  [fold 1] late fusion: aerial encoder from results/cls_grid/aerial_googlenet_cls3/fold_1_best.pt
+2026-10-16 05:36:09  INFO   late_googlenet_cls3  [fold 1] view=late backbone=googlenet weights=trained results/cls_grid/street_googlenet_cls3 + results/cls_grid/aerial_googlenet_cls3
+2026-10-16 05:36:09  INFO   late_googlenet_cls3  [fold 1] phase=fusion_head trainable params=1,050,627 lr=0.001
+2026-10-16 05:36:51  INFO   late_googlenet_cls3  [fold 1] fusion_head epoch 1/20 train_loss=0.8211 val_loss=0.8314 val_qwk=0.4616 val_f1=0.5562 lr=1.00e-03 * (43s)
+2026-10-16 05:37:33  INFO   late_googlenet_cls3  [fold 1] fusion_head epoch 2/20 train_loss=0.7566 val_loss=0.8611 val_qwk=0.4521 val_f1=0.5548 lr=1.00e-03 (42s)
+2026-10-16 05:38:15  INFO   late_googlenet_cls3  [fold 1] fusion_head epoch 3/20 train_loss=0.7314 val_loss=0.8628 val_qwk=0.4676 val_f1=0.5601 lr=1.00e-03 (42s)
+2026-10-16 05:38:58  INFO   late_googlenet_cls3  [fold 1] fusion_head epoch 4/20 train_loss=0.7069 val_loss=0.8823 val_qwk=0.4404 val_f1=0.5254 lr=1.00e-03 (43s)
+2026-10-16 05:39:40  INFO   late_googlenet_cls3  [fold 1] fusion_head epoch 5/20 train_loss=0.6884 val_loss=0.8912 val_qwk=0.4482 val_f1=0.5340 lr=1.00e-03 (42s)
+2026-10-16 05:40:21  INFO   late_googlenet_cls3  [fold 1] fusion_head epoch 6/20 train_loss=0.6704 val_loss=0.9218 val_qwk=0.4214 val_f1=0.5223 lr=1.00e-03 (42s)
+2026-10-16 05:40:21  INFO   late_googlenet_cls3  [fold 1] fusion_head: early stop after 6 epochs, best so far epoch 1 (fusion_head) val_loss=0.8314 val_qwk=0.4616
+2026-10-16 05:40:26  INFO   late_googlenet_cls3  [fold 1] test accuracy=0.6402 f1=0.6297 qwk=0.5719 mean_absolute_error=0.3738 one_off_accuracy=0.9861 majority_accuracy=0.4672
+2026-10-16 05:40:26  INFO   late_googlenet_cls3  [fold 2] train=3462 val=484 (fold 3) test=464
+2026-10-16 05:40:26  INFO   late_googlenet_cls3  [fold 2] late fusion: street encoder from results/cls_grid/street_googlenet_cls3/fold_2_best.pt
+2026-10-16 05:40:26  INFO   late_googlenet_cls3  [fold 2] late fusion: aerial encoder from results/cls_grid/aerial_googlenet_cls3/fold_2_best.pt
+2026-10-16 05:40:26  INFO   late_googlenet_cls3  [fold 2] view=late backbone=googlenet weights=trained results/cls_grid/street_googlenet_cls3 + results/cls_grid/aerial_googlenet_cls3
+2026-10-16 05:40:26  INFO   late_googlenet_cls3  [fold 2] phase=fusion_head trainable params=1,050,627 lr=0.001
+2026-10-16 05:41:09  INFO   late_googlenet_cls3  [fold 2] fusion_head epoch 1/20 train_loss=0.7434 val_loss=0.9714 val_qwk=0.4142 val_f1=0.5441 lr=1.00e-03 * (43s)
+2026-10-16 05:41:52  INFO   late_googlenet_cls3  [fold 2] fusion_head epoch 2/20 train_loss=0.6658 val_loss=1.0065 val_qwk=0.4313 val_f1=0.5337 lr=1.00e-03 (42s)
+2026-10-16 05:42:34  INFO   late_googlenet_cls3  [fold 2] fusion_head epoch 3/20 train_loss=0.6191 val_loss=1.0740 val_qwk=0.3997 val_f1=0.5244 lr=1.00e-03 (43s)
+2026-10-16 05:43:17  INFO   late_googlenet_cls3  [fold 2] fusion_head epoch 4/20 train_loss=0.5986 val_loss=1.0711 val_qwk=0.4094 val_f1=0.5211 lr=1.00e-03 (42s)
+2026-10-16 05:43:59  INFO   late_googlenet_cls3  [fold 2] fusion_head epoch 5/20 train_loss=0.5742 val_loss=1.2099 val_qwk=0.3750 val_f1=0.4673 lr=1.00e-03 (42s)
+2026-10-16 05:44:41  INFO   late_googlenet_cls3  [fold 2] fusion_head epoch 6/20 train_loss=0.5683 val_loss=1.0840 val_qwk=0.3780 val_f1=0.5175 lr=1.00e-03 (42s)
+2026-10-16 05:44:41  INFO   late_googlenet_cls3  [fold 2] fusion_head: early stop after 6 epochs, best so far epoch 1 (fusion_head) val_loss=0.9714 val_qwk=0.4142
+2026-10-16 05:44:46  INFO   late_googlenet_cls3  [fold 2] test accuracy=0.5884 f1=0.5774 qwk=0.4817 mean_absolute_error=0.4397 one_off_accuracy=0.9720 majority_accuracy=0.5431
+2026-10-16 05:44:46  INFO   late_googlenet_cls3  [fold 3] train=3489 val=437 (fold 4) test=484
+2026-10-16 05:44:46  INFO   late_googlenet_cls3  [fold 3] late fusion: street encoder from results/cls_grid/street_googlenet_cls3/fold_3_best.pt
+2026-10-16 05:44:46  INFO   late_googlenet_cls3  [fold 3] late fusion: aerial encoder from results/cls_grid/aerial_googlenet_cls3/fold_3_best.pt
+2026-10-16 05:44:46  INFO   late_googlenet_cls3  [fold 3] view=late backbone=googlenet weights=trained results/cls_grid/street_googlenet_cls3 + results/cls_grid/aerial_googlenet_cls3
+2026-10-16 05:44:46  INFO   late_googlenet_cls3  [fold 3] phase=fusion_head trainable params=1,050,627 lr=0.001
+2026-10-16 05:45:29  INFO   late_googlenet_cls3  [fold 3] fusion_head epoch 1/20 train_loss=0.8064 val_loss=0.8916 val_qwk=0.5191 val_f1=0.5832 lr=1.00e-03 * (43s)
+2026-10-16 05:46:12  INFO   late_googlenet_cls3  [fold 3] fusion_head epoch 2/20 train_loss=0.7550 val_loss=0.8748 val_qwk=0.4682 val_f1=0.5546 lr=1.00e-03 * (42s)
+2026-10-16 05:46:54  INFO   late_googlenet_cls3  [fold 3] fusion_head epoch 3/20 train_loss=0.7277 val_loss=0.9231 val_qwk=0.4803 val_f1=0.5673 lr=1.00e-03 (43s)
+2026-10-16 05:47:37  INFO   late_googlenet_cls3  [fold 3] fusion_head epoch 4/20 train_loss=0.7098 val_loss=0.9459 val_qwk=0.4496 val_f1=0.5399 lr=1.00e-03 (42s)
+2026-10-16 05:48:19  INFO   late_googlenet_cls3  [fold 3] fusion_head epoch 5/20 train_loss=0.6925 val_loss=0.9959 val_qwk=0.4563 val_f1=0.5506 lr=1.00e-03 (42s)
+2026-10-16 05:49:01  INFO   late_googlenet_cls3  [fold 3] fusion_head epoch 6/20 train_loss=0.6712 val_loss=0.9940 val_qwk=0.5041 val_f1=0.5649 lr=1.00e-03 (42s)
+2026-10-16 05:49:44  INFO   late_googlenet_cls3  [fold 3] fusion_head epoch 7/20 train_loss=0.6597 val_loss=1.0586 val_qwk=0.4050 val_f1=0.5056 lr=1.00e-03 (42s)
+2026-10-16 05:49:44  INFO   late_googlenet_cls3  [fold 3] fusion_head: early stop after 7 epochs, best so far epoch 2 (fusion_head) val_loss=0.8748 val_qwk=0.4682
+2026-10-16 05:49:48  INFO   late_googlenet_cls3  [fold 3] test accuracy=0.5971 f1=0.5171 qwk=0.3774 mean_absolute_error=0.4215 one_off_accuracy=0.9814 majority_accuracy=0.5310
+2026-10-16 05:49:48  INFO   late_googlenet_cls3  [fold 4] train=3545 val=428 (fold 5) test=437
+2026-10-16 05:49:48  INFO   late_googlenet_cls3  [fold 4] late fusion: street encoder from results/cls_grid/street_googlenet_cls3/fold_4_best.pt
+2026-10-16 05:49:48  INFO   late_googlenet_cls3  [fold 4] late fusion: aerial encoder from results/cls_grid/aerial_googlenet_cls3/fold_4_best.pt
+2026-10-16 05:49:48  INFO   late_googlenet_cls3  [fold 4] view=late backbone=googlenet weights=trained results/cls_grid/street_googlenet_cls3 + results/cls_grid/aerial_googlenet_cls3
+2026-10-16 05:49:48  INFO   late_googlenet_cls3  [fold 4] phase=fusion_head trainable params=1,050,627 lr=0.001
+2026-10-16 05:50:32  INFO   late_googlenet_cls3  [fold 4] fusion_head epoch 1/20 train_loss=0.8296 val_loss=0.8373 val_qwk=0.5217 val_f1=0.5688 lr=1.00e-03 * (44s)
+2026-10-16 05:51:15  INFO   late_googlenet_cls3  [fold 4] fusion_head epoch 2/20 train_loss=0.7618 val_loss=0.8688 val_qwk=0.5070 val_f1=0.5488 lr=1.00e-03 (43s)
+2026-10-16 05:51:58  INFO   late_googlenet_cls3  [fold 4] fusion_head epoch 3/20 train_loss=0.7343 val_loss=0.9051 val_qwk=0.4800 val_f1=0.5373 lr=1.00e-03 (43s)
+2026-10-16 05:52:41  INFO   late_googlenet_cls3  [fold 4] fusion_head epoch 4/20 train_loss=0.7070 val_loss=0.9398 val_qwk=0.5535 val_f1=0.5944 lr=1.00e-03 (43s)
+2026-10-16 05:53:24  INFO   late_googlenet_cls3  [fold 4] fusion_head epoch 5/20 train_loss=0.6938 val_loss=0.9492 val_qwk=0.5353 val_f1=0.5661 lr=1.00e-03 (43s)
+2026-10-16 05:54:07  INFO   late_googlenet_cls3  [fold 4] fusion_head epoch 6/20 train_loss=0.6831 val_loss=0.9863 val_qwk=0.3767 val_f1=0.4799 lr=1.00e-03 (43s)
+2026-10-16 05:54:07  INFO   late_googlenet_cls3  [fold 4] fusion_head: early stop after 6 epochs, best so far epoch 1 (fusion_head) val_loss=0.8373 val_qwk=0.5217
+2026-10-16 05:54:12  INFO   late_googlenet_cls3  [fold 4] test accuracy=0.6018 f1=0.5618 qwk=0.5012 mean_absolute_error=0.4096 one_off_accuracy=0.9886 majority_accuracy=0.5011
+2026-10-16 05:54:12  INFO   late_googlenet_cls3  [fold 5] train=3620 val=362 (fold 6) test=428
+2026-10-16 05:54:12  INFO   late_googlenet_cls3  [fold 5] late fusion: street encoder from results/cls_grid/street_googlenet_cls3/fold_5_best.pt
+2026-10-16 05:54:12  INFO   late_googlenet_cls3  [fold 5] late fusion: aerial encoder from results/cls_grid/aerial_googlenet_cls3/fold_5_best.pt
+2026-10-16 05:54:12  INFO   late_googlenet_cls3  [fold 5] view=late backbone=googlenet weights=trained results/cls_grid/street_googlenet_cls3 + results/cls_grid/aerial_googlenet_cls3
+2026-10-16 05:54:12  INFO   late_googlenet_cls3  [fold 5] phase=fusion_head trainable params=1,050,627 lr=0.001
+2026-10-16 05:54:56  INFO   late_googlenet_cls3  [fold 5] fusion_head epoch 1/20 train_loss=0.7394 val_loss=0.9561 val_qwk=0.3390 val_f1=0.4404 lr=1.00e-03 * (45s)
+2026-10-16 05:55:40  INFO   late_googlenet_cls3  [fold 5] fusion_head epoch 2/20 train_loss=0.6499 val_loss=0.9965 val_qwk=0.3654 val_f1=0.4498 lr=1.00e-03 (44s)
+2026-10-16 05:56:24  INFO   late_googlenet_cls3  [fold 5] fusion_head epoch 3/20 train_loss=0.6087 val_loss=0.9940 val_qwk=0.3921 val_f1=0.5027 lr=1.00e-03 (44s)
+2026-10-16 05:57:08  INFO   late_googlenet_cls3  [fold 5] fusion_head epoch 4/20 train_loss=0.5907 val_loss=1.0435 val_qwk=0.3194 val_f1=0.4686 lr=1.00e-03 (44s)
+2026-10-16 05:57:51  INFO   late_googlenet_cls3  [fold 5] fusion_head epoch 5/20 train_loss=0.5714 val_loss=1.1387 val_qwk=0.3272 val_f1=0.4643 lr=1.00e-03 (44s)
+2026-10-16 05:58:35  INFO   late_googlenet_cls3  [fold 5] fusion_head epoch 6/20 train_loss=0.5614 val_loss=1.0715 val_qwk=0.3051 val_f1=0.4459 lr=1.00e-03 (44s)
+2026-10-16 05:58:35  INFO   late_googlenet_cls3  [fold 5] fusion_head: early stop after 6 epochs, best so far epoch 1 (fusion_head) val_loss=0.9561 val_qwk=0.3390
+2026-10-16 05:58:39  INFO   late_googlenet_cls3  [fold 5] test accuracy=0.5911 f1=0.5591 qwk=0.5007 mean_absolute_error=0.4136 one_off_accuracy=0.9953 majority_accuracy=0.5164
+2026-10-16 05:58:39  INFO   late_googlenet_cls3  [fold 6] train=3659 val=389 (fold 7) test=362
+2026-10-16 05:58:39  INFO   late_googlenet_cls3  [fold 6] late fusion: street encoder from results/cls_grid/street_googlenet_cls3/fold_6_best.pt
+2026-10-16 05:58:39  INFO   late_googlenet_cls3  [fold 6] late fusion: aerial encoder from results/cls_grid/aerial_googlenet_cls3/fold_6_best.pt
+2026-10-16 05:58:39  INFO   late_googlenet_cls3  [fold 6] view=late backbone=googlenet weights=trained results/cls_grid/street_googlenet_cls3 + results/cls_grid/aerial_googlenet_cls3
+2026-10-16 05:58:39  INFO   late_googlenet_cls3  [fold 6] phase=fusion_head trainable params=1,050,627 lr=0.001
+2026-10-16 05:59:24  INFO   late_googlenet_cls3  [fold 6] fusion_head epoch 1/20 train_loss=0.8107 val_loss=0.8934 val_qwk=0.4622 val_f1=0.5228 lr=1.00e-03 * (45s)
+2026-10-16 06:00:08  INFO   late_googlenet_cls3  [fold 6] fusion_head epoch 2/20 train_loss=0.7548 val_loss=0.9045 val_qwk=0.3964 val_f1=0.4861 lr=1.00e-03 (44s)
+2026-10-16 06:00:53  INFO   late_googlenet_cls3  [fold 6] fusion_head epoch 3/20 train_loss=0.7266 val_loss=0.9660 val_qwk=0.3388 val_f1=0.4453 lr=1.00e-03 (44s)
+2026-10-16 06:01:37  INFO   late_googlenet_cls3  [fold 6] fusion_head epoch 4/20 train_loss=0.7103 val_loss=0.9890 val_qwk=0.3997 val_f1=0.4809 lr=1.00e-03 (44s)
+2026-10-16 06:02:21  INFO   late_googlenet_cls3  [fold 6] fusion_head epoch 5/20 train_loss=0.6923 val_loss=0.9996 val_qwk=0.4244 val_f1=0.5063 lr=1.00e-03 (44s)
+2026-10-16 06:03:05  INFO   late_googlenet_cls3  [fold 6] fusion_head epoch 6/20 train_loss=0.6802 val_loss=0.9678 val_qwk=0.4376 val_f1=0.5020 lr=1.00e-03 (44s)
+2026-10-16 06:03:05  INFO   late_googlenet_cls3  [fold 6] fusion_head: early stop after 6 epochs, best so far epoch 1 (fusion_head) val_loss=0.8934 val_qwk=0.4622
+2026-10-16 06:03:09  INFO   late_googlenet_cls3  [fold 6] test accuracy=0.5442 f1=0.4300 qwk=0.3062 mean_absolute_error=0.4669 one_off_accuracy=0.9890 majority_accuracy=0.5276
+2026-10-16 06:03:09  INFO   late_googlenet_cls3  [fold 7] train=3635 val=386 (fold 8) test=389
+2026-10-16 06:03:09  INFO   late_googlenet_cls3  [fold 7] late fusion: street encoder from results/cls_grid/street_googlenet_cls3/fold_7_best.pt
+2026-10-16 06:03:09  INFO   late_googlenet_cls3  [fold 7] late fusion: aerial encoder from results/cls_grid/aerial_googlenet_cls3/fold_7_best.pt
+2026-10-16 06:03:09  INFO   late_googlenet_cls3  [fold 7] view=late backbone=googlenet weights=trained results/cls_grid/street_googlenet_cls3 + results/cls_grid/aerial_googlenet_cls3
+2026-10-16 06:03:09  INFO   late_googlenet_cls3  [fold 7] phase=fusion_head trainable params=1,050,627 lr=0.001
+2026-10-16 06:03:54  INFO   late_googlenet_cls3  [fold 7] fusion_head epoch 1/20 train_loss=0.8132 val_loss=0.8977 val_qwk=0.4609 val_f1=0.5359 lr=1.00e-03 * (45s)
+2026-10-16 06:04:38  INFO   late_googlenet_cls3  [fold 7] fusion_head epoch 2/20 train_loss=0.7483 val_loss=0.9125 val_qwk=0.4517 val_f1=0.5300 lr=1.00e-03 (44s)
+2026-10-16 06:05:22  INFO   late_googlenet_cls3  [fold 7] fusion_head epoch 3/20 train_loss=0.7194 val_loss=0.9553 val_qwk=0.4626 val_f1=0.5392 lr=1.00e-03 (44s)
+2026-10-16 06:06:06  INFO   late_googlenet_cls3  [fold 7] fusion_head epoch 4/20 train_loss=0.7100 val_loss=0.9094 val_qwk=0.4287 val_f1=0.5243 lr=1.00e-03 (44s)
+2026-10-16 06:06:50  INFO   late_googlenet_cls3  [fold 7] fusion_head epoch 5/20 train_loss=0.6778 val_loss=1.1250 val_qwk=0.3869 val_f1=0.4879 lr=1.00e-03 (44s)
+2026-10-16 06:07:35  INFO   late_googlenet_cls3  [fold 7] fusion_head epoch 6/20 train_loss=0.6716 val_loss=0.9726 val_qwk=0.4533 val_f1=0.5331 lr=1.00e-03 (44s)
+2026-10-16 06:07:35  INFO   late_googlenet_cls3  [fold 7] fusion_head: early stop after 6 epochs, best so far epoch 1 (fusion_head) val_loss=0.8977 val_qwk=0.4609
+2026-10-16 06:07:39  INFO   late_googlenet_cls3  [fold 7] test accuracy=0.5707 f1=0.4961 qwk=0.3861 mean_absolute_error=0.4447 one_off_accuracy=0.9846 majority_accuracy=0.5141
+2026-10-16 06:07:39  INFO   late_googlenet_cls3  [fold 8] train=3599 val=425 (fold 9) test=386
+2026-10-16 06:07:39  INFO   late_googlenet_cls3  [fold 8] late fusion: street encoder from results/cls_grid/street_googlenet_cls3/fold_8_best.pt
+2026-10-16 06:07:39  INFO   late_googlenet_cls3  [fold 8] late fusion: aerial encoder from results/cls_grid/aerial_googlenet_cls3/fold_8_best.pt
+2026-10-16 06:07:39  INFO   late_googlenet_cls3  [fold 8] view=late backbone=googlenet weights=trained results/cls_grid/street_googlenet_cls3 + results/cls_grid/aerial_googlenet_cls3
+2026-10-16 06:07:39  INFO   late_googlenet_cls3  [fold 8] phase=fusion_head trainable params=1,050,627 lr=0.001
+2026-10-16 06:08:24  INFO   late_googlenet_cls3  [fold 8] fusion_head epoch 1/20 train_loss=0.7507 val_loss=0.9930 val_qwk=0.4231 val_f1=0.5099 lr=1.00e-03 * (45s)
+2026-10-16 06:09:07  INFO   late_googlenet_cls3  [fold 8] fusion_head epoch 2/20 train_loss=0.6692 val_loss=1.0417 val_qwk=0.4245 val_f1=0.5270 lr=1.00e-03 (43s)
+2026-10-16 06:09:51  INFO   late_googlenet_cls3  [fold 8] fusion_head epoch 3/20 train_loss=0.6327 val_loss=1.0777 val_qwk=0.3150 val_f1=0.4348 lr=1.00e-03 (44s)
+2026-10-16 06:10:35  INFO   late_googlenet_cls3  [fold 8] fusion_head epoch 4/20 train_loss=0.6081 val_loss=1.1187 val_qwk=0.3339 val_f1=0.4554 lr=1.00e-03 (44s)
+2026-10-16 06:11:18  INFO   late_googlenet_cls3  [fold 8] fusion_head epoch 5/20 train_loss=0.5878 val_loss=1.0955 val_qwk=0.3504 val_f1=0.4774 lr=1.00e-03 (44s)
+2026-10-16 06:12:02  INFO   late_googlenet_cls3  [fold 8] fusion_head epoch 6/20 train_loss=0.5793 val_loss=1.0686 val_qwk=0.4202 val_f1=0.5068 lr=1.00e-03 (44s)
+2026-10-16 06:12:02  INFO   late_googlenet_cls3  [fold 8] fusion_head: early stop after 6 epochs, best so far epoch 1 (fusion_head) val_loss=0.9930 val_qwk=0.4231
+2026-10-16 06:12:06  INFO   late_googlenet_cls3  [fold 8] test accuracy=0.5440 f1=0.5395 qwk=0.4931 mean_absolute_error=0.4819 one_off_accuracy=0.9741 majority_accuracy=0.5337
+2026-10-16 06:12:06  INFO   late_googlenet_cls3  [fold 9] train=3453 val=532 (fold 0) test=425
+2026-10-16 06:12:06  INFO   late_googlenet_cls3  [fold 9] late fusion: street encoder from results/cls_grid/street_googlenet_cls3/fold_9_best.pt
+2026-10-16 06:12:07  INFO   late_googlenet_cls3  [fold 9] late fusion: aerial encoder from results/cls_grid/aerial_googlenet_cls3/fold_9_best.pt
+2026-10-16 06:12:07  INFO   late_googlenet_cls3  [fold 9] view=late backbone=googlenet weights=trained results/cls_grid/street_googlenet_cls3 + results/cls_grid/aerial_googlenet_cls3
+2026-10-16 06:12:07  INFO   late_googlenet_cls3  [fold 9] phase=fusion_head trainable params=1,050,627 lr=0.001
+2026-10-16 06:12:50  INFO   late_googlenet_cls3  [fold 9] fusion_head epoch 1/20 train_loss=0.8030 val_loss=0.8994 val_qwk=0.3948 val_f1=0.4978 lr=1.00e-03 * (43s)
+2026-10-16 06:13:33  INFO   late_googlenet_cls3  [fold 9] fusion_head epoch 2/20 train_loss=0.7351 val_loss=0.9080 val_qwk=0.3568 val_f1=0.4912 lr=1.00e-03 (43s)
+2026-10-16 06:14:15  INFO   late_googlenet_cls3  [fold 9] fusion_head epoch 3/20 train_loss=0.7110 val_loss=0.9882 val_qwk=0.3942 val_f1=0.4827 lr=1.00e-03 (42s)
+2026-10-16 06:14:58  INFO   late_googlenet_cls3  [fold 9] fusion_head epoch 4/20 train_loss=0.7004 val_loss=0.9170 val_qwk=0.4267 val_f1=0.5330 lr=1.00e-03 (43s)
+2026-10-16 06:15:40  INFO   late_googlenet_cls3  [fold 9] fusion_head epoch 5/20 train_loss=0.6831 val_loss=0.9474 val_qwk=0.4098 val_f1=0.5095 lr=1.00e-03 (42s)
+2026-10-16 06:16:23  INFO   late_googlenet_cls3  [fold 9] fusion_head epoch 6/20 train_loss=0.6643 val_loss=0.9221 val_qwk=0.3900 val_f1=0.4944 lr=1.00e-03 (43s)
+2026-10-16 06:16:23  INFO   late_googlenet_cls3  [fold 9] fusion_head: early stop after 6 epochs, best so far epoch 1 (fusion_head) val_loss=0.8994 val_qwk=0.3948
+2026-10-16 06:16:27  INFO   late_googlenet_cls3  [fold 9] test accuracy=0.5576 f1=0.4772 qwk=0.3947 mean_absolute_error=0.4588 one_off_accuracy=0.9835 majority_accuracy=0.5012
+2026-10-16 06:16:27  INFO   late_googlenet_cls3  [summary] 10 folds -> results/cls_grid/late_googlenet_cls3/summary.csv

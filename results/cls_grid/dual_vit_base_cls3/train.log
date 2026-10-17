@@ -1,0 +1,112 @@
+2026-10-16 08:38:23  INFO   dual_vit_base_cls3  run=dual_vit_base_cls3 view=dual device=cuda points=4410 with images=4410
+2026-10-16 08:38:23  INFO   dual_vit_base_cls3  [fold 0] train=3375 val=503 (fold 1) test=532
+2026-10-16 08:38:24  INFO   dual_vit_base_cls3  [fold 0] view=dual backbone=vit_base weights=timm/vit_base_patch16_224.augreg2_in21k_ft_in1k
+2026-10-16 08:38:25  INFO   dual_vit_base_cls3  [fold 0] phase=full trainable params=173,923,795 lr=2e-05
+2026-10-16 08:40:44  INFO   dual_vit_base_cls3  [fold 0] full epoch 1/20 train_loss=0.8741 val_loss=0.8082 val_qwk=0.6294 val_f1=0.6584 lr=2.00e-05 * (139s)
+2026-10-16 08:41:58  INFO   dual_vit_base_cls3  [fold 0] full epoch 2/20 train_loss=0.6882 val_loss=0.9174 val_qwk=0.5987 val_f1=0.6390 lr=2.00e-05 (74s)
+2026-10-16 08:43:11  INFO   dual_vit_base_cls3  [fold 0] full epoch 3/20 train_loss=0.3944 val_loss=1.2576 val_qwk=0.5400 val_f1=0.5886 lr=2.00e-05 (73s)
+2026-10-16 08:44:24  INFO   dual_vit_base_cls3  [fold 0] full epoch 4/20 train_loss=0.2194 val_loss=1.5611 val_qwk=0.5463 val_f1=0.6164 lr=2.00e-05 (73s)
+2026-10-16 08:45:37  INFO   dual_vit_base_cls3  [fold 0] full epoch 5/20 train_loss=0.1480 val_loss=1.8583 val_qwk=0.5072 val_f1=0.5808 lr=2.00e-05 (73s)
+2026-10-16 08:46:49  INFO   dual_vit_base_cls3  [fold 0] full epoch 6/20 train_loss=0.1036 val_loss=1.9590 val_qwk=0.5366 val_f1=0.6003 lr=2.00e-05 (73s)
+2026-10-16 08:46:49  INFO   dual_vit_base_cls3  [fold 0] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.8082 val_qwk=0.6294
+2026-10-16 08:46:58  INFO   dual_vit_base_cls3  [fold 0] test accuracy=0.5714 f1=0.5654 qwk=0.4947 mean_absolute_error=0.4586 one_off_accuracy=0.9699 majority_accuracy=0.4868
+2026-10-16 08:46:58  INFO   dual_vit_base_cls3  [fold 1] train=3443 val=464 (fold 2) test=503
+2026-10-16 08:46:59  INFO   dual_vit_base_cls3  [fold 1] view=dual backbone=vit_base weights=timm/vit_base_patch16_224.augreg2_in21k_ft_in1k
+2026-10-16 08:46:59  INFO   dual_vit_base_cls3  [fold 1] phase=full trainable params=173,923,795 lr=2e-05
+2026-10-16 08:48:15  INFO   dual_vit_base_cls3  [fold 1] full epoch 1/20 train_loss=0.8701 val_loss=0.8162 val_qwk=0.5018 val_f1=0.5794 lr=2.00e-05 * (75s)
+2026-10-16 08:49:29  INFO   dual_vit_base_cls3  [fold 1] full epoch 2/20 train_loss=0.6870 val_loss=0.9344 val_qwk=0.4432 val_f1=0.5500 lr=2.00e-05 (74s)
+2026-10-16 08:50:43  INFO   dual_vit_base_cls3  [fold 1] full epoch 3/20 train_loss=0.4171 val_loss=1.3253 val_qwk=0.3162 val_f1=0.4930 lr=2.00e-05 (75s)
+2026-10-16 08:51:57  INFO   dual_vit_base_cls3  [fold 1] full epoch 4/20 train_loss=0.2406 val_loss=1.5222 val_qwk=0.4415 val_f1=0.5449 lr=2.00e-05 (74s)
+2026-10-16 08:53:12  INFO   dual_vit_base_cls3  [fold 1] full epoch 5/20 train_loss=0.1521 val_loss=2.3738 val_qwk=0.3249 val_f1=0.4535 lr=2.00e-05 (74s)
+2026-10-16 08:54:26  INFO   dual_vit_base_cls3  [fold 1] full epoch 6/20 train_loss=0.1265 val_loss=2.0918 val_qwk=0.4178 val_f1=0.5299 lr=2.00e-05 (74s)
+2026-10-16 08:54:26  INFO   dual_vit_base_cls3  [fold 1] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.8162 val_qwk=0.5018
+2026-10-16 08:54:34  INFO   dual_vit_base_cls3  [fold 1] test accuracy=0.6600 f1=0.6594 qwk=0.6181 mean_absolute_error=0.3559 one_off_accuracy=0.9841 majority_accuracy=0.4672
+2026-10-16 08:54:34  INFO   dual_vit_base_cls3  [fold 2] train=3462 val=484 (fold 3) test=464
+2026-10-16 08:54:35  INFO   dual_vit_base_cls3  [fold 2] view=dual backbone=vit_base weights=timm/vit_base_patch16_224.augreg2_in21k_ft_in1k
+2026-10-16 08:54:35  INFO   dual_vit_base_cls3  [fold 2] phase=full trainable params=173,923,795 lr=2e-05
+2026-10-16 08:56:19  INFO   dual_vit_base_cls3  [fold 2] full epoch 1/20 train_loss=0.8547 val_loss=0.9684 val_qwk=0.4362 val_f1=0.5385 lr=2.00e-05 * (104s)
+2026-10-16 08:57:34  INFO   dual_vit_base_cls3  [fold 2] full epoch 2/20 train_loss=0.6815 val_loss=1.1069 val_qwk=0.3334 val_f1=0.4745 lr=2.00e-05 (75s)
+2026-10-16 08:58:48  INFO   dual_vit_base_cls3  [fold 2] full epoch 3/20 train_loss=0.4301 val_loss=1.5282 val_qwk=0.2926 val_f1=0.4286 lr=2.00e-05 (74s)
+2026-10-16 09:00:04  INFO   dual_vit_base_cls3  [fold 2] full epoch 4/20 train_loss=0.2388 val_loss=2.0048 val_qwk=0.2778 val_f1=0.4300 lr=2.00e-05 (75s)
+2026-10-16 09:01:18  INFO   dual_vit_base_cls3  [fold 2] full epoch 5/20 train_loss=0.1727 val_loss=2.1921 val_qwk=0.3286 val_f1=0.4583 lr=2.00e-05 (75s)
+2026-10-16 09:02:33  INFO   dual_vit_base_cls3  [fold 2] full epoch 6/20 train_loss=0.1162 val_loss=2.2256 val_qwk=0.3897 val_f1=0.4958 lr=2.00e-05 (75s)
+2026-10-16 09:02:33  INFO   dual_vit_base_cls3  [fold 2] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.9684 val_qwk=0.4362
+2026-10-16 09:02:41  INFO   dual_vit_base_cls3  [fold 2] test accuracy=0.5496 f1=0.5418 qwk=0.4703 mean_absolute_error=0.4871 one_off_accuracy=0.9634 majority_accuracy=0.5431
+2026-10-16 09:02:41  INFO   dual_vit_base_cls3  [fold 3] train=3489 val=437 (fold 4) test=484
+2026-10-16 09:02:42  INFO   dual_vit_base_cls3  [fold 3] view=dual backbone=vit_base weights=timm/vit_base_patch16_224.augreg2_in21k_ft_in1k
+2026-10-16 09:02:42  INFO   dual_vit_base_cls3  [fold 3] phase=full trainable params=173,923,795 lr=2e-05
+2026-10-16 09:03:59  INFO   dual_vit_base_cls3  [fold 3] full epoch 1/20 train_loss=0.8507 val_loss=0.8741 val_qwk=0.4947 val_f1=0.5474 lr=2.00e-05 * (76s)
+2026-10-16 09:05:14  INFO   dual_vit_base_cls3  [fold 3] full epoch 2/20 train_loss=0.6708 val_loss=0.9605 val_qwk=0.5102 val_f1=0.5558 lr=2.00e-05 (75s)
+2026-10-16 09:06:29  INFO   dual_vit_base_cls3  [fold 3] full epoch 3/20 train_loss=0.3774 val_loss=1.2470 val_qwk=0.5424 val_f1=0.6053 lr=2.00e-05 (75s)
+2026-10-16 09:07:44  INFO   dual_vit_base_cls3  [fold 3] full epoch 4/20 train_loss=0.2204 val_loss=1.5413 val_qwk=0.5660 val_f1=0.6116 lr=2.00e-05 (75s)
+2026-10-16 09:08:59  INFO   dual_vit_base_cls3  [fold 3] full epoch 5/20 train_loss=0.1631 val_loss=1.7393 val_qwk=0.5180 val_f1=0.5802 lr=2.00e-05 (75s)
+2026-10-16 09:10:14  INFO   dual_vit_base_cls3  [fold 3] full epoch 6/20 train_loss=0.1108 val_loss=2.0252 val_qwk=0.4532 val_f1=0.5304 lr=2.00e-05 (75s)
+2026-10-16 09:10:14  INFO   dual_vit_base_cls3  [fold 3] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.8741 val_qwk=0.4947
+2026-10-16 09:10:22  INFO   dual_vit_base_cls3  [fold 3] test accuracy=0.6033 f1=0.4959 qwk=0.4046 mean_absolute_error=0.4153 one_off_accuracy=0.9814 majority_accuracy=0.5310
+2026-10-16 09:10:22  INFO   dual_vit_base_cls3  [fold 4] train=3545 val=428 (fold 5) test=437
+2026-10-16 09:10:24  INFO   dual_vit_base_cls3  [fold 4] view=dual backbone=vit_base weights=timm/vit_base_patch16_224.augreg2_in21k_ft_in1k
+2026-10-16 09:10:24  INFO   dual_vit_base_cls3  [fold 4] phase=full trainable params=173,923,795 lr=2e-05
+2026-10-16 09:11:41  INFO   dual_vit_base_cls3  [fold 4] full epoch 1/20 train_loss=0.8606 val_loss=0.8328 val_qwk=0.5421 val_f1=0.5853 lr=2.00e-05 * (77s)
+2026-10-16 09:12:57  INFO   dual_vit_base_cls3  [fold 4] full epoch 2/20 train_loss=0.6763 val_loss=0.9983 val_qwk=0.5033 val_f1=0.5771 lr=2.00e-05 (76s)
+2026-10-16 09:14:14  INFO   dual_vit_base_cls3  [fold 4] full epoch 3/20 train_loss=0.4043 val_loss=1.2675 val_qwk=0.4704 val_f1=0.5215 lr=2.00e-05 (77s)
+2026-10-16 09:15:30  INFO   dual_vit_base_cls3  [fold 4] full epoch 4/20 train_loss=0.2353 val_loss=1.7702 val_qwk=0.3807 val_f1=0.4821 lr=2.00e-05 (76s)
+2026-10-16 09:16:46  INFO   dual_vit_base_cls3  [fold 4] full epoch 5/20 train_loss=0.1504 val_loss=2.1255 val_qwk=0.4664 val_f1=0.5384 lr=2.00e-05 (76s)
+2026-10-16 09:18:02  INFO   dual_vit_base_cls3  [fold 4] full epoch 6/20 train_loss=0.1217 val_loss=2.1359 val_qwk=0.4533 val_f1=0.5309 lr=2.00e-05 (76s)
+2026-10-16 09:18:02  INFO   dual_vit_base_cls3  [fold 4] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.8328 val_qwk=0.5421
+2026-10-16 09:18:09  INFO   dual_vit_base_cls3  [fold 4] test accuracy=0.6201 f1=0.5973 qwk=0.5443 mean_absolute_error=0.3936 one_off_accuracy=0.9863 majority_accuracy=0.5011
+2026-10-16 09:18:09  INFO   dual_vit_base_cls3  [fold 5] train=3620 val=362 (fold 6) test=428
+2026-10-16 09:18:11  INFO   dual_vit_base_cls3  [fold 5] view=dual backbone=vit_base weights=timm/vit_base_patch16_224.augreg2_in21k_ft_in1k
+2026-10-16 09:18:11  INFO   dual_vit_base_cls3  [fold 5] phase=full trainable params=173,923,795 lr=2e-05
+2026-10-16 09:19:29  INFO   dual_vit_base_cls3  [fold 5] full epoch 1/20 train_loss=0.8581 val_loss=0.9262 val_qwk=0.3310 val_f1=0.4520 lr=2.00e-05 * (78s)
+2026-10-16 09:20:47  INFO   dual_vit_base_cls3  [fold 5] full epoch 2/20 train_loss=0.6809 val_loss=1.0741 val_qwk=0.3401 val_f1=0.4600 lr=2.00e-05 (78s)
+2026-10-16 09:22:04  INFO   dual_vit_base_cls3  [fold 5] full epoch 3/20 train_loss=0.3957 val_loss=1.6848 val_qwk=0.3249 val_f1=0.4518 lr=2.00e-05 (77s)
+2026-10-16 09:23:21  INFO   dual_vit_base_cls3  [fold 5] full epoch 4/20 train_loss=0.2245 val_loss=2.4902 val_qwk=0.2155 val_f1=0.3834 lr=2.00e-05 (78s)
+2026-10-16 09:24:39  INFO   dual_vit_base_cls3  [fold 5] full epoch 5/20 train_loss=0.1580 val_loss=2.4284 val_qwk=0.2818 val_f1=0.4359 lr=2.00e-05 (78s)
+2026-10-16 09:25:56  INFO   dual_vit_base_cls3  [fold 5] full epoch 6/20 train_loss=0.1085 val_loss=2.8256 val_qwk=0.3228 val_f1=0.4643 lr=2.00e-05 (77s)
+2026-10-16 09:25:56  INFO   dual_vit_base_cls3  [fold 5] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.9262 val_qwk=0.3310
+2026-10-16 09:26:03  INFO   dual_vit_base_cls3  [fold 5] test accuracy=0.5935 f1=0.5639 qwk=0.5096 mean_absolute_error=0.4089 one_off_accuracy=0.9977 majority_accuracy=0.5164
+2026-10-16 09:26:03  INFO   dual_vit_base_cls3  [fold 6] train=3659 val=389 (fold 7) test=362
+2026-10-16 09:26:04  INFO   dual_vit_base_cls3  [fold 6] view=dual backbone=vit_base weights=timm/vit_base_patch16_224.augreg2_in21k_ft_in1k
+2026-10-16 09:26:04  INFO   dual_vit_base_cls3  [fold 6] phase=full trainable params=173,923,795 lr=2e-05
+2026-10-16 09:27:49  INFO   dual_vit_base_cls3  [fold 6] full epoch 1/20 train_loss=0.8495 val_loss=0.9252 val_qwk=0.4599 val_f1=0.5467 lr=2.00e-05 * (104s)
+2026-10-16 09:29:07  INFO   dual_vit_base_cls3  [fold 6] full epoch 2/20 train_loss=0.6782 val_loss=1.0595 val_qwk=0.4331 val_f1=0.5289 lr=2.00e-05 (79s)
+2026-10-16 09:30:25  INFO   dual_vit_base_cls3  [fold 6] full epoch 3/20 train_loss=0.4040 val_loss=1.5848 val_qwk=0.4025 val_f1=0.5093 lr=2.00e-05 (78s)
+2026-10-16 09:31:44  INFO   dual_vit_base_cls3  [fold 6] full epoch 4/20 train_loss=0.2316 val_loss=1.8227 val_qwk=0.4016 val_f1=0.5215 lr=2.00e-05 (78s)
+2026-10-16 09:33:03  INFO   dual_vit_base_cls3  [fold 6] full epoch 5/20 train_loss=0.1606 val_loss=2.0454 val_qwk=0.4164 val_f1=0.5083 lr=2.00e-05 (79s)
+2026-10-16 09:34:21  INFO   dual_vit_base_cls3  [fold 6] full epoch 6/20 train_loss=0.1073 val_loss=2.5580 val_qwk=0.4100 val_f1=0.5174 lr=2.00e-05 (78s)
+2026-10-16 09:34:21  INFO   dual_vit_base_cls3  [fold 6] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.9252 val_qwk=0.4599
+2026-10-16 09:34:27  INFO   dual_vit_base_cls3  [fold 6] test accuracy=0.5359 f1=0.4509 qwk=0.3122 mean_absolute_error=0.4834 one_off_accuracy=0.9807 majority_accuracy=0.5276
+2026-10-16 09:34:27  INFO   dual_vit_base_cls3  [fold 7] train=3635 val=386 (fold 8) test=389
+2026-10-16 09:34:29  INFO   dual_vit_base_cls3  [fold 7] view=dual backbone=vit_base weights=timm/vit_base_patch16_224.augreg2_in21k_ft_in1k
+2026-10-16 09:34:29  INFO   dual_vit_base_cls3  [fold 7] phase=full trainable params=173,923,795 lr=2e-05
+2026-10-16 09:35:48  INFO   dual_vit_base_cls3  [fold 7] full epoch 1/20 train_loss=0.8647 val_loss=0.8765 val_qwk=0.4958 val_f1=0.5679 lr=2.00e-05 * (79s)
+2026-10-16 09:37:06  INFO   dual_vit_base_cls3  [fold 7] full epoch 2/20 train_loss=0.6888 val_loss=1.0721 val_qwk=0.3941 val_f1=0.5020 lr=2.00e-05 (78s)
+2026-10-16 09:38:24  INFO   dual_vit_base_cls3  [fold 7] full epoch 3/20 train_loss=0.4227 val_loss=1.2651 val_qwk=0.4436 val_f1=0.5356 lr=2.00e-05 (78s)
+2026-10-16 09:39:42  INFO   dual_vit_base_cls3  [fold 7] full epoch 4/20 train_loss=0.2255 val_loss=1.6218 val_qwk=0.4289 val_f1=0.5325 lr=2.00e-05 (78s)
+2026-10-16 09:41:00  INFO   dual_vit_base_cls3  [fold 7] full epoch 5/20 train_loss=0.1546 val_loss=1.9847 val_qwk=0.4243 val_f1=0.5190 lr=2.00e-05 (78s)
+2026-10-16 09:42:18  INFO   dual_vit_base_cls3  [fold 7] full epoch 6/20 train_loss=0.1261 val_loss=1.9868 val_qwk=0.4408 val_f1=0.5306 lr=2.00e-05 (78s)
+2026-10-16 09:42:18  INFO   dual_vit_base_cls3  [fold 7] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.8765 val_qwk=0.4958
+2026-10-16 09:42:24  INFO   dual_vit_base_cls3  [fold 7] test accuracy=0.5964 f1=0.5460 qwk=0.4387 mean_absolute_error=0.4242 one_off_accuracy=0.9794 majority_accuracy=0.5141
+2026-10-16 09:42:25  INFO   dual_vit_base_cls3  [fold 8] train=3599 val=425 (fold 9) test=386
+2026-10-16 09:42:26  INFO   dual_vit_base_cls3  [fold 8] view=dual backbone=vit_base weights=timm/vit_base_patch16_224.augreg2_in21k_ft_in1k
+2026-10-16 09:42:26  INFO   dual_vit_base_cls3  [fold 8] phase=full trainable params=173,923,795 lr=2e-05
+2026-10-16 09:43:45  INFO   dual_vit_base_cls3  [fold 8] full epoch 1/20 train_loss=0.8496 val_loss=0.9893 val_qwk=0.4694 val_f1=0.5133 lr=2.00e-05 * (79s)
+2026-10-16 09:45:02  INFO   dual_vit_base_cls3  [fold 8] full epoch 2/20 train_loss=0.6742 val_loss=1.1463 val_qwk=0.4146 val_f1=0.4900 lr=2.00e-05 (77s)
+2026-10-16 09:46:20  INFO   dual_vit_base_cls3  [fold 8] full epoch 3/20 train_loss=0.4157 val_loss=1.6442 val_qwk=0.2782 val_f1=0.4340 lr=2.00e-05 (78s)
+2026-10-16 09:47:37  INFO   dual_vit_base_cls3  [fold 8] full epoch 4/20 train_loss=0.2366 val_loss=1.9202 val_qwk=0.3176 val_f1=0.4344 lr=2.00e-05 (77s)
+2026-10-16 09:48:54  INFO   dual_vit_base_cls3  [fold 8] full epoch 5/20 train_loss=0.1661 val_loss=1.9723 val_qwk=0.3168 val_f1=0.4565 lr=2.00e-05 (77s)
+2026-10-16 09:50:12  INFO   dual_vit_base_cls3  [fold 8] full epoch 6/20 train_loss=0.1297 val_loss=2.2889 val_qwk=0.2886 val_f1=0.4292 lr=2.00e-05 (78s)
+2026-10-16 09:50:12  INFO   dual_vit_base_cls3  [fold 8] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.9893 val_qwk=0.4694
+2026-10-16 09:50:19  INFO   dual_vit_base_cls3  [fold 8] test accuracy=0.5233 f1=0.5290 qwk=0.4529 mean_absolute_error=0.5285 one_off_accuracy=0.9482 majority_accuracy=0.5337
+2026-10-16 09:50:19  INFO   dual_vit_base_cls3  [fold 9] train=3453 val=532 (fold 0) test=425
+2026-10-16 09:50:20  INFO   dual_vit_base_cls3  [fold 9] view=dual backbone=vit_base weights=timm/vit_base_patch16_224.augreg2_in21k_ft_in1k
+2026-10-16 09:50:20  INFO   dual_vit_base_cls3  [fold 9] phase=full trainable params=173,923,795 lr=2e-05
+2026-10-16 09:51:36  INFO   dual_vit_base_cls3  [fold 9] full epoch 1/20 train_loss=0.8541 val_loss=0.9081 val_qwk=0.4654 val_f1=0.5142 lr=2.00e-05 * (76s)
+2026-10-16 09:52:51  INFO   dual_vit_base_cls3  [fold 9] full epoch 2/20 train_loss=0.6704 val_loss=1.1909 val_qwk=0.3589 val_f1=0.4888 lr=2.00e-05 (75s)
+2026-10-16 09:54:06  INFO   dual_vit_base_cls3  [fold 9] full epoch 3/20 train_loss=0.3947 val_loss=1.2627 val_qwk=0.4789 val_f1=0.5479 lr=2.00e-05 (75s)
+2026-10-16 09:55:21  INFO   dual_vit_base_cls3  [fold 9] full epoch 4/20 train_loss=0.2151 val_loss=1.5924 val_qwk=0.4391 val_f1=0.5196 lr=2.00e-05 (75s)
+2026-10-16 09:56:36  INFO   dual_vit_base_cls3  [fold 9] full epoch 5/20 train_loss=0.1503 val_loss=1.7268 val_qwk=0.4699 val_f1=0.5601 lr=2.00e-05 (75s)
+2026-10-16 09:57:51  INFO   dual_vit_base_cls3  [fold 9] full epoch 6/20 train_loss=0.1144 val_loss=2.1611 val_qwk=0.3786 val_f1=0.5011 lr=2.00e-05 (75s)
+2026-10-16 09:57:51  INFO   dual_vit_base_cls3  [fold 9] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.9081 val_qwk=0.4654
+2026-10-16 09:57:58  INFO   dual_vit_base_cls3  [fold 9] test accuracy=0.5412 f1=0.4572 qwk=0.3829 mean_absolute_error=0.5012 one_off_accuracy=0.9576 majority_accuracy=0.5012
+2026-10-16 09:57:59  INFO   dual_vit_base_cls3  [summary] 10 folds -> results/cls_grid/dual_vit_base_cls3/summary.csv

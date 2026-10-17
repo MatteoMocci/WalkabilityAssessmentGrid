@@ -35,3 +35,5 @@ views_output/
 results/**/*.tmp
 # the survey labels are published with the code (the per-participant file is not)
 !point_labels.csv
+# figures that embed Street View / orthophoto imagery (not redistributable): regenerate locally
+results/augmentation_examples/

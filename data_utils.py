@@ -310,6 +310,27 @@ def build_article_augmentation(seed: int) -> "A.Compose":
     return A.Compose([A.OneOf(ops, p=1.0)], seed=seed)
 
 
+def build_aerial_augmentation(seed: int) -> "A.Compose":
+    """
+    Augmentation for top-down orthophotos: the article's photometric ops plus the geometric ops that a
+    vertical image can really undergo (scale, rotation, translation), and flips / 90-degree rotations.
+    Perspective and shear are left out: they simulate a tilted camera and distort street and building shapes.
+    One op drawn uniformly per image, as in the article's scheme.
+    """
+    geo = dict(fill=WHITE, border_mode=cv2.BORDER_CONSTANT, p=1.0)
+    ops = [
+        _AddToBrightness(add=(-30, 30)),
+        _LinearContrast(alpha=(0.5, 2.0)),
+        A.Affine(scale={"x": (0.8, 1.2), "y": (0.8, 1.2)}, keep_ratio=False, **geo),
+        A.Affine(rotate=(-25, 25), **geo),
+        A.Affine(translate_percent={"x": (-0.2, 0.2), "y": (-0.2, 0.2)}, **geo),
+        A.HorizontalFlip(p=1.0),
+        A.VerticalFlip(p=1.0),
+        A.RandomRotate90(p=1.0),
+    ]
+    return A.Compose([A.OneOf(ops, p=1.0)], seed=seed)
+
+
 def load_points(labels_csv: str, folds_csv: str):
     """
     Join point_labels.csv with folds.csv.
@@ -381,13 +402,17 @@ class PointViewDataset(Dataset):
     """
 
     def __init__(self, points, street_dir: str, img_size: int, train: bool,
-                 aug_copies: int = 1, seed: int = 42, view: str = "street", aerial_paths=None):
+                 aug_copies: int = 1, seed: int = 42, view: str = "street", aerial_paths=None,
+                 aerial_aug: str = "article"):
         self.points = list(points)
         self.street_dir = street_dir
         self.view = view
         self.aerial_paths = aerial_paths or {}
         self.copies = aug_copies if train else 0
         self.aug = build_article_augmentation(seed) if self.copies else None
+        # aerial images: the article's ops, or the orthophoto set (build_aerial_augmentation)
+        self.aerial_aug = (build_aerial_augmentation(seed) if aerial_aug == "aerial" else self.aug) \
+            if self.copies else None
         self.to_tensor = _build_eval_tf(img_size)
 
     def __len__(self):
@@ -397,10 +422,12 @@ class PointViewDataset(Dataset):
         """Reseed the augmentation RNG (called once per DataLoader worker)."""
         if self.aug is not None:
             self.aug.set_random_seed(seed)
+        if self.aerial_aug is not None and self.aerial_aug is not self.aug:
+            self.aerial_aug.set_random_seed(seed + 1)
 
-    def _tile(self, tile: np.ndarray, augment: bool) -> torch.Tensor:
+    def _tile(self, tile: np.ndarray, augment: bool, aug=None) -> torch.Tensor:
         if augment:
-            tile = self.aug(image=np.ascontiguousarray(tile))["image"]
+            tile = (aug or self.aug)(image=np.ascontiguousarray(tile))["image"]
         return self.to_tensor(Image.fromarray(tile))
 
     def __getitem__(self, i):
@@ -415,7 +442,7 @@ class PointViewDataset(Dataset):
             inputs.append(torch.stack(tiles))
         if self.view in VIEWS_WITH_AERIAL:
             img = np.asarray(Image.open(self.aerial_paths[p["point_id"]]).convert("RGB"))
-            inputs.append(self._tile(img, augment).unsqueeze(0))
+            inputs.append(self._tile(img, augment, self.aerial_aug).unsqueeze(0))
         x = inputs[0] if len(inputs) == 1 else tuple(inputs)
         return (x,
                 torch.from_numpy(p["y_cum"]),

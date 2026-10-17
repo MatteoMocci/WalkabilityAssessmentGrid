@@ -1,0 +1,113 @@
+2026-10-14 18:11:35  INFO   dual_swin_base_cls4  run=dual_swin_base_cls4 view=dual device=cuda points=4410 with images=4410
+2026-10-14 18:11:35  INFO   dual_swin_base_cls4  [fold 0] train=3375 val=503 (fold 1) test=532
+2026-10-14 18:11:37  INFO   dual_swin_base_cls4  [fold 0] view=dual backbone=swin_base weights=timm/swin_base_patch4_window7_224.ms_in22k_ft_in1k
+2026-10-14 18:11:37  INFO   dual_swin_base_cls4  [fold 0] phase=full trainable params=176,587,588 lr=5e-05
+2026-10-14 18:13:03  INFO   dual_swin_base_cls4  [fold 0] full epoch 1/20 train_loss=1.1411 val_loss=1.0340 val_qwk=0.6194 lr=5.00e-05 * (86s)
+2026-10-14 18:14:05  INFO   dual_swin_base_cls4  [fold 0] full epoch 2/20 train_loss=1.0058 val_loss=1.1188 val_qwk=0.6116 lr=5.00e-05 (62s)
+2026-10-14 18:15:07  INFO   dual_swin_base_cls4  [fold 0] full epoch 3/20 train_loss=0.7622 val_loss=1.3286 val_qwk=0.5847 lr=5.00e-05 (62s)
+2026-10-14 18:16:09  INFO   dual_swin_base_cls4  [fold 0] full epoch 4/20 train_loss=0.4597 val_loss=1.9517 val_qwk=0.5551 lr=5.00e-05 (62s)
+2026-10-14 18:17:11  INFO   dual_swin_base_cls4  [fold 0] full epoch 5/20 train_loss=0.2766 val_loss=1.9351 val_qwk=0.6174 lr=5.00e-05 (62s)
+2026-10-14 18:18:13  INFO   dual_swin_base_cls4  [fold 0] full epoch 6/20 train_loss=0.1993 val_loss=2.2705 val_qwk=0.5597 lr=5.00e-05 (62s)
+2026-10-14 18:18:13  INFO   dual_swin_base_cls4  [fold 0] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=1.0340 val_qwk=0.6194
+2026-10-14 18:18:23  INFO   dual_swin_base_cls4  [fold 0] test accuracy=0.4737 f1=0.4603 qwk=0.5702 mean_absolute_error=0.6241 one_off_accuracy=0.9098 majority_accuracy=0.3665
+2026-10-14 18:18:23  INFO   dual_swin_base_cls4  [fold 1] train=3443 val=464 (fold 2) test=503
+2026-10-14 18:18:24  INFO   dual_swin_base_cls4  [fold 1] view=dual backbone=swin_base weights=timm/swin_base_patch4_window7_224.ms_in22k_ft_in1k
+2026-10-14 18:18:24  INFO   dual_swin_base_cls4  [fold 1] phase=full trainable params=176,587,588 lr=5e-05
+2026-10-14 18:19:37  INFO   dual_swin_base_cls4  [fold 1] full epoch 1/20 train_loss=1.1296 val_loss=1.2076 val_qwk=0.4675 lr=5.00e-05 * (73s)
+2026-10-14 18:20:41  INFO   dual_swin_base_cls4  [fold 1] full epoch 2/20 train_loss=1.0038 val_loss=1.1471 val_qwk=0.5077 lr=5.00e-05 * (64s)
+2026-10-14 18:21:44  INFO   dual_swin_base_cls4  [fold 1] full epoch 3/20 train_loss=0.7688 val_loss=1.4547 val_qwk=0.4769 lr=5.00e-05 (63s)
+2026-10-14 18:22:47  INFO   dual_swin_base_cls4  [fold 1] full epoch 4/20 train_loss=0.4790 val_loss=1.9337 val_qwk=0.5263 lr=5.00e-05 (63s)
+2026-10-14 18:23:50  INFO   dual_swin_base_cls4  [fold 1] full epoch 5/20 train_loss=0.3064 val_loss=2.0658 val_qwk=0.4605 lr=5.00e-05 (63s)
+2026-10-14 18:24:54  INFO   dual_swin_base_cls4  [fold 1] full epoch 6/20 train_loss=0.1925 val_loss=2.6049 val_qwk=0.5496 lr=5.00e-05 (63s)
+2026-10-14 18:25:57  INFO   dual_swin_base_cls4  [fold 1] full epoch 7/20 train_loss=0.1683 val_loss=2.4536 val_qwk=0.4856 lr=5.00e-05 (63s)
+2026-10-14 18:25:57  INFO   dual_swin_base_cls4  [fold 1] full: early stop after 7 epochs, best so far epoch 2 (full) val_loss=1.1471 val_qwk=0.5077
+2026-10-14 18:26:06  INFO   dual_swin_base_cls4  [fold 1] test accuracy=0.4950 f1=0.4822 qwk=0.5987 mean_absolute_error=0.5666 one_off_accuracy=0.9443 majority_accuracy=0.3539
+2026-10-14 18:26:06  INFO   dual_swin_base_cls4  [fold 2] train=3462 val=484 (fold 3) test=464
+2026-10-14 18:26:08  INFO   dual_swin_base_cls4  [fold 2] view=dual backbone=swin_base weights=timm/swin_base_patch4_window7_224.ms_in22k_ft_in1k
+2026-10-14 18:26:08  INFO   dual_swin_base_cls4  [fold 2] phase=full trainable params=176,587,588 lr=5e-05
+2026-10-14 18:27:22  INFO   dual_swin_base_cls4  [fold 2] full epoch 1/20 train_loss=1.1172 val_loss=1.1219 val_qwk=0.4579 lr=5.00e-05 * (75s)
+2026-10-14 18:28:26  INFO   dual_swin_base_cls4  [fold 2] full epoch 2/20 train_loss=0.9765 val_loss=1.1387 val_qwk=0.5857 lr=5.00e-05 (64s)
+2026-10-14 18:29:29  INFO   dual_swin_base_cls4  [fold 2] full epoch 3/20 train_loss=0.7613 val_loss=1.4892 val_qwk=0.5234 lr=5.00e-05 (63s)
+2026-10-14 18:30:33  INFO   dual_swin_base_cls4  [fold 2] full epoch 4/20 train_loss=0.4876 val_loss=2.0153 val_qwk=0.4270 lr=5.00e-05 (64s)
+2026-10-14 18:31:37  INFO   dual_swin_base_cls4  [fold 2] full epoch 5/20 train_loss=0.3253 val_loss=2.2585 val_qwk=0.5040 lr=5.00e-05 (64s)
+2026-10-14 18:32:40  INFO   dual_swin_base_cls4  [fold 2] full epoch 6/20 train_loss=0.2128 val_loss=2.5659 val_qwk=0.5029 lr=5.00e-05 (63s)
+2026-10-14 18:32:40  INFO   dual_swin_base_cls4  [fold 2] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=1.1219 val_qwk=0.4579
+2026-10-14 18:32:49  INFO   dual_swin_base_cls4  [fold 2] test accuracy=0.4504 f1=0.4198 qwk=0.5325 mean_absolute_error=0.6293 one_off_accuracy=0.9203 majority_accuracy=0.3836
+2026-10-14 18:32:49  INFO   dual_swin_base_cls4  [fold 3] train=3489 val=437 (fold 4) test=484
+2026-10-14 18:32:51  INFO   dual_swin_base_cls4  [fold 3] view=dual backbone=swin_base weights=timm/swin_base_patch4_window7_224.ms_in22k_ft_in1k
+2026-10-14 18:32:51  INFO   dual_swin_base_cls4  [fold 3] phase=full trainable params=176,587,588 lr=5e-05
+2026-10-14 18:34:05  INFO   dual_swin_base_cls4  [fold 3] full epoch 1/20 train_loss=1.1334 val_loss=1.0735 val_qwk=0.6032 lr=5.00e-05 * (74s)
+2026-10-14 18:35:09  INFO   dual_swin_base_cls4  [fold 3] full epoch 2/20 train_loss=1.0168 val_loss=1.1113 val_qwk=0.5642 lr=5.00e-05 (64s)
+2026-10-14 18:36:13  INFO   dual_swin_base_cls4  [fold 3] full epoch 3/20 train_loss=0.8197 val_loss=1.1960 val_qwk=0.6013 lr=5.00e-05 (64s)
+2026-10-14 18:37:17  INFO   dual_swin_base_cls4  [fold 3] full epoch 4/20 train_loss=0.5421 val_loss=1.7849 val_qwk=0.5908 lr=5.00e-05 (64s)
+2026-10-14 18:38:21  INFO   dual_swin_base_cls4  [fold 3] full epoch 5/20 train_loss=0.2954 val_loss=2.1180 val_qwk=0.5451 lr=5.00e-05 (64s)
+2026-10-14 18:39:25  INFO   dual_swin_base_cls4  [fold 3] full epoch 6/20 train_loss=0.2064 val_loss=2.3938 val_qwk=0.5473 lr=5.00e-05 (64s)
+2026-10-14 18:39:25  INFO   dual_swin_base_cls4  [fold 3] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=1.0735 val_qwk=0.6032
+2026-10-14 18:39:34  INFO   dual_swin_base_cls4  [fold 3] test accuracy=0.4897 f1=0.3921 qwk=0.5243 mean_absolute_error=0.5413 one_off_accuracy=0.9690 majority_accuracy=0.3864
+2026-10-14 18:39:34  INFO   dual_swin_base_cls4  [fold 4] train=3545 val=428 (fold 5) test=437
+2026-10-14 18:39:35  INFO   dual_swin_base_cls4  [fold 4] view=dual backbone=swin_base weights=timm/swin_base_patch4_window7_224.ms_in22k_ft_in1k
+2026-10-14 18:39:35  INFO   dual_swin_base_cls4  [fold 4] phase=full trainable params=176,587,588 lr=5e-05
+2026-10-14 18:40:42  INFO   dual_swin_base_cls4  [fold 4] full epoch 1/20 train_loss=1.1314 val_loss=1.0833 val_qwk=0.6010 lr=5.00e-05 * (67s)
+2026-10-14 18:41:47  INFO   dual_swin_base_cls4  [fold 4] full epoch 2/20 train_loss=0.9844 val_loss=1.1083 val_qwk=0.6049 lr=5.00e-05 (65s)
+2026-10-14 18:42:52  INFO   dual_swin_base_cls4  [fold 4] full epoch 3/20 train_loss=0.7539 val_loss=1.3684 val_qwk=0.5487 lr=5.00e-05 (65s)
+2026-10-14 18:43:56  INFO   dual_swin_base_cls4  [fold 4] full epoch 4/20 train_loss=0.4857 val_loss=1.8768 val_qwk=0.5508 lr=5.00e-05 (65s)
+2026-10-14 18:45:01  INFO   dual_swin_base_cls4  [fold 4] full epoch 5/20 train_loss=0.2834 val_loss=2.3795 val_qwk=0.5408 lr=5.00e-05 (65s)
+2026-10-14 18:46:06  INFO   dual_swin_base_cls4  [fold 4] full epoch 6/20 train_loss=0.2074 val_loss=2.2636 val_qwk=0.5256 lr=5.00e-05 (65s)
+2026-10-14 18:46:06  INFO   dual_swin_base_cls4  [fold 4] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=1.0833 val_qwk=0.6010
+2026-10-14 18:46:14  INFO   dual_swin_base_cls4  [fold 4] test accuracy=0.4943 f1=0.4800 qwk=0.6088 mean_absolute_error=0.5858 one_off_accuracy=0.9222 majority_accuracy=0.3524
+2026-10-14 18:46:15  INFO   dual_swin_base_cls4  [fold 5] train=3620 val=362 (fold 6) test=428
+2026-10-14 18:46:16  INFO   dual_swin_base_cls4  [fold 5] view=dual backbone=swin_base weights=timm/swin_base_patch4_window7_224.ms_in22k_ft_in1k
+2026-10-14 18:46:16  INFO   dual_swin_base_cls4  [fold 5] phase=full trainable params=176,587,588 lr=5e-05
+2026-10-14 18:47:24  INFO   dual_swin_base_cls4  [fold 5] full epoch 1/20 train_loss=1.1249 val_loss=1.2576 val_qwk=0.4625 lr=5.00e-05 * (68s)
+2026-10-14 18:48:29  INFO   dual_swin_base_cls4  [fold 5] full epoch 2/20 train_loss=0.9922 val_loss=1.2740 val_qwk=0.4313 lr=5.00e-05 (66s)
+2026-10-14 18:49:35  INFO   dual_swin_base_cls4  [fold 5] full epoch 3/20 train_loss=0.7798 val_loss=1.5619 val_qwk=0.4352 lr=5.00e-05 (66s)
+2026-10-14 18:50:41  INFO   dual_swin_base_cls4  [fold 5] full epoch 4/20 train_loss=0.5148 val_loss=2.3327 val_qwk=0.4064 lr=5.00e-05 (66s)
+2026-10-14 18:51:46  INFO   dual_swin_base_cls4  [fold 5] full epoch 5/20 train_loss=0.3145 val_loss=2.8671 val_qwk=0.4320 lr=5.00e-05 (65s)
+2026-10-14 18:52:52  INFO   dual_swin_base_cls4  [fold 5] full epoch 6/20 train_loss=0.1977 val_loss=3.3457 val_qwk=0.4250 lr=5.00e-05 (66s)
+2026-10-14 18:52:52  INFO   dual_swin_base_cls4  [fold 5] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=1.2576 val_qwk=0.4625
+2026-10-14 18:53:00  INFO   dual_swin_base_cls4  [fold 5] test accuracy=0.4766 f1=0.4342 qwk=0.6274 mean_absolute_error=0.6192 one_off_accuracy=0.9136 majority_accuracy=0.3995
+2026-10-14 18:53:00  INFO   dual_swin_base_cls4  [fold 6] train=3659 val=389 (fold 7) test=362
+2026-10-14 18:53:02  INFO   dual_swin_base_cls4  [fold 6] view=dual backbone=swin_base weights=timm/swin_base_patch4_window7_224.ms_in22k_ft_in1k
+2026-10-14 18:53:02  INFO   dual_swin_base_cls4  [fold 6] phase=full trainable params=176,587,588 lr=5e-05
+2026-10-14 18:54:11  INFO   dual_swin_base_cls4  [fold 6] full epoch 1/20 train_loss=1.1116 val_loss=1.2368 val_qwk=0.5163 lr=5.00e-05 * (69s)
+2026-10-14 18:55:19  INFO   dual_swin_base_cls4  [fold 6] full epoch 2/20 train_loss=0.9884 val_loss=1.2860 val_qwk=0.4830 lr=5.00e-05 (68s)
+2026-10-14 18:56:27  INFO   dual_swin_base_cls4  [fold 6] full epoch 3/20 train_loss=0.8000 val_loss=1.5557 val_qwk=0.4918 lr=5.00e-05 (68s)
+2026-10-14 18:57:33  INFO   dual_swin_base_cls4  [fold 6] full epoch 4/20 train_loss=0.5188 val_loss=1.9223 val_qwk=0.5015 lr=5.00e-05 (67s)
+2026-10-14 18:58:40  INFO   dual_swin_base_cls4  [fold 6] full epoch 5/20 train_loss=0.3284 val_loss=2.4293 val_qwk=0.4823 lr=5.00e-05 (66s)
+2026-10-14 18:59:47  INFO   dual_swin_base_cls4  [fold 6] full epoch 6/20 train_loss=0.2080 val_loss=2.7780 val_qwk=0.4764 lr=5.00e-05 (67s)
+2026-10-14 18:59:47  INFO   dual_swin_base_cls4  [fold 6] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=1.2368 val_qwk=0.5163
+2026-10-14 18:59:54  INFO   dual_swin_base_cls4  [fold 6] test accuracy=0.4337 f1=0.4323 qwk=0.4752 mean_absolute_error=0.7293 one_off_accuracy=0.8481 majority_accuracy=0.3702
+2026-10-14 18:59:54  INFO   dual_swin_base_cls4  [fold 7] train=3635 val=386 (fold 8) test=389
+2026-10-14 18:59:56  INFO   dual_swin_base_cls4  [fold 7] view=dual backbone=swin_base weights=timm/swin_base_patch4_window7_224.ms_in22k_ft_in1k
+2026-10-14 18:59:56  INFO   dual_swin_base_cls4  [fold 7] phase=full trainable params=176,587,588 lr=5e-05
+2026-10-14 19:01:04  INFO   dual_swin_base_cls4  [fold 7] full epoch 1/20 train_loss=1.1183 val_loss=1.2471 val_qwk=0.5228 lr=5.00e-05 * (68s)
+2026-10-14 19:02:11  INFO   dual_swin_base_cls4  [fold 7] full epoch 2/20 train_loss=0.9847 val_loss=1.3416 val_qwk=0.4608 lr=5.00e-05 (67s)
+2026-10-14 19:03:18  INFO   dual_swin_base_cls4  [fold 7] full epoch 3/20 train_loss=0.7416 val_loss=1.5779 val_qwk=0.4418 lr=5.00e-05 (67s)
+2026-10-14 19:04:24  INFO   dual_swin_base_cls4  [fold 7] full epoch 4/20 train_loss=0.4562 val_loss=1.9741 val_qwk=0.4178 lr=5.00e-05 (67s)
+2026-10-14 19:05:31  INFO   dual_swin_base_cls4  [fold 7] full epoch 5/20 train_loss=0.2677 val_loss=2.7571 val_qwk=0.5010 lr=5.00e-05 (67s)
+2026-10-14 19:06:37  INFO   dual_swin_base_cls4  [fold 7] full epoch 6/20 train_loss=0.1973 val_loss=2.8521 val_qwk=0.5087 lr=5.00e-05 (66s)
+2026-10-14 19:06:37  INFO   dual_swin_base_cls4  [fold 7] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=1.2471 val_qwk=0.5228
+2026-10-14 19:06:45  INFO   dual_swin_base_cls4  [fold 7] test accuracy=0.4010 f1=0.3972 qwk=0.4962 mean_absolute_error=0.7404 one_off_accuracy=0.8689 majority_accuracy=0.3573
+2026-10-14 19:06:45  INFO   dual_swin_base_cls4  [fold 8] train=3599 val=425 (fold 9) test=386
+2026-10-14 19:06:47  INFO   dual_swin_base_cls4  [fold 8] view=dual backbone=swin_base weights=timm/swin_base_patch4_window7_224.ms_in22k_ft_in1k
+2026-10-14 19:06:47  INFO   dual_swin_base_cls4  [fold 8] phase=full trainable params=176,587,588 lr=5e-05
+2026-10-14 19:07:56  INFO   dual_swin_base_cls4  [fold 8] full epoch 1/20 train_loss=1.0979 val_loss=1.1755 val_qwk=0.5090 lr=5.00e-05 * (68s)
+2026-10-14 19:09:01  INFO   dual_swin_base_cls4  [fold 8] full epoch 2/20 train_loss=0.9531 val_loss=1.2648 val_qwk=0.4883 lr=5.00e-05 (65s)
+2026-10-14 19:10:07  INFO   dual_swin_base_cls4  [fold 8] full epoch 3/20 train_loss=0.7134 val_loss=1.6933 val_qwk=0.4045 lr=5.00e-05 (66s)
+2026-10-14 19:11:13  INFO   dual_swin_base_cls4  [fold 8] full epoch 4/20 train_loss=0.4544 val_loss=2.1556 val_qwk=0.4132 lr=5.00e-05 (66s)
+2026-10-14 19:12:18  INFO   dual_swin_base_cls4  [fold 8] full epoch 5/20 train_loss=0.2846 val_loss=2.4107 val_qwk=0.4179 lr=5.00e-05 (66s)
+2026-10-14 19:13:25  INFO   dual_swin_base_cls4  [fold 8] full epoch 6/20 train_loss=0.2128 val_loss=2.8423 val_qwk=0.4034 lr=5.00e-05 (67s)
+2026-10-14 19:13:25  INFO   dual_swin_base_cls4  [fold 8] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=1.1755 val_qwk=0.5090
+2026-10-14 19:13:34  INFO   dual_swin_base_cls4  [fold 8] test accuracy=0.4922 f1=0.4630 qwk=0.5294 mean_absolute_error=0.6010 one_off_accuracy=0.9119 majority_accuracy=0.3731
+2026-10-14 19:13:34  INFO   dual_swin_base_cls4  [fold 9] train=3453 val=532 (fold 0) test=425
+2026-10-14 19:13:36  INFO   dual_swin_base_cls4  [fold 9] view=dual backbone=swin_base weights=timm/swin_base_patch4_window7_224.ms_in22k_ft_in1k
+2026-10-14 19:13:36  INFO   dual_swin_base_cls4  [fold 9] phase=full trainable params=176,587,588 lr=5e-05
+2026-10-14 19:14:43  INFO   dual_swin_base_cls4  [fold 9] full epoch 1/20 train_loss=1.1268 val_loss=1.0500 val_qwk=0.6235 lr=5.00e-05 * (67s)
+2026-10-14 19:15:48  INFO   dual_swin_base_cls4  [fold 9] full epoch 2/20 train_loss=0.9752 val_loss=1.0823 val_qwk=0.5798 lr=5.00e-05 (65s)
+2026-10-14 19:16:52  INFO   dual_swin_base_cls4  [fold 9] full epoch 3/20 train_loss=0.7349 val_loss=1.2921 val_qwk=0.5582 lr=5.00e-05 (65s)
+2026-10-14 19:17:56  INFO   dual_swin_base_cls4  [fold 9] full epoch 4/20 train_loss=0.4360 val_loss=1.8376 val_qwk=0.5297 lr=5.00e-05 (64s)
+2026-10-14 19:19:00  INFO   dual_swin_base_cls4  [fold 9] full epoch 5/20 train_loss=0.2715 val_loss=1.8792 val_qwk=0.5399 lr=5.00e-05 (64s)
+2026-10-14 19:20:04  INFO   dual_swin_base_cls4  [fold 9] full epoch 6/20 train_loss=0.1747 val_loss=2.4739 val_qwk=0.4916 lr=5.00e-05 (64s)
+2026-10-14 19:20:04  INFO   dual_swin_base_cls4  [fold 9] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=1.0500 val_qwk=0.6235
+2026-10-14 19:20:13  INFO   dual_swin_base_cls4  [fold 9] test accuracy=0.4424 f1=0.4333 qwk=0.5114 mean_absolute_error=0.6918 one_off_accuracy=0.8753 majority_accuracy=0.3718
+2026-10-14 19:20:13  INFO   dual_swin_base_cls4  [summary] 10 folds -> results/classification/dual_swin_base_cls4/summary.csv

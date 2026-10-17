@@ -1,0 +1,115 @@
+2026-10-14 14:07:33  INFO   aerial_swin_base_cls3  run=aerial_swin_base_cls3 view=aerial device=cuda points=4410 with images=4410
+2026-10-14 14:07:33  INFO   aerial_swin_base_cls3  [fold 0] train=3375 val=503 (fold 1) test=532
+2026-10-14 14:07:34  INFO   aerial_swin_base_cls3  [fold 0] view=aerial backbone=swin_base weights=timm/swin_base_patch4_window7_224.ms_in22k_ft_in1k
+2026-10-14 14:07:34  INFO   aerial_swin_base_cls3  [fold 0] phase=full trainable params=87,771,299 lr=5e-05
+2026-10-14 14:10:19  INFO   aerial_swin_base_cls3  [fold 0] full epoch 1/20 train_loss=0.9142 val_loss=0.9093 val_qwk=0.4368 lr=5.00e-05 * (164s)
+2026-10-14 14:10:35  INFO   aerial_swin_base_cls3  [fold 0] full epoch 2/20 train_loss=0.8158 val_loss=0.9547 val_qwk=0.4325 lr=5.00e-05 (16s)
+2026-10-14 14:10:51  INFO   aerial_swin_base_cls3  [fold 0] full epoch 3/20 train_loss=0.6536 val_loss=1.1831 val_qwk=0.4092 lr=5.00e-05 (16s)
+2026-10-14 14:11:07  INFO   aerial_swin_base_cls3  [fold 0] full epoch 4/20 train_loss=0.4497 val_loss=1.3466 val_qwk=0.2922 lr=5.00e-05 (16s)
+2026-10-14 14:11:23  INFO   aerial_swin_base_cls3  [fold 0] full epoch 5/20 train_loss=0.3004 val_loss=1.5006 val_qwk=0.3943 lr=5.00e-05 (16s)
+2026-10-14 14:11:39  INFO   aerial_swin_base_cls3  [fold 0] full epoch 6/20 train_loss=0.2130 val_loss=2.0433 val_qwk=0.3623 lr=5.00e-05 (16s)
+2026-10-14 14:11:39  INFO   aerial_swin_base_cls3  [fold 0] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.9093 val_qwk=0.4368
+2026-10-14 14:11:42  INFO   aerial_swin_base_cls3  [fold 0] test accuracy=0.5094 f1=0.4337 qwk=0.3527 mean_absolute_error=0.4981 one_off_accuracy=0.9925 majority_accuracy=0.4868
+2026-10-14 14:11:42  INFO   aerial_swin_base_cls3  [fold 1] train=3443 val=464 (fold 2) test=503
+2026-10-14 14:11:42  INFO   aerial_swin_base_cls3  [fold 1] view=aerial backbone=swin_base weights=timm/swin_base_patch4_window7_224.ms_in22k_ft_in1k
+2026-10-14 14:11:42  INFO   aerial_swin_base_cls3  [fold 1] phase=full trainable params=87,771,299 lr=5e-05
+2026-10-14 14:12:52  INFO   aerial_swin_base_cls3  [fold 1] full epoch 1/20 train_loss=0.9301 val_loss=0.9057 val_qwk=0.4154 lr=5.00e-05 * (70s)
+2026-10-14 14:13:09  INFO   aerial_swin_base_cls3  [fold 1] full epoch 2/20 train_loss=0.8477 val_loss=0.8719 val_qwk=0.4006 lr=5.00e-05 * (16s)
+2026-10-14 14:13:25  INFO   aerial_swin_base_cls3  [fold 1] full epoch 3/20 train_loss=0.6960 val_loss=1.0768 val_qwk=0.3889 lr=5.00e-05 (16s)
+2026-10-14 14:13:41  INFO   aerial_swin_base_cls3  [fold 1] full epoch 4/20 train_loss=0.4779 val_loss=1.2674 val_qwk=0.4334 lr=5.00e-05 (16s)
+2026-10-14 14:13:58  INFO   aerial_swin_base_cls3  [fold 1] full epoch 5/20 train_loss=0.3179 val_loss=1.8405 val_qwk=0.3475 lr=5.00e-05 (16s)
+2026-10-14 14:14:14  INFO   aerial_swin_base_cls3  [fold 1] full epoch 6/20 train_loss=0.2228 val_loss=1.9971 val_qwk=0.3941 lr=5.00e-05 (16s)
+2026-10-14 14:14:31  INFO   aerial_swin_base_cls3  [fold 1] full epoch 7/20 train_loss=0.1971 val_loss=1.6111 val_qwk=0.3618 lr=5.00e-05 (16s)
+2026-10-14 14:14:31  INFO   aerial_swin_base_cls3  [fold 1] full: early stop after 7 epochs, best so far epoch 2 (full) val_loss=0.8719 val_qwk=0.4006
+2026-10-14 14:14:33  INFO   aerial_swin_base_cls3  [fold 1] test accuracy=0.5785 f1=0.5694 qwk=0.5074 mean_absolute_error=0.4334 one_off_accuracy=0.9881 majority_accuracy=0.4672
+2026-10-14 14:14:33  INFO   aerial_swin_base_cls3  [fold 2] train=3462 val=484 (fold 3) test=464
+2026-10-14 14:14:34  INFO   aerial_swin_base_cls3  [fold 2] view=aerial backbone=swin_base weights=timm/swin_base_patch4_window7_224.ms_in22k_ft_in1k
+2026-10-14 14:14:34  INFO   aerial_swin_base_cls3  [fold 2] phase=full trainable params=87,771,299 lr=5e-05
+2026-10-14 14:14:53  INFO   aerial_swin_base_cls3  [fold 2] full epoch 1/20 train_loss=0.9166 val_loss=0.9067 val_qwk=0.4048 lr=5.00e-05 * (19s)
+2026-10-14 14:15:09  INFO   aerial_swin_base_cls3  [fold 2] full epoch 2/20 train_loss=0.7993 val_loss=0.9650 val_qwk=0.4105 lr=5.00e-05 (17s)
+2026-10-14 14:15:26  INFO   aerial_swin_base_cls3  [fold 2] full epoch 3/20 train_loss=0.6287 val_loss=1.0642 val_qwk=0.4084 lr=5.00e-05 (17s)
+2026-10-14 14:15:42  INFO   aerial_swin_base_cls3  [fold 2] full epoch 4/20 train_loss=0.4248 val_loss=1.1340 val_qwk=0.3906 lr=5.00e-05 (17s)
+2026-10-14 14:16:00  INFO   aerial_swin_base_cls3  [fold 2] full epoch 5/20 train_loss=0.2886 val_loss=1.6321 val_qwk=0.3475 lr=5.00e-05 (17s)
+2026-10-14 14:16:16  INFO   aerial_swin_base_cls3  [fold 2] full epoch 6/20 train_loss=0.2212 val_loss=1.7125 val_qwk=0.3880 lr=5.00e-05 (17s)
+2026-10-14 14:16:16  INFO   aerial_swin_base_cls3  [fold 2] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.9067 val_qwk=0.4048
+2026-10-14 14:16:19  INFO   aerial_swin_base_cls3  [fold 2] test accuracy=0.5194 f1=0.5259 qwk=0.4587 mean_absolute_error=0.5000 one_off_accuracy=0.9806 majority_accuracy=0.5431
+2026-10-14 14:16:19  INFO   aerial_swin_base_cls3  [fold 3] train=3489 val=437 (fold 4) test=484
+2026-10-14 14:16:20  INFO   aerial_swin_base_cls3  [fold 3] view=aerial backbone=swin_base weights=timm/swin_base_patch4_window7_224.ms_in22k_ft_in1k
+2026-10-14 14:16:20  INFO   aerial_swin_base_cls3  [fold 3] phase=full trainable params=87,771,299 lr=5e-05
+2026-10-14 14:16:37  INFO   aerial_swin_base_cls3  [fold 3] full epoch 1/20 train_loss=0.9192 val_loss=0.8925 val_qwk=0.2291 lr=5.00e-05 * (18s)
+2026-10-14 14:16:54  INFO   aerial_swin_base_cls3  [fold 3] full epoch 2/20 train_loss=0.8176 val_loss=0.9257 val_qwk=0.4904 lr=5.00e-05 (17s)
+2026-10-14 14:17:11  INFO   aerial_swin_base_cls3  [fold 3] full epoch 3/20 train_loss=0.6732 val_loss=0.9614 val_qwk=0.4919 lr=5.00e-05 (17s)
+2026-10-14 14:17:27  INFO   aerial_swin_base_cls3  [fold 3] full epoch 4/20 train_loss=0.4832 val_loss=1.5397 val_qwk=0.3331 lr=5.00e-05 (17s)
+2026-10-14 14:17:45  INFO   aerial_swin_base_cls3  [fold 3] full epoch 5/20 train_loss=0.3199 val_loss=1.3186 val_qwk=0.3808 lr=5.00e-05 (17s)
+2026-10-14 14:18:01  INFO   aerial_swin_base_cls3  [fold 3] full epoch 6/20 train_loss=0.2320 val_loss=1.9675 val_qwk=0.3813 lr=5.00e-05 (17s)
+2026-10-14 14:18:01  INFO   aerial_swin_base_cls3  [fold 3] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.8925 val_qwk=0.2291
+2026-10-14 14:18:04  INFO   aerial_swin_base_cls3  [fold 3] test accuracy=0.5744 f1=0.3744 qwk=0.2310 mean_absolute_error=0.4256 one_off_accuracy=1.0000 majority_accuracy=0.5310
+2026-10-14 14:18:04  INFO   aerial_swin_base_cls3  [fold 4] train=3545 val=428 (fold 5) test=437
+2026-10-14 14:18:05  INFO   aerial_swin_base_cls3  [fold 4] view=aerial backbone=swin_base weights=timm/swin_base_patch4_window7_224.ms_in22k_ft_in1k
+2026-10-14 14:18:05  INFO   aerial_swin_base_cls3  [fold 4] phase=full trainable params=87,771,299 lr=5e-05
+2026-10-14 14:18:23  INFO   aerial_swin_base_cls3  [fold 4] full epoch 1/20 train_loss=0.9278 val_loss=0.8733 val_qwk=0.3299 lr=5.00e-05 * (18s)
+2026-10-14 14:18:40  INFO   aerial_swin_base_cls3  [fold 4] full epoch 2/20 train_loss=0.8214 val_loss=0.8944 val_qwk=0.4081 lr=5.00e-05 (17s)
+2026-10-14 14:18:57  INFO   aerial_swin_base_cls3  [fold 4] full epoch 3/20 train_loss=0.6689 val_loss=1.0054 val_qwk=0.3947 lr=5.00e-05 (17s)
+2026-10-14 14:19:13  INFO   aerial_swin_base_cls3  [fold 4] full epoch 4/20 train_loss=0.4791 val_loss=1.2136 val_qwk=0.3940 lr=5.00e-05 (17s)
+2026-10-14 14:19:31  INFO   aerial_swin_base_cls3  [fold 4] full epoch 5/20 train_loss=0.3131 val_loss=1.4853 val_qwk=0.3797 lr=5.00e-05 (17s)
+2026-10-14 14:19:48  INFO   aerial_swin_base_cls3  [fold 4] full epoch 6/20 train_loss=0.2321 val_loss=1.8183 val_qwk=0.3711 lr=5.00e-05 (17s)
+2026-10-14 14:19:48  INFO   aerial_swin_base_cls3  [fold 4] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.8733 val_qwk=0.3299
+2026-10-14 14:19:50  INFO   aerial_swin_base_cls3  [fold 4] test accuracy=0.5698 f1=0.4854 qwk=0.3692 mean_absolute_error=0.4416 one_off_accuracy=0.9886 majority_accuracy=0.5011
+2026-10-14 14:19:50  INFO   aerial_swin_base_cls3  [fold 5] train=3620 val=362 (fold 6) test=428
+2026-10-14 14:19:51  INFO   aerial_swin_base_cls3  [fold 5] view=aerial backbone=swin_base weights=timm/swin_base_patch4_window7_224.ms_in22k_ft_in1k
+2026-10-14 14:19:51  INFO   aerial_swin_base_cls3  [fold 5] phase=full trainable params=87,771,299 lr=5e-05
+2026-10-14 14:20:09  INFO   aerial_swin_base_cls3  [fold 5] full epoch 1/20 train_loss=0.9180 val_loss=1.0067 val_qwk=0.3354 lr=5.00e-05 * (18s)
+2026-10-14 14:20:26  INFO   aerial_swin_base_cls3  [fold 5] full epoch 2/20 train_loss=0.8310 val_loss=0.9694 val_qwk=0.2787 lr=5.00e-05 * (17s)
+2026-10-14 14:20:43  INFO   aerial_swin_base_cls3  [fold 5] full epoch 3/20 train_loss=0.6967 val_loss=1.1073 val_qwk=0.3013 lr=5.00e-05 (17s)
+2026-10-14 14:21:00  INFO   aerial_swin_base_cls3  [fold 5] full epoch 4/20 train_loss=0.5148 val_loss=1.4543 val_qwk=0.3627 lr=5.00e-05 (17s)
+2026-10-14 14:21:18  INFO   aerial_swin_base_cls3  [fold 5] full epoch 5/20 train_loss=0.3688 val_loss=1.5823 val_qwk=0.3627 lr=5.00e-05 (18s)
+2026-10-14 14:21:35  INFO   aerial_swin_base_cls3  [fold 5] full epoch 6/20 train_loss=0.2487 val_loss=2.0020 val_qwk=0.2391 lr=5.00e-05 (17s)
+2026-10-14 14:21:53  INFO   aerial_swin_base_cls3  [fold 5] full epoch 7/20 train_loss=0.1994 val_loss=1.8312 val_qwk=0.2730 lr=5.00e-05 (17s)
+2026-10-14 14:21:53  INFO   aerial_swin_base_cls3  [fold 5] full: early stop after 7 epochs, best so far epoch 2 (full) val_loss=0.9694 val_qwk=0.2787
+2026-10-14 14:21:55  INFO   aerial_swin_base_cls3  [fold 5] test accuracy=0.5888 f1=0.5033 qwk=0.4138 mean_absolute_error=0.4206 one_off_accuracy=0.9907 majority_accuracy=0.5164
+2026-10-14 14:21:55  INFO   aerial_swin_base_cls3  [fold 6] train=3659 val=389 (fold 7) test=362
+2026-10-14 14:21:56  INFO   aerial_swin_base_cls3  [fold 6] view=aerial backbone=swin_base weights=timm/swin_base_patch4_window7_224.ms_in22k_ft_in1k
+2026-10-14 14:21:56  INFO   aerial_swin_base_cls3  [fold 6] phase=full trainable params=87,771,299 lr=5e-05
+2026-10-14 14:22:14  INFO   aerial_swin_base_cls3  [fold 6] full epoch 1/20 train_loss=0.8988 val_loss=0.9204 val_qwk=0.3836 lr=5.00e-05 * (18s)
+2026-10-14 14:22:31  INFO   aerial_swin_base_cls3  [fold 6] full epoch 2/20 train_loss=0.8005 val_loss=0.9763 val_qwk=0.3937 lr=5.00e-05 (17s)
+2026-10-14 14:22:49  INFO   aerial_swin_base_cls3  [fold 6] full epoch 3/20 train_loss=0.6537 val_loss=1.2356 val_qwk=0.3510 lr=5.00e-05 (17s)
+2026-10-14 14:23:07  INFO   aerial_swin_base_cls3  [fold 6] full epoch 4/20 train_loss=0.4518 val_loss=1.5056 val_qwk=0.3876 lr=5.00e-05 (18s)
+2026-10-14 14:23:24  INFO   aerial_swin_base_cls3  [fold 6] full epoch 5/20 train_loss=0.3044 val_loss=1.5885 val_qwk=0.3788 lr=5.00e-05 (17s)
+2026-10-14 14:23:41  INFO   aerial_swin_base_cls3  [fold 6] full epoch 6/20 train_loss=0.2303 val_loss=1.8393 val_qwk=0.3269 lr=5.00e-05 (17s)
+2026-10-14 14:23:41  INFO   aerial_swin_base_cls3  [fold 6] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.9204 val_qwk=0.3836
+2026-10-14 14:23:44  INFO   aerial_swin_base_cls3  [fold 6] test accuracy=0.5442 f1=0.3992 qwk=0.2681 mean_absolute_error=0.4669 one_off_accuracy=0.9890 majority_accuracy=0.5276
+2026-10-14 14:23:44  INFO   aerial_swin_base_cls3  [fold 7] train=3635 val=386 (fold 8) test=389
+2026-10-14 14:23:44  INFO   aerial_swin_base_cls3  [fold 7] view=aerial backbone=swin_base weights=timm/swin_base_patch4_window7_224.ms_in22k_ft_in1k
+2026-10-14 14:23:44  INFO   aerial_swin_base_cls3  [fold 7] phase=full trainable params=87,771,299 lr=5e-05
+2026-10-14 14:24:03  INFO   aerial_swin_base_cls3  [fold 7] full epoch 1/20 train_loss=0.9260 val_loss=0.9479 val_qwk=0.4754 lr=5.00e-05 * (18s)
+2026-10-14 14:24:20  INFO   aerial_swin_base_cls3  [fold 7] full epoch 2/20 train_loss=0.8397 val_loss=0.8977 val_qwk=0.4600 lr=5.00e-05 * (17s)
+2026-10-14 14:24:38  INFO   aerial_swin_base_cls3  [fold 7] full epoch 3/20 train_loss=0.7029 val_loss=1.0325 val_qwk=0.3600 lr=5.00e-05 (18s)
+2026-10-14 14:24:55  INFO   aerial_swin_base_cls3  [fold 7] full epoch 4/20 train_loss=0.5239 val_loss=1.0820 val_qwk=0.4153 lr=5.00e-05 (17s)
+2026-10-14 14:25:13  INFO   aerial_swin_base_cls3  [fold 7] full epoch 5/20 train_loss=0.3620 val_loss=1.4140 val_qwk=0.3660 lr=5.00e-05 (17s)
+2026-10-14 14:25:30  INFO   aerial_swin_base_cls3  [fold 7] full epoch 6/20 train_loss=0.2375 val_loss=1.7022 val_qwk=0.3220 lr=5.00e-05 (17s)
+2026-10-14 14:25:47  INFO   aerial_swin_base_cls3  [fold 7] full epoch 7/20 train_loss=0.1860 val_loss=1.7597 val_qwk=0.3857 lr=5.00e-05 (17s)
+2026-10-14 14:25:47  INFO   aerial_swin_base_cls3  [fold 7] full: early stop after 7 epochs, best so far epoch 2 (full) val_loss=0.8977 val_qwk=0.4600
+2026-10-14 14:25:49  INFO   aerial_swin_base_cls3  [fold 7] test accuracy=0.5424 f1=0.5030 qwk=0.3862 mean_absolute_error=0.4833 one_off_accuracy=0.9743 majority_accuracy=0.5141
+2026-10-14 14:25:49  INFO   aerial_swin_base_cls3  [fold 8] train=3599 val=425 (fold 9) test=386
+2026-10-14 14:25:50  INFO   aerial_swin_base_cls3  [fold 8] view=aerial backbone=swin_base weights=timm/swin_base_patch4_window7_224.ms_in22k_ft_in1k
+2026-10-14 14:25:50  INFO   aerial_swin_base_cls3  [fold 8] phase=full trainable params=87,771,299 lr=5e-05
+2026-10-14 14:26:08  INFO   aerial_swin_base_cls3  [fold 8] full epoch 1/20 train_loss=0.9071 val_loss=0.9104 val_qwk=0.2988 lr=5.00e-05 * (18s)
+2026-10-14 14:26:26  INFO   aerial_swin_base_cls3  [fold 8] full epoch 2/20 train_loss=0.8080 val_loss=0.9642 val_qwk=0.3056 lr=5.00e-05 (18s)
+2026-10-14 14:26:43  INFO   aerial_swin_base_cls3  [fold 8] full epoch 3/20 train_loss=0.6454 val_loss=1.2478 val_qwk=0.2506 lr=5.00e-05 (17s)
+2026-10-14 14:27:00  INFO   aerial_swin_base_cls3  [fold 8] full epoch 4/20 train_loss=0.4668 val_loss=1.4745 val_qwk=0.3579 lr=5.00e-05 (17s)
+2026-10-14 14:27:17  INFO   aerial_swin_base_cls3  [fold 8] full epoch 5/20 train_loss=0.3204 val_loss=1.7005 val_qwk=0.2619 lr=5.00e-05 (17s)
+2026-10-14 14:27:35  INFO   aerial_swin_base_cls3  [fold 8] full epoch 6/20 train_loss=0.2417 val_loss=2.0047 val_qwk=0.2385 lr=5.00e-05 (17s)
+2026-10-14 14:27:35  INFO   aerial_swin_base_cls3  [fold 8] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.9104 val_qwk=0.2988
+2026-10-14 14:27:37  INFO   aerial_swin_base_cls3  [fold 8] test accuracy=0.5829 f1=0.4164 qwk=0.3248 mean_absolute_error=0.4171 one_off_accuracy=1.0000 majority_accuracy=0.5337
+2026-10-14 14:27:37  INFO   aerial_swin_base_cls3  [fold 9] train=3453 val=532 (fold 0) test=425
+2026-10-14 14:27:38  INFO   aerial_swin_base_cls3  [fold 9] view=aerial backbone=swin_base weights=timm/swin_base_patch4_window7_224.ms_in22k_ft_in1k
+2026-10-14 14:27:38  INFO   aerial_swin_base_cls3  [fold 9] phase=full trainable params=87,771,299 lr=5e-05
+2026-10-14 14:27:55  INFO   aerial_swin_base_cls3  [fold 9] full epoch 1/20 train_loss=0.9160 val_loss=0.9253 val_qwk=0.3221 lr=5.00e-05 * (18s)
+2026-10-14 14:28:13  INFO   aerial_swin_base_cls3  [fold 9] full epoch 2/20 train_loss=0.8349 val_loss=0.9663 val_qwk=0.3963 lr=5.00e-05 (17s)
+2026-10-14 14:28:29  INFO   aerial_swin_base_cls3  [fold 9] full epoch 3/20 train_loss=0.7244 val_loss=1.0424 val_qwk=0.3572 lr=5.00e-05 (17s)
+2026-10-14 14:28:46  INFO   aerial_swin_base_cls3  [fold 9] full epoch 4/20 train_loss=0.5519 val_loss=1.2547 val_qwk=0.3048 lr=5.00e-05 (17s)
+2026-10-14 14:29:03  INFO   aerial_swin_base_cls3  [fold 9] full epoch 5/20 train_loss=0.3569 val_loss=1.6886 val_qwk=0.2939 lr=5.00e-05 (17s)
+2026-10-14 14:29:20  INFO   aerial_swin_base_cls3  [fold 9] full epoch 6/20 train_loss=0.2576 val_loss=1.9874 val_qwk=0.2697 lr=5.00e-05 (17s)
+2026-10-14 14:29:20  INFO   aerial_swin_base_cls3  [fold 9] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.9253 val_qwk=0.3221
+2026-10-14 14:29:22  INFO   aerial_swin_base_cls3  [fold 9] test accuracy=0.5153 f1=0.4202 qwk=0.3253 mean_absolute_error=0.4871 one_off_accuracy=0.9976 majority_accuracy=0.5012
+2026-10-14 14:29:22  INFO   aerial_swin_base_cls3  [summary] 10 folds -> results/classification/aerial_swin_base_cls3/summary.csv

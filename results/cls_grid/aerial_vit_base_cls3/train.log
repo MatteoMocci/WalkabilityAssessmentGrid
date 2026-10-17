@@ -1,0 +1,113 @@
+2026-10-16 00:42:24  INFO   aerial_vit_base_cls3  run=aerial_vit_base_cls3 view=aerial device=cuda points=4410 with images=4410
+2026-10-16 00:42:24  INFO   aerial_vit_base_cls3  [fold 0] train=3375 val=503 (fold 1) test=532
+2026-10-16 00:42:25  INFO   aerial_vit_base_cls3  [fold 0] view=aerial backbone=vit_base weights=timm/vit_base_patch16_224.augreg2_in21k_ft_in1k
+2026-10-16 00:42:26  INFO   aerial_vit_base_cls3  [fold 0] phase=full trainable params=86,569,963 lr=2e-05
+2026-10-16 00:43:22  INFO   aerial_vit_base_cls3  [fold 0] full epoch 1/20 train_loss=0.9246 val_loss=0.8822 val_qwk=0.4742 val_f1=0.5664 lr=2.00e-05 * (56s)
+2026-10-16 00:43:42  INFO   aerial_vit_base_cls3  [fold 0] full epoch 2/20 train_loss=0.7664 val_loss=1.0503 val_qwk=0.4729 val_f1=0.5338 lr=2.00e-05 (20s)
+2026-10-16 00:44:02  INFO   aerial_vit_base_cls3  [fold 0] full epoch 3/20 train_loss=0.5509 val_loss=1.2386 val_qwk=0.3621 val_f1=0.4917 lr=2.00e-05 (20s)
+2026-10-16 00:44:22  INFO   aerial_vit_base_cls3  [fold 0] full epoch 4/20 train_loss=0.3591 val_loss=1.6807 val_qwk=0.4099 val_f1=0.5116 lr=2.00e-05 (20s)
+2026-10-16 00:44:42  INFO   aerial_vit_base_cls3  [fold 0] full epoch 5/20 train_loss=0.2586 val_loss=2.2684 val_qwk=0.4090 val_f1=0.4817 lr=2.00e-05 (20s)
+2026-10-16 00:45:01  INFO   aerial_vit_base_cls3  [fold 0] full epoch 6/20 train_loss=0.2103 val_loss=1.8020 val_qwk=0.3504 val_f1=0.4614 lr=2.00e-05 (20s)
+2026-10-16 00:45:01  INFO   aerial_vit_base_cls3  [fold 0] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.8822 val_qwk=0.4742
+2026-10-16 00:45:04  INFO   aerial_vit_base_cls3  [fold 0] test accuracy=0.4568 f1=0.4522 qwk=0.3171 mean_absolute_error=0.5846 one_off_accuracy=0.9586 majority_accuracy=0.4868
+2026-10-16 00:45:04  INFO   aerial_vit_base_cls3  [fold 1] train=3443 val=464 (fold 2) test=503
+2026-10-16 00:45:05  INFO   aerial_vit_base_cls3  [fold 1] view=aerial backbone=vit_base weights=timm/vit_base_patch16_224.augreg2_in21k_ft_in1k
+2026-10-16 00:45:05  INFO   aerial_vit_base_cls3  [fold 1] phase=full trainable params=86,569,963 lr=2e-05
+2026-10-16 00:45:26  INFO   aerial_vit_base_cls3  [fold 1] full epoch 1/20 train_loss=0.9371 val_loss=0.8650 val_qwk=0.4372 val_f1=0.5393 lr=2.00e-05 * (21s)
+2026-10-16 00:45:46  INFO   aerial_vit_base_cls3  [fold 1] full epoch 2/20 train_loss=0.7768 val_loss=0.9835 val_qwk=0.3994 val_f1=0.5078 lr=2.00e-05 (20s)
+2026-10-16 00:46:06  INFO   aerial_vit_base_cls3  [fold 1] full epoch 3/20 train_loss=0.5474 val_loss=1.3500 val_qwk=0.2869 val_f1=0.4429 lr=2.00e-05 (20s)
+2026-10-16 00:46:27  INFO   aerial_vit_base_cls3  [fold 1] full epoch 4/20 train_loss=0.3534 val_loss=1.7949 val_qwk=0.3297 val_f1=0.4638 lr=2.00e-05 (20s)
+2026-10-16 00:46:47  INFO   aerial_vit_base_cls3  [fold 1] full epoch 5/20 train_loss=0.2600 val_loss=1.5000 val_qwk=0.3700 val_f1=0.5003 lr=2.00e-05 (20s)
+2026-10-16 00:47:07  INFO   aerial_vit_base_cls3  [fold 1] full epoch 6/20 train_loss=0.2214 val_loss=1.7873 val_qwk=0.3618 val_f1=0.5159 lr=2.00e-05 (20s)
+2026-10-16 00:47:07  INFO   aerial_vit_base_cls3  [fold 1] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.8650 val_qwk=0.4372
+2026-10-16 00:47:09  INFO   aerial_vit_base_cls3  [fold 1] test accuracy=0.5408 f1=0.5453 qwk=0.4505 mean_absolute_error=0.4851 one_off_accuracy=0.9742 majority_accuracy=0.4672
+2026-10-16 00:47:09  INFO   aerial_vit_base_cls3  [fold 2] train=3462 val=484 (fold 3) test=464
+2026-10-16 00:47:10  INFO   aerial_vit_base_cls3  [fold 2] view=aerial backbone=vit_base weights=timm/vit_base_patch16_224.augreg2_in21k_ft_in1k
+2026-10-16 00:47:10  INFO   aerial_vit_base_cls3  [fold 2] phase=full trainable params=86,569,963 lr=2e-05
+2026-10-16 00:47:31  INFO   aerial_vit_base_cls3  [fold 2] full epoch 1/20 train_loss=0.9277 val_loss=0.9896 val_qwk=0.3845 val_f1=0.5066 lr=2.00e-05 * (21s)
+2026-10-16 00:47:52  INFO   aerial_vit_base_cls3  [fold 2] full epoch 2/20 train_loss=0.7680 val_loss=0.9526 val_qwk=0.3435 val_f1=0.4681 lr=2.00e-05 * (20s)
+2026-10-16 00:48:12  INFO   aerial_vit_base_cls3  [fold 2] full epoch 3/20 train_loss=0.5443 val_loss=1.1558 val_qwk=0.3493 val_f1=0.4993 lr=2.00e-05 (20s)
+2026-10-16 00:48:32  INFO   aerial_vit_base_cls3  [fold 2] full epoch 4/20 train_loss=0.3578 val_loss=1.9185 val_qwk=0.3628 val_f1=0.4786 lr=2.00e-05 (20s)
+2026-10-16 00:48:53  INFO   aerial_vit_base_cls3  [fold 2] full epoch 5/20 train_loss=0.2585 val_loss=2.2457 val_qwk=0.3727 val_f1=0.4850 lr=2.00e-05 (20s)
+2026-10-16 00:49:13  INFO   aerial_vit_base_cls3  [fold 2] full epoch 6/20 train_loss=0.2173 val_loss=1.9645 val_qwk=0.4004 val_f1=0.5194 lr=2.00e-05 (20s)
+2026-10-16 00:49:34  INFO   aerial_vit_base_cls3  [fold 2] full epoch 7/20 train_loss=0.1732 val_loss=2.0940 val_qwk=0.3103 val_f1=0.4556 lr=2.00e-05 (20s)
+2026-10-16 00:49:34  INFO   aerial_vit_base_cls3  [fold 2] full: early stop after 7 epochs, best so far epoch 2 (full) val_loss=0.9526 val_qwk=0.3435
+2026-10-16 00:49:36  INFO   aerial_vit_base_cls3  [fold 2] test accuracy=0.5797 f1=0.4581 qwk=0.3239 mean_absolute_error=0.4267 one_off_accuracy=0.9935 majority_accuracy=0.5431
+2026-10-16 00:49:36  INFO   aerial_vit_base_cls3  [fold 3] train=3489 val=437 (fold 4) test=484
+2026-10-16 00:49:37  INFO   aerial_vit_base_cls3  [fold 3] view=aerial backbone=vit_base weights=timm/vit_base_patch16_224.augreg2_in21k_ft_in1k
+2026-10-16 00:49:37  INFO   aerial_vit_base_cls3  [fold 3] phase=full trainable params=86,569,963 lr=2e-05
+2026-10-16 00:49:58  INFO   aerial_vit_base_cls3  [fold 3] full epoch 1/20 train_loss=0.9380 val_loss=0.8957 val_qwk=0.3352 val_f1=0.4503 lr=2.00e-05 * (21s)
+2026-10-16 00:50:19  INFO   aerial_vit_base_cls3  [fold 3] full epoch 2/20 train_loss=0.8006 val_loss=0.9685 val_qwk=0.4096 val_f1=0.5046 lr=2.00e-05 (20s)
+2026-10-16 00:50:39  INFO   aerial_vit_base_cls3  [fold 3] full epoch 3/20 train_loss=0.6129 val_loss=1.1430 val_qwk=0.3655 val_f1=0.4813 lr=2.00e-05 (21s)
+2026-10-16 00:51:00  INFO   aerial_vit_base_cls3  [fold 3] full epoch 4/20 train_loss=0.4118 val_loss=1.8418 val_qwk=0.3309 val_f1=0.4570 lr=2.00e-05 (20s)
+2026-10-16 00:51:20  INFO   aerial_vit_base_cls3  [fold 3] full epoch 5/20 train_loss=0.2868 val_loss=1.8495 val_qwk=0.3631 val_f1=0.4571 lr=2.00e-05 (20s)
+2026-10-16 00:51:40  INFO   aerial_vit_base_cls3  [fold 3] full epoch 6/20 train_loss=0.2123 val_loss=2.4562 val_qwk=0.3235 val_f1=0.4675 lr=2.00e-05 (20s)
+2026-10-16 00:51:40  INFO   aerial_vit_base_cls3  [fold 3] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.8957 val_qwk=0.3352
+2026-10-16 00:51:43  INFO   aerial_vit_base_cls3  [fold 3] test accuracy=0.5930 f1=0.4669 qwk=0.3847 mean_absolute_error=0.4174 one_off_accuracy=0.9897 majority_accuracy=0.5310
+2026-10-16 00:51:43  INFO   aerial_vit_base_cls3  [fold 4] train=3545 val=428 (fold 5) test=437
+2026-10-16 00:51:44  INFO   aerial_vit_base_cls3  [fold 4] view=aerial backbone=vit_base weights=timm/vit_base_patch16_224.augreg2_in21k_ft_in1k
+2026-10-16 00:51:44  INFO   aerial_vit_base_cls3  [fold 4] phase=full trainable params=86,569,963 lr=2e-05
+2026-10-16 00:52:05  INFO   aerial_vit_base_cls3  [fold 4] full epoch 1/20 train_loss=0.9335 val_loss=0.8758 val_qwk=0.4212 val_f1=0.4999 lr=2.00e-05 * (22s)
+2026-10-16 00:52:26  INFO   aerial_vit_base_cls3  [fold 4] full epoch 2/20 train_loss=0.7737 val_loss=0.9112 val_qwk=0.4023 val_f1=0.4990 lr=2.00e-05 (21s)
+2026-10-16 00:52:47  INFO   aerial_vit_base_cls3  [fold 4] full epoch 3/20 train_loss=0.5586 val_loss=1.1701 val_qwk=0.3909 val_f1=0.5077 lr=2.00e-05 (21s)
+2026-10-16 00:53:07  INFO   aerial_vit_base_cls3  [fold 4] full epoch 4/20 train_loss=0.3624 val_loss=1.4232 val_qwk=0.3229 val_f1=0.4748 lr=2.00e-05 (21s)
+2026-10-16 00:53:28  INFO   aerial_vit_base_cls3  [fold 4] full epoch 5/20 train_loss=0.2655 val_loss=1.9191 val_qwk=0.3442 val_f1=0.4775 lr=2.00e-05 (21s)
+2026-10-16 00:53:49  INFO   aerial_vit_base_cls3  [fold 4] full epoch 6/20 train_loss=0.2004 val_loss=2.1100 val_qwk=0.3496 val_f1=0.4755 lr=2.00e-05 (21s)
+2026-10-16 00:53:49  INFO   aerial_vit_base_cls3  [fold 4] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.8758 val_qwk=0.4212
+2026-10-16 00:53:51  INFO   aerial_vit_base_cls3  [fold 4] test accuracy=0.5423 f1=0.4904 qwk=0.3887 mean_absolute_error=0.4737 one_off_accuracy=0.9840 majority_accuracy=0.5011
+2026-10-16 00:53:51  INFO   aerial_vit_base_cls3  [fold 5] train=3620 val=362 (fold 6) test=428
+2026-10-16 00:53:52  INFO   aerial_vit_base_cls3  [fold 5] view=aerial backbone=vit_base weights=timm/vit_base_patch16_224.augreg2_in21k_ft_in1k
+2026-10-16 00:53:52  INFO   aerial_vit_base_cls3  [fold 5] phase=full trainable params=86,569,963 lr=2e-05
+2026-10-16 00:54:14  INFO   aerial_vit_base_cls3  [fold 5] full epoch 1/20 train_loss=0.9300 val_loss=0.9121 val_qwk=0.2472 val_f1=0.3921 lr=2.00e-05 * (22s)
+2026-10-16 00:54:35  INFO   aerial_vit_base_cls3  [fold 5] full epoch 2/20 train_loss=0.7685 val_loss=1.0864 val_qwk=0.3482 val_f1=0.4320 lr=2.00e-05 (21s)
+2026-10-16 00:54:56  INFO   aerial_vit_base_cls3  [fold 5] full epoch 3/20 train_loss=0.5509 val_loss=1.5445 val_qwk=0.2935 val_f1=0.4326 lr=2.00e-05 (21s)
+2026-10-16 00:55:17  INFO   aerial_vit_base_cls3  [fold 5] full epoch 4/20 train_loss=0.3567 val_loss=1.6817 val_qwk=0.3073 val_f1=0.4465 lr=2.00e-05 (21s)
+2026-10-16 00:55:38  INFO   aerial_vit_base_cls3  [fold 5] full epoch 5/20 train_loss=0.2723 val_loss=1.8426 val_qwk=0.3140 val_f1=0.4540 lr=2.00e-05 (21s)
+2026-10-16 00:55:59  INFO   aerial_vit_base_cls3  [fold 5] full epoch 6/20 train_loss=0.2059 val_loss=2.6303 val_qwk=0.1894 val_f1=0.3623 lr=2.00e-05 (21s)
+2026-10-16 00:55:59  INFO   aerial_vit_base_cls3  [fold 5] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.9121 val_qwk=0.2472
+2026-10-16 00:56:01  INFO   aerial_vit_base_cls3  [fold 5] test accuracy=0.5724 f1=0.4626 qwk=0.3431 mean_absolute_error=0.4346 one_off_accuracy=0.9930 majority_accuracy=0.5164
+2026-10-16 00:56:01  INFO   aerial_vit_base_cls3  [fold 6] train=3659 val=389 (fold 7) test=362
+2026-10-16 00:56:02  INFO   aerial_vit_base_cls3  [fold 6] view=aerial backbone=vit_base weights=timm/vit_base_patch16_224.augreg2_in21k_ft_in1k
+2026-10-16 00:56:02  INFO   aerial_vit_base_cls3  [fold 6] phase=full trainable params=86,569,963 lr=2e-05
+2026-10-16 00:56:37  INFO   aerial_vit_base_cls3  [fold 6] full epoch 1/20 train_loss=0.9293 val_loss=0.9524 val_qwk=0.4148 val_f1=0.5142 lr=2.00e-05 * (35s)
+2026-10-16 00:56:58  INFO   aerial_vit_base_cls3  [fold 6] full epoch 2/20 train_loss=0.7765 val_loss=0.9854 val_qwk=0.3037 val_f1=0.4209 lr=2.00e-05 (21s)
+2026-10-16 00:57:20  INFO   aerial_vit_base_cls3  [fold 6] full epoch 3/20 train_loss=0.5634 val_loss=1.1982 val_qwk=0.3456 val_f1=0.4704 lr=2.00e-05 (21s)
+2026-10-16 00:57:41  INFO   aerial_vit_base_cls3  [fold 6] full epoch 4/20 train_loss=0.3637 val_loss=1.7134 val_qwk=0.3210 val_f1=0.4730 lr=2.00e-05 (21s)
+2026-10-16 00:58:02  INFO   aerial_vit_base_cls3  [fold 6] full epoch 5/20 train_loss=0.2536 val_loss=1.8425 val_qwk=0.3502 val_f1=0.4788 lr=2.00e-05 (21s)
+2026-10-16 00:58:24  INFO   aerial_vit_base_cls3  [fold 6] full epoch 6/20 train_loss=0.2026 val_loss=1.9711 val_qwk=0.3850 val_f1=0.5048 lr=2.00e-05 (22s)
+2026-10-16 00:58:24  INFO   aerial_vit_base_cls3  [fold 6] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.9524 val_qwk=0.4148
+2026-10-16 00:58:26  INFO   aerial_vit_base_cls3  [fold 6] test accuracy=0.4558 f1=0.4064 qwk=0.2581 mean_absolute_error=0.5829 one_off_accuracy=0.9613 majority_accuracy=0.5276
+2026-10-16 00:58:26  INFO   aerial_vit_base_cls3  [fold 7] train=3635 val=386 (fold 8) test=389
+2026-10-16 00:58:27  INFO   aerial_vit_base_cls3  [fold 7] view=aerial backbone=vit_base weights=timm/vit_base_patch16_224.augreg2_in21k_ft_in1k
+2026-10-16 00:58:27  INFO   aerial_vit_base_cls3  [fold 7] phase=full trainable params=86,569,963 lr=2e-05
+2026-10-16 00:58:49  INFO   aerial_vit_base_cls3  [fold 7] full epoch 1/20 train_loss=0.9311 val_loss=0.9065 val_qwk=0.3276 val_f1=0.4302 lr=2.00e-05 * (22s)
+2026-10-16 00:59:10  INFO   aerial_vit_base_cls3  [fold 7] full epoch 2/20 train_loss=0.7749 val_loss=1.0158 val_qwk=0.2498 val_f1=0.4053 lr=2.00e-05 (21s)
+2026-10-16 00:59:32  INFO   aerial_vit_base_cls3  [fold 7] full epoch 3/20 train_loss=0.5447 val_loss=1.2690 val_qwk=0.3706 val_f1=0.4899 lr=2.00e-05 (21s)
+2026-10-16 00:59:53  INFO   aerial_vit_base_cls3  [fold 7] full epoch 4/20 train_loss=0.3530 val_loss=1.4645 val_qwk=0.3693 val_f1=0.4882 lr=2.00e-05 (22s)
+2026-10-16 01:00:14  INFO   aerial_vit_base_cls3  [fold 7] full epoch 5/20 train_loss=0.2560 val_loss=1.8016 val_qwk=0.3337 val_f1=0.4611 lr=2.00e-05 (21s)
+2026-10-16 01:00:36  INFO   aerial_vit_base_cls3  [fold 7] full epoch 6/20 train_loss=0.2087 val_loss=1.9915 val_qwk=0.3206 val_f1=0.4644 lr=2.00e-05 (21s)
+2026-10-16 01:00:36  INFO   aerial_vit_base_cls3  [fold 7] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.9065 val_qwk=0.3276
+2026-10-16 01:00:38  INFO   aerial_vit_base_cls3  [fold 7] test accuracy=0.5450 f1=0.3980 qwk=0.2937 mean_absolute_error=0.4627 one_off_accuracy=0.9923 majority_accuracy=0.5141
+2026-10-16 01:00:38  INFO   aerial_vit_base_cls3  [fold 8] train=3599 val=425 (fold 9) test=386
+2026-10-16 01:00:39  INFO   aerial_vit_base_cls3  [fold 8] view=aerial backbone=vit_base weights=timm/vit_base_patch16_224.augreg2_in21k_ft_in1k
+2026-10-16 01:00:39  INFO   aerial_vit_base_cls3  [fold 8] phase=full trainable params=86,569,963 lr=2e-05
+2026-10-16 01:01:00  INFO   aerial_vit_base_cls3  [fold 8] full epoch 1/20 train_loss=0.9276 val_loss=1.0566 val_qwk=0.4145 val_f1=0.4681 lr=2.00e-05 * (22s)
+2026-10-16 01:01:21  INFO   aerial_vit_base_cls3  [fold 8] full epoch 2/20 train_loss=0.7714 val_loss=1.1500 val_qwk=0.4162 val_f1=0.5009 lr=2.00e-05 (21s)
+2026-10-16 01:01:43  INFO   aerial_vit_base_cls3  [fold 8] full epoch 3/20 train_loss=0.5587 val_loss=1.2918 val_qwk=0.2459 val_f1=0.4190 lr=2.00e-05 (21s)
+2026-10-16 01:02:04  INFO   aerial_vit_base_cls3  [fold 8] full epoch 4/20 train_loss=0.3714 val_loss=1.9118 val_qwk=0.2380 val_f1=0.3938 lr=2.00e-05 (21s)
+2026-10-16 01:02:25  INFO   aerial_vit_base_cls3  [fold 8] full epoch 5/20 train_loss=0.2633 val_loss=2.1332 val_qwk=0.2526 val_f1=0.4242 lr=2.00e-05 (21s)
+2026-10-16 01:02:46  INFO   aerial_vit_base_cls3  [fold 8] full epoch 6/20 train_loss=0.2117 val_loss=2.0841 val_qwk=0.2807 val_f1=0.4242 lr=2.00e-05 (21s)
+2026-10-16 01:02:46  INFO   aerial_vit_base_cls3  [fold 8] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=1.0566 val_qwk=0.4145
+2026-10-16 01:02:48  INFO   aerial_vit_base_cls3  [fold 8] test accuracy=0.5052 f1=0.5091 qwk=0.4405 mean_absolute_error=0.5440 one_off_accuracy=0.9508 majority_accuracy=0.5337
+2026-10-16 01:02:48  INFO   aerial_vit_base_cls3  [fold 9] train=3453 val=532 (fold 0) test=425
+2026-10-16 01:02:49  INFO   aerial_vit_base_cls3  [fold 9] view=aerial backbone=vit_base weights=timm/vit_base_patch16_224.augreg2_in21k_ft_in1k
+2026-10-16 01:02:49  INFO   aerial_vit_base_cls3  [fold 9] phase=full trainable params=86,569,963 lr=2e-05
+2026-10-16 01:03:11  INFO   aerial_vit_base_cls3  [fold 9] full epoch 1/20 train_loss=0.9195 val_loss=0.9405 val_qwk=0.3209 val_f1=0.4336 lr=2.00e-05 * (22s)
+2026-10-16 01:03:31  INFO   aerial_vit_base_cls3  [fold 9] full epoch 2/20 train_loss=0.7481 val_loss=1.0723 val_qwk=0.2208 val_f1=0.4048 lr=2.00e-05 (20s)
+2026-10-16 01:03:51  INFO   aerial_vit_base_cls3  [fold 9] full epoch 3/20 train_loss=0.5140 val_loss=1.5088 val_qwk=0.2202 val_f1=0.3941 lr=2.00e-05 (20s)
+2026-10-16 01:04:12  INFO   aerial_vit_base_cls3  [fold 9] full epoch 4/20 train_loss=0.3291 val_loss=1.6195 val_qwk=0.3360 val_f1=0.4605 lr=2.00e-05 (21s)
+2026-10-16 01:04:32  INFO   aerial_vit_base_cls3  [fold 9] full epoch 5/20 train_loss=0.2415 val_loss=2.0028 val_qwk=0.2726 val_f1=0.4313 lr=2.00e-05 (20s)
+2026-10-16 01:04:53  INFO   aerial_vit_base_cls3  [fold 9] full epoch 6/20 train_loss=0.1972 val_loss=2.1407 val_qwk=0.2528 val_f1=0.4326 lr=2.00e-05 (21s)
+2026-10-16 01:04:53  INFO   aerial_vit_base_cls3  [fold 9] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.9405 val_qwk=0.3209
+2026-10-16 01:04:55  INFO   aerial_vit_base_cls3  [fold 9] test accuracy=0.5365 f1=0.4390 qwk=0.3495 mean_absolute_error=0.4847 one_off_accuracy=0.9788 majority_accuracy=0.5012
+2026-10-16 01:04:55  INFO   aerial_vit_base_cls3  [summary] 10 folds -> results/cls_grid/aerial_vit_base_cls3/summary.csv

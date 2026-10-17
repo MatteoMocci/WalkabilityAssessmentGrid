@@ -1,0 +1,1265 @@
+2026-10-14 10:58:22  writing the report to results/report
+results/street_swin_base_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/street_swin_base_ce: 10 folds -> metrics_by_fold.csv, summary_full.csv
+**Discrete class vs raters**
+
+| Metric | street_swin_base_ordinal | street_swin_base_ce | Human (rater vs rater) | Δ street_swin_base_ce − street_swin_base_ordinal (p) |
+|---|---|---|---|---|
+| Accuracy (exact) | 0.367 ± 0.024 | 0.366 ± 0.026 | 0.306 ± 0.017 | -0.002 (0.770) |
+| One-off accuracy | 0.842 ± 0.022 | 0.847 ± 0.019 | 0.742 ± 0.020 | +0.004 (0.131) |
+| Macro-F1 | 0.301 ± 0.026 | 0.294 ± 0.025 | 0.293 ± 0.017 | -0.008 (0.160) |
+| MAE | 0.815 ± 0.051 | 0.812 ± 0.051 | 1.030 ± 0.035 | -0.002 (0.770) |
+| AMAE (macro MAE) | 0.930 ± 0.044 | 0.937 ± 0.039 | 1.108 ± 0.038 | +0.008 (0.492) |
+| MMAE (worst-class MAE) | 1.480 ± 0.190 | 1.487 ± 0.197 | 1.514 ± 0.164 | +0.008 (0.557) |
+| Quadratic weighted kappa | 0.451 ± 0.042 | 0.446 ± 0.041 | 0.342 ± 0.029 | -0.005 (0.432) |
+| Krippendorff alpha (ordinal) | 0.440 ± 0.044 | 0.440 ± 0.039 | 0.336 ± 0.031 | +0.000 (0.922) |
+| Krippendorff alpha (interval) | 0.446 ± 0.043 | 0.443 ± 0.042 | 0.343 ± 0.029 | -0.003 (0.557) |
+| Recall class 1 | 0.245 ± 0.119 | 0.217 ± 0.106 | 0.357 ± 0.020 | -0.028 (0.098) |
+| Recall class 5 | 0.028 ± 0.031 | 0.025 ± 0.039 | 0.182 ± 0.070 | -0.004 (0.625) |
+
+**Discrete class, QWK-tuned thresholds**
+
+| Metric | street_swin_base_ordinal | street_swin_base_ce | Human (rater vs rater) | Δ street_swin_base_ce − street_swin_base_ordinal (p) |
+|---|---|---|---|---|
+| Quadratic weighted kappa | 0.487 ± 0.041 | 0.481 ± 0.048 |  | -0.007 (0.322) |
+| MAE | 0.889 ± 0.083 | 0.881 ± 0.079 |  | -0.008 (0.426) |
+| Accuracy (exact) | 0.361 ± 0.036 | 0.362 ± 0.027 |  | +0.001 (0.652) |
+| One-off accuracy | 0.801 ± 0.036 | 0.808 ± 0.035 |  | +0.008 (0.232) |
+| Macro-F1 | 0.338 ± 0.030 | 0.329 ± 0.031 |  | -0.008 (0.322) |
+| AMAE (macro MAE) | 0.930 ± 0.056 | 0.939 ± 0.055 |  | +0.009 (0.492) |
+| Recall class 1 | 0.573 ± 0.097 | 0.578 ± 0.095 |  | +0.005 (0.719) |
+| Recall class 5 | 0.222 ± 0.138 | 0.204 ± 0.181 |  | -0.018 (0.547) |
+
+**Continuous score vs mean rating**
+
+| Metric | street_swin_base_ordinal | street_swin_base_ce | Human (rater vs rater) | Δ street_swin_base_ce − street_swin_base_ordinal (p) |
+|---|---|---|---|---|
+| Spearman rho | 0.604 ± 0.054 | 0.604 ± 0.055 |  | +0.000 (0.922) |
+| Kendall tau-b | 0.458 ± 0.047 | 0.459 ± 0.047 |  | +0.000 (0.770) |
+| Pearson r | 0.632 ± 0.046 | 0.631 ± 0.049 |  | -0.002 (0.557) |
+| R2 | 0.360 ± 0.086 | 0.373 ± 0.075 |  | +0.012 (0.131) |
+| MAE | 0.621 ± 0.040 | 0.616 ± 0.035 |  | -0.005 (0.232) |
+| RMSE | 0.780 ± 0.050 | 0.773 ± 0.044 |  | -0.007 (0.105) |
+
+**Probabilities vs soft targets**
+
+| Metric | street_swin_base_ordinal | street_swin_base_ce | Human (rater vs rater) | Δ street_swin_base_ce − street_swin_base_ordinal (p) |
+|---|---|---|---|---|
+| Cumulative BCE | 0.440 ± 0.018 | 0.436 ± 0.016 |  | -0.004 (0.020) |
+| Brier P(Y>1) | 0.048 ± 0.008 | 0.049 ± 0.009 |  | +0.001 (0.105) |
+| Brier P(Y>2) | 0.099 ± 0.013 | 0.097 ± 0.012 |  | -0.002 (0.105) |
+| Brier P(Y>3) | 0.112 ± 0.014 | 0.109 ± 0.010 |  | -0.003 (0.131) |
+| Brier P(Y>4) | 0.050 ± 0.008 | 0.048 ± 0.007 |  | -0.001 (0.105) |
+| AUC P(Y>1), unanimous points | 0.950 ± 0.021 | 0.944 ± 0.024 |  | -0.005 (0.027) |
+| AUC P(Y>2), unanimous points | 0.906 ± 0.027 | 0.907 ± 0.028 |  | +0.001 (0.492) |
+| AUC P(Y>3), unanimous points | 0.850 ± 0.047 | 0.848 ± 0.050 |  | -0.002 (0.375) |
+| AUC P(Y>4), unanimous points | 0.823 ± 0.062 | 0.821 ± 0.066 |  | -0.002 (1.000) |
+| Predicted spread vs rater disagreement (rho) | 0.064 ± 0.052 | 0.058 ± 0.054 |  | -0.006 (0.492) |
+| Monotonicity violations (%) | 0.154 ± 0.488 | 0.000 ± 0.000 |  | -0.154 (1.000) |
+
+CE argmax decision (reference only): street_swin_base_ce: accuracy 0.367 ± 0.024, QWK 0.467 ± 0.032
+
+Folds: 10 paired. Human column = one rater scored against the other on the same test points. Correlation ceiling for the continuous score, sqrt(ICC(1,2)): 0.714 ± 0.023. p = paired Wilcoxon signed-rank over folds.
+QWK-tuned thresholds on P(Y>k) were tuned on: street_swin_base_ordinal: cross-fitted on other folds; street_swin_base_ce: cross-fitted on other folds
+
+-> results/report/01_ordinal_vs_ce/comparison.md
+=== street_swin_base_ordinal (head=ordinal, 10 folds; mean ± SD over folds; p = paired Wilcoxon vs strict)
+
+metric                                  strict                   round              tuned_prob             tuned_score
+qwk                                0.451±0.042   0.421±0.047 (p=0.004)   0.487±0.041 (p=0.002)   0.485±0.049 (p=0.002)
+mean_absolute_error                0.815±0.051   0.805±0.044 (p=0.039)   0.889±0.083 (p=0.002)   0.888±0.074 (p=0.002)
+accuracy                           0.367±0.024   0.358±0.023 (p=0.010)   0.361±0.036 (p=0.432)   0.364±0.030 (p=0.426)
+one_off_accuracy                   0.842±0.022   0.853±0.019 (p=0.002)   0.801±0.036 (p=0.002)   0.799±0.037 (p=0.002)
+f1                                 0.301±0.026   0.260±0.029 (p=0.002)   0.338±0.030 (p=0.002)   0.338±0.023 (p=0.002)
+amae                               0.930±0.044   0.946±0.044 (p=0.010)   0.930±0.056 (p=1.000)   0.932±0.055 (p=0.695)
+recall_1                           0.245±0.119   0.089±0.080 (p=0.002)   0.573±0.097 (p=0.002)   0.594±0.096 (p=0.002)
+recall_5                           0.028±0.031   0.010±0.011 (p=0.031)   0.222±0.138 (p=0.004)   0.214±0.130 (p=0.004)
+share_1                            0.055±0.033   0.018±0.017 (p=0.002)   0.167±0.047 (p=0.002)   0.176±0.042 (p=0.002)
+share_5                            0.009±0.011   0.003±0.004 (p=0.031)   0.085±0.063 (p=0.002)   0.077±0.051 (p=0.002)
+
+raters' class shares: 1:0.125 2:0.212 3:0.273 4:0.278 5:0.112
+tuned_prob cut points (mean over folds): 0.73 0.55 0.43 0.27   (SD 0.00 0.01 0.01 0.01)
+tuned_score cut points (mean over folds): 2.26 2.75 3.29 3.97   (SD 0.02 0.03 0.07 0.02)
+
+confusion, strict (rows = rater class, % of row; cols = predicted 1..5)
+  1:  24.8  45.4  21.7   8.0   0.1
+  2:   6.7  31.3  43.5  18.2   0.2
+  3:   2.4  14.8  47.2  35.3   0.3
+  4:   1.1   9.0  38.2  50.1   1.6
+  5:   1.0   7.1  31.3  57.3   3.2
+
+confusion, round (rows = rater class, % of row; cols = predicted 1..5)
+  1:   9.0  58.4  26.6   6.0   0.0
+  2:   1.9  31.5  52.4  14.0   0.1
+  3:   0.8  13.1  57.9  28.1   0.0
+  4:   0.2   7.8  47.6  43.8   0.6
+  5:   0.4   6.2  38.0  54.3   1.1
+
+confusion, tuned_prob (rows = rater class, % of row; cols = predicted 1..5)
+  1:  57.6  15.0  15.8  10.8   0.8
+  2:  24.0  20.0  29.4  23.9   2.7
+  3:   8.9  11.6  31.1  42.8   5.7
+  4:   5.0   6.8  24.9  50.2  13.1
+  5:   3.9   5.6  19.9  48.2  22.5
+
+confusion, tuned_score (rows = rater class, % of row; cols = predicted 1..5)
+  1:  59.7  13.2  15.9  10.6   0.5
+  2:  25.9  18.0  30.7  23.1   2.3
+  3:   9.8  11.4  33.3  41.0   4.4
+  4:   5.4   7.0  26.2  49.3  12.1
+  5:   3.9   6.2  22.5  45.0  22.5
+
+=== street_swin_base_ce (head=ce, 10 folds; mean ± SD over folds; p = paired Wilcoxon vs strict)
+
+metric                                  strict                   round              tuned_prob             tuned_score                  argmax
+qwk                                0.446±0.041   0.412±0.049 (p=0.002)   0.481±0.048 (p=0.006)   0.489±0.043 (p=0.004)   0.467±0.032 (p=0.037)
+mean_absolute_error                0.812±0.051   0.804±0.042 (p=0.027)   0.881±0.079 (p=0.002)   0.872±0.071 (p=0.002)   0.852±0.063 (p=0.004)
+accuracy                           0.366±0.026   0.358±0.022 (p=0.008)   0.362±0.027 (p=0.496)   0.365±0.026 (p=0.820)   0.367±0.024 (p=0.695)
+one_off_accuracy                   0.847±0.019   0.854±0.018 (p=0.006)   0.808±0.035 (p=0.002)   0.812±0.031 (p=0.002)   0.823±0.026 (p=0.002)
+f1                                 0.294±0.025   0.255±0.022 (p=0.002)   0.329±0.031 (p=0.006)   0.338±0.025 (p=0.002)   0.310±0.027 (p=0.232)
+amae                               0.937±0.039   0.955±0.040 (p=0.004)   0.939±0.055 (p=0.922)   0.929±0.049 (p=0.193)   0.935±0.037 (p=1.000)
+recall_1                           0.217±0.106   0.076±0.068 (p=0.002)   0.578±0.095 (p=0.002)   0.558±0.078 (p=0.002)   0.402±0.163 (p=0.002)
+recall_5                           0.025±0.039   0.008±0.012 (p=0.125)   0.204±0.181 (p=0.004)   0.199±0.182 (p=0.004)   0.065±0.068 (p=0.031)
+share_1                            0.051±0.031   0.016±0.014 (p=0.002)   0.181±0.064 (p=0.002)   0.168±0.051 (p=0.002)   0.109±0.067 (p=0.002)
+share_5                            0.009±0.012   0.003±0.005 (p=0.125)   0.076±0.074 (p=0.002)   0.075±0.076 (p=0.002)   0.024±0.026 (p=0.031)
+
+raters' class shares: 1:0.125 2:0.212 3:0.273 4:0.278 5:0.112
+tuned_prob cut points (mean over folds): 0.78 0.55 0.49 0.30   (SD 0.05 0.09 0.02 0.01)
+tuned_score cut points (mean over folds): 2.27 2.83 3.33 3.97   (SD 0.03 0.01 0.01 0.02)
+
+confusion, strict (rows = rater class, % of row; cols = predicted 1..5)
+  1:  21.8  46.5  22.5   9.1   0.0
+  2:   5.9  31.4  44.3  18.2   0.2
+  3:   2.2  14.2  46.4  36.8   0.4
+  4:   1.3   7.9  37.8  51.6   1.5
+  5:   0.8   6.4  29.3  60.4   3.1
+
+confusion, round (rows = rater class, % of row; cols = predicted 1..5)
+  1:   7.7  57.7  28.6   6.0   0.0
+  2:   1.7  30.0  54.9  13.4   0.1
+  3:   0.6  12.1  59.8  27.4   0.0
+  4:   0.3   7.4  48.0  43.8   0.6
+  5:   0.3   5.7  39.2  53.9   0.9
+
+confusion, tuned_prob (rows = rater class, % of row; cols = predicted 1..5)
+  1:  57.9  16.5  15.7   9.0   0.8
+  2:  26.1  18.9  34.3  18.6   2.1
+  3:  10.3  10.1  39.3  35.9   4.4
+  4:   6.3   5.6  33.7  42.1  12.2
+  5:   4.2   5.0  27.3  40.2  23.4
+
+confusion, tuned_score (rows = rater class, % of row; cols = predicted 1..5)
+  1:  55.9  19.7  13.9   9.6   0.8
+  2:  24.4  22.8  30.6  20.2   2.1
+  3:   9.1  13.8  34.2  38.5   4.4
+  4:   5.3   7.3  28.6  46.6  12.1
+  5:   4.0   6.3  22.0  45.0  22.8
+
+confusion, argmax (rows = rater class, % of row; cols = predicted 1..5)
+  1:  40.4  34.5  11.7  13.3   0.2
+  2:  13.8  32.4  25.4  27.6   0.7
+  3:   5.8  17.3  25.9  50.0   1.1
+  4:   3.1   9.8  21.8  61.3   4.0
+  5:   2.4   8.5  15.2  66.3   7.6
+
+-> results/report/02_decoding_rules/decoding_comparison.txt
+results/street_swin_base_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/street_swin_base_ordinal_qwk: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/street_swin_base_ce: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/street_swin_base_ce_qwk: 10 folds -> metrics_by_fold.csv, summary_full.csv
+**Discrete class vs raters**
+
+| Metric | street_swin_base_ordinal | street_swin_base_ordinal_qwk | street_swin_base_ce | street_swin_base_ce_qwk | Human (rater vs rater) | Δ street_swin_base_ordinal_qwk − street_swin_base_ordinal (p) | Δ street_swin_base_ce − street_swin_base_ordinal (p) | Δ street_swin_base_ce_qwk − street_swin_base_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|
+| Accuracy (exact) | 0.367 ± 0.024 | 0.363 ± 0.026 | 0.366 ± 0.026 | 0.360 ± 0.023 | 0.306 ± 0.017 | -0.005 (0.160) | -0.002 (0.770) | -0.007 (0.084) |
+| One-off accuracy | 0.842 ± 0.022 | 0.837 ± 0.022 | 0.847 ± 0.019 | 0.837 ± 0.021 | 0.742 ± 0.020 | -0.005 (0.064) | +0.004 (0.131) | -0.005 (0.652) |
+| Macro-F1 | 0.301 ± 0.026 | 0.308 ± 0.027 | 0.294 ± 0.025 | 0.298 ± 0.029 | 0.293 ± 0.017 | +0.006 (0.922) | -0.008 (0.160) | -0.004 (0.492) |
+| MAE | 0.815 ± 0.051 | 0.827 ± 0.052 | 0.812 ± 0.051 | 0.834 ± 0.048 | 1.030 ± 0.035 | +0.013 (0.037) | -0.002 (0.770) | +0.019 (0.020) |
+| AMAE (macro MAE) | 0.930 ± 0.044 | 0.938 ± 0.047 | 0.937 ± 0.039 | 0.944 ± 0.036 | 1.108 ± 0.038 | +0.008 (0.160) | +0.008 (0.492) | +0.014 (0.084) |
+| MMAE (worst-class MAE) | 1.480 ± 0.190 | 1.466 ± 0.189 | 1.487 ± 0.197 | 1.445 ± 0.158 | 1.514 ± 0.164 | -0.013 (0.652) | +0.008 (0.557) | -0.034 (0.695) |
+| Quadratic weighted kappa | 0.451 ± 0.042 | 0.449 ± 0.043 | 0.446 ± 0.041 | 0.450 ± 0.038 | 0.342 ± 0.029 | -0.001 (0.557) | -0.005 (0.432) | -0.000 (0.846) |
+| Krippendorff alpha (ordinal) | 0.440 ± 0.044 | 0.438 ± 0.046 | 0.440 ± 0.039 | 0.436 ± 0.037 | 0.336 ± 0.031 | -0.002 (0.846) | +0.000 (0.922) | -0.004 (0.557) |
+| Krippendorff alpha (interval) | 0.446 ± 0.043 | 0.446 ± 0.045 | 0.443 ± 0.042 | 0.446 ± 0.040 | 0.343 ± 0.029 | -0.000 (0.846) | -0.003 (0.557) | +0.000 (1.000) |
+| Recall class 1 | 0.245 ± 0.119 | 0.264 ± 0.095 | 0.217 ± 0.106 | 0.262 ± 0.122 | 0.357 ± 0.020 | +0.019 (1.000) | -0.028 (0.098) | +0.016 (0.742) |
+| Recall class 5 | 0.028 ± 0.031 | 0.048 ± 0.044 | 0.025 ± 0.039 | 0.048 ± 0.095 | 0.182 ± 0.070 | +0.020 (0.125) | -0.004 (0.625) | +0.020 (0.938) |
+
+**Discrete class, QWK-tuned thresholds**
+
+| Metric | street_swin_base_ordinal | street_swin_base_ordinal_qwk | street_swin_base_ce | street_swin_base_ce_qwk | Human (rater vs rater) | Δ street_swin_base_ordinal_qwk − street_swin_base_ordinal (p) | Δ street_swin_base_ce − street_swin_base_ordinal (p) | Δ street_swin_base_ce_qwk − street_swin_base_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|
+| Quadratic weighted kappa | 0.487 ± 0.041 | 0.466 ± 0.049 | 0.481 ± 0.048 | 0.466 ± 0.044 |  | -0.021 (0.002) | -0.007 (0.322) | -0.021 (0.002) |
+| MAE | 0.889 ± 0.083 | 0.895 ± 0.075 | 0.881 ± 0.079 | 0.910 ± 0.094 |  | +0.006 (0.770) | -0.008 (0.426) | +0.021 (0.492) |
+| Accuracy (exact) | 0.361 ± 0.036 | 0.352 ± 0.026 | 0.362 ± 0.027 | 0.353 ± 0.032 |  | -0.009 (0.232) | +0.001 (0.652) | -0.008 (0.496) |
+| One-off accuracy | 0.801 ± 0.036 | 0.802 ± 0.033 | 0.808 ± 0.035 | 0.795 ± 0.040 |  | +0.001 (0.846) | +0.008 (0.232) | -0.006 (0.492) |
+| Macro-F1 | 0.338 ± 0.030 | 0.327 ± 0.039 | 0.329 ± 0.031 | 0.327 ± 0.032 |  | -0.011 (0.131) | -0.008 (0.322) | -0.011 (0.232) |
+| AMAE (macro MAE) | 0.930 ± 0.056 | 0.953 ± 0.061 | 0.939 ± 0.055 | 0.962 ± 0.066 |  | +0.023 (0.037) | +0.009 (0.492) | +0.032 (0.014) |
+| Recall class 1 | 0.573 ± 0.097 | 0.504 ± 0.107 | 0.578 ± 0.095 | 0.524 ± 0.108 |  | -0.069 (0.131) | +0.005 (0.719) | -0.049 (0.203) |
+| Recall class 5 | 0.222 ± 0.138 | 0.181 ± 0.121 | 0.204 ± 0.181 | 0.202 ± 0.163 |  | -0.041 (0.301) | -0.018 (0.547) | -0.020 (0.625) |
+
+**Continuous score vs mean rating**
+
+| Metric | street_swin_base_ordinal | street_swin_base_ordinal_qwk | street_swin_base_ce | street_swin_base_ce_qwk | Human (rater vs rater) | Δ street_swin_base_ordinal_qwk − street_swin_base_ordinal (p) | Δ street_swin_base_ce − street_swin_base_ordinal (p) | Δ street_swin_base_ce_qwk − street_swin_base_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|
+| Spearman rho | 0.604 ± 0.054 | 0.591 ± 0.049 | 0.604 ± 0.055 | 0.596 ± 0.050 |  | -0.013 (0.004) | +0.000 (0.922) | -0.008 (0.375) |
+| Kendall tau-b | 0.458 ± 0.047 | 0.446 ± 0.043 | 0.459 ± 0.047 | 0.451 ± 0.043 |  | -0.012 (0.010) | +0.000 (0.770) | -0.007 (0.432) |
+| Pearson r | 0.632 ± 0.046 | 0.619 ± 0.045 | 0.631 ± 0.049 | 0.623 ± 0.044 |  | -0.013 (0.002) | -0.002 (0.557) | -0.009 (0.084) |
+| R2 | 0.360 ± 0.086 | 0.328 ± 0.085 | 0.373 ± 0.075 | 0.330 ± 0.065 |  | -0.033 (0.002) | +0.012 (0.131) | -0.030 (0.131) |
+| MAE | 0.621 ± 0.040 | 0.633 ± 0.039 | 0.616 ± 0.035 | 0.635 ± 0.031 |  | +0.013 (0.105) | -0.005 (0.232) | +0.014 (0.160) |
+| RMSE | 0.780 ± 0.050 | 0.800 ± 0.049 | 0.773 ± 0.044 | 0.800 ± 0.043 |  | +0.020 (0.002) | -0.007 (0.105) | +0.019 (0.131) |
+
+**Probabilities vs soft targets**
+
+| Metric | street_swin_base_ordinal | street_swin_base_ordinal_qwk | street_swin_base_ce | street_swin_base_ce_qwk | Human (rater vs rater) | Δ street_swin_base_ordinal_qwk − street_swin_base_ordinal (p) | Δ street_swin_base_ce − street_swin_base_ordinal (p) | Δ street_swin_base_ce_qwk − street_swin_base_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|
+| Cumulative BCE | 0.440 ± 0.018 | 0.490 ± 0.059 | 0.436 ± 0.016 | 0.474 ± 0.047 |  | +0.050 (0.027) | -0.004 (0.020) | +0.034 (0.275) |
+| Brier P(Y>1) | 0.048 ± 0.008 | 0.052 ± 0.007 | 0.049 ± 0.009 | 0.053 ± 0.008 |  | +0.004 (0.014) | +0.001 (0.105) | +0.005 (0.002) |
+| Brier P(Y>2) | 0.099 ± 0.013 | 0.107 ± 0.013 | 0.097 ± 0.012 | 0.104 ± 0.009 |  | +0.008 (0.006) | -0.002 (0.105) | +0.005 (0.375) |
+| Brier P(Y>3) | 0.112 ± 0.014 | 0.124 ± 0.018 | 0.109 ± 0.010 | 0.122 ± 0.017 |  | +0.012 (0.037) | -0.003 (0.131) | +0.010 (0.275) |
+| Brier P(Y>4) | 0.050 ± 0.008 | 0.052 ± 0.009 | 0.048 ± 0.007 | 0.053 ± 0.012 |  | +0.002 (0.105) | -0.001 (0.105) | +0.003 (0.322) |
+| AUC P(Y>1), unanimous points | 0.950 ± 0.021 | 0.943 ± 0.021 | 0.944 ± 0.024 | 0.937 ± 0.019 |  | -0.007 (0.037) | -0.005 (0.027) | -0.013 (0.027) |
+| AUC P(Y>2), unanimous points | 0.906 ± 0.027 | 0.898 ± 0.025 | 0.907 ± 0.028 | 0.906 ± 0.024 |  | -0.009 (0.002) | +0.001 (0.492) | -0.001 (0.770) |
+| AUC P(Y>3), unanimous points | 0.850 ± 0.047 | 0.838 ± 0.044 | 0.848 ± 0.050 | 0.838 ± 0.046 |  | -0.012 (0.027) | -0.002 (0.375) | -0.012 (0.064) |
+| AUC P(Y>4), unanimous points | 0.823 ± 0.062 | 0.817 ± 0.086 | 0.821 ± 0.066 | 0.799 ± 0.087 |  | -0.006 (0.375) | -0.002 (1.000) | -0.024 (0.695) |
+| Predicted spread vs rater disagreement (rho) | 0.064 ± 0.052 | 0.056 ± 0.038 | 0.058 ± 0.054 | 0.053 ± 0.045 |  | -0.008 (0.160) | -0.006 (0.492) | -0.011 (0.625) |
+| Monotonicity violations (%) | 0.154 ± 0.488 | 0.761 ± 1.151 | 0.000 ± 0.000 | 0.000 ± 0.000 |  | +0.607 (0.125) | -0.154 (1.000) | -0.154 (1.000) |
+
+CE argmax decision (reference only): street_swin_base_ce: accuracy 0.367 ± 0.024, QWK 0.467 ± 0.032; street_swin_base_ce_qwk: accuracy 0.359 ± 0.020, QWK 0.459 ± 0.029
+
+Folds: 10 paired. Human column = one rater scored against the other on the same test points. Correlation ceiling for the continuous score, sqrt(ICC(1,2)): 0.714 ± 0.023. p = paired Wilcoxon signed-rank over folds.
+QWK-tuned thresholds on P(Y>k) were tuned on: street_swin_base_ordinal: cross-fitted on other folds; street_swin_base_ordinal_qwk: cross-fitted on other folds; street_swin_base_ce: cross-fitted on other folds; street_swin_base_ce_qwk: cross-fitted on other folds
+
+-> results/report/03_selection_on_qwk/comparison.md
+results/street_swin_base_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/street_swin_base_ordinal_sched: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/street_swin_base_ce: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/street_swin_base_ce_sched: 10 folds -> metrics_by_fold.csv, summary_full.csv
+**Discrete class vs raters**
+
+| Metric | street_swin_base_ordinal | street_swin_base_ordinal_sched | street_swin_base_ce | street_swin_base_ce_sched | Human (rater vs rater) | Δ street_swin_base_ordinal_sched − street_swin_base_ordinal (p) | Δ street_swin_base_ce − street_swin_base_ordinal (p) | Δ street_swin_base_ce_sched − street_swin_base_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|
+| Accuracy (exact) | 0.367 ± 0.024 | 0.367 ± 0.019 | 0.366 ± 0.026 | 0.365 ± 0.020 | 0.306 ± 0.017 | -0.001 (0.820) | -0.002 (0.770) | -0.003 (0.557) |
+| One-off accuracy | 0.842 ± 0.022 | 0.841 ± 0.024 | 0.847 ± 0.019 | 0.849 ± 0.017 | 0.742 ± 0.020 | -0.001 (0.734) | +0.004 (0.131) | +0.007 (0.027) |
+| Macro-F1 | 0.301 ± 0.026 | 0.297 ± 0.038 | 0.294 ± 0.025 | 0.288 ± 0.023 | 0.293 ± 0.017 | -0.004 (0.695) | -0.008 (0.160) | -0.013 (0.027) |
+| MAE | 0.815 ± 0.051 | 0.818 ± 0.043 | 0.812 ± 0.051 | 0.809 ± 0.038 | 1.030 ± 0.035 | +0.003 (0.432) | -0.002 (0.770) | -0.006 (0.432) |
+| AMAE (macro MAE) | 0.930 ± 0.044 | 0.936 ± 0.039 | 0.937 ± 0.039 | 0.938 ± 0.045 | 1.108 ± 0.038 | +0.006 (0.322) | +0.008 (0.492) | +0.008 (0.232) |
+| MMAE (worst-class MAE) | 1.480 ± 0.190 | 1.449 ± 0.249 | 1.487 ± 0.197 | 1.491 ± 0.201 | 1.514 ± 0.164 | -0.031 (0.770) | +0.008 (0.557) | +0.012 (1.000) |
+| Quadratic weighted kappa | 0.451 ± 0.042 | 0.449 ± 0.047 | 0.446 ± 0.041 | 0.442 ± 0.049 | 0.342 ± 0.029 | -0.001 (0.846) | -0.005 (0.432) | -0.008 (0.275) |
+| Krippendorff alpha (ordinal) | 0.440 ± 0.044 | 0.442 ± 0.049 | 0.440 ± 0.039 | 0.438 ± 0.047 | 0.336 ± 0.031 | +0.002 (0.695) | +0.000 (0.922) | -0.002 (0.922) |
+| Krippendorff alpha (interval) | 0.446 ± 0.043 | 0.445 ± 0.048 | 0.443 ± 0.042 | 0.441 ± 0.050 | 0.343 ± 0.029 | -0.001 (1.000) | -0.003 (0.557) | -0.006 (0.625) |
+| Recall class 1 | 0.245 ± 0.119 | 0.217 ± 0.143 | 0.217 ± 0.106 | 0.205 ± 0.106 | 0.357 ± 0.020 | -0.028 (0.375) | -0.028 (0.098) | -0.040 (0.322) |
+| Recall class 5 | 0.028 ± 0.031 | 0.062 ± 0.121 | 0.025 ± 0.039 | 0.016 ± 0.015 | 0.182 ± 0.070 | +0.034 (0.688) | -0.004 (0.625) | -0.012 (0.383) |
+
+**Discrete class, QWK-tuned thresholds**
+
+| Metric | street_swin_base_ordinal | street_swin_base_ordinal_sched | street_swin_base_ce | street_swin_base_ce_sched | Human (rater vs rater) | Δ street_swin_base_ordinal_sched − street_swin_base_ordinal (p) | Δ street_swin_base_ce − street_swin_base_ordinal (p) | Δ street_swin_base_ce_sched − street_swin_base_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|
+| Quadratic weighted kappa | 0.487 ± 0.041 | 0.482 ± 0.053 | 0.481 ± 0.048 | 0.478 ± 0.050 |  | -0.006 (0.557) | -0.007 (0.322) | -0.010 (0.770) |
+| MAE | 0.889 ± 0.083 | 0.877 ± 0.067 | 0.881 ± 0.079 | 0.875 ± 0.067 |  | -0.012 (0.557) | -0.008 (0.426) | -0.014 (0.492) |
+| Accuracy (exact) | 0.361 ± 0.036 | 0.361 ± 0.026 | 0.362 ± 0.027 | 0.364 ± 0.025 |  | -0.001 (0.922) | +0.001 (0.652) | +0.002 (0.770) |
+| One-off accuracy | 0.801 ± 0.036 | 0.808 ± 0.030 | 0.808 ± 0.035 | 0.811 ± 0.032 |  | +0.007 (0.432) | +0.008 (0.232) | +0.010 (0.492) |
+| Macro-F1 | 0.338 ± 0.030 | 0.336 ± 0.034 | 0.329 ± 0.031 | 0.337 ± 0.034 |  | -0.002 (0.770) | -0.008 (0.322) | -0.000 (0.846) |
+| AMAE (macro MAE) | 0.930 ± 0.056 | 0.935 ± 0.058 | 0.939 ± 0.055 | 0.939 ± 0.057 |  | +0.005 (0.922) | +0.009 (0.492) | +0.009 (1.000) |
+| Recall class 1 | 0.573 ± 0.097 | 0.571 ± 0.095 | 0.578 ± 0.095 | 0.519 ± 0.146 |  | -0.002 (1.000) | +0.005 (0.719) | -0.054 (0.322) |
+| Recall class 5 | 0.222 ± 0.138 | 0.240 ± 0.185 | 0.204 ± 0.181 | 0.223 ± 0.167 |  | +0.018 (0.910) | -0.018 (0.547) | +0.002 (0.922) |
+
+**Continuous score vs mean rating**
+
+| Metric | street_swin_base_ordinal | street_swin_base_ordinal_sched | street_swin_base_ce | street_swin_base_ce_sched | Human (rater vs rater) | Δ street_swin_base_ordinal_sched − street_swin_base_ordinal (p) | Δ street_swin_base_ce − street_swin_base_ordinal (p) | Δ street_swin_base_ce_sched − street_swin_base_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|
+| Spearman rho | 0.604 ± 0.054 | 0.603 ± 0.057 | 0.604 ± 0.055 | 0.598 ± 0.059 |  | -0.000 (0.922) | +0.000 (0.922) | -0.006 (0.922) |
+| Kendall tau-b | 0.458 ± 0.047 | 0.458 ± 0.049 | 0.459 ± 0.047 | 0.453 ± 0.051 |  | -0.001 (1.000) | +0.000 (0.770) | -0.005 (0.770) |
+| Pearson r | 0.632 ± 0.046 | 0.629 ± 0.052 | 0.631 ± 0.049 | 0.623 ± 0.055 |  | -0.003 (0.557) | -0.002 (0.557) | -0.009 (0.275) |
+| R2 | 0.360 ± 0.086 | 0.357 ± 0.061 | 0.373 ± 0.075 | 0.373 ± 0.075 |  | -0.004 (0.432) | +0.012 (0.131) | +0.013 (0.492) |
+| MAE | 0.621 ± 0.040 | 0.625 ± 0.024 | 0.616 ± 0.035 | 0.617 ± 0.032 |  | +0.004 (0.160) | -0.005 (0.232) | -0.004 (0.625) |
+| RMSE | 0.780 ± 0.050 | 0.783 ± 0.030 | 0.773 ± 0.044 | 0.773 ± 0.040 |  | +0.003 (0.432) | -0.007 (0.105) | -0.008 (0.492) |
+
+**Probabilities vs soft targets**
+
+| Metric | street_swin_base_ordinal | street_swin_base_ordinal_sched | street_swin_base_ce | street_swin_base_ce_sched | Human (rater vs rater) | Δ street_swin_base_ordinal_sched − street_swin_base_ordinal (p) | Δ street_swin_base_ce − street_swin_base_ordinal (p) | Δ street_swin_base_ce_sched − street_swin_base_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|
+| Cumulative BCE | 0.440 ± 0.018 | 0.445 ± 0.012 | 0.436 ± 0.016 | 0.438 ± 0.015 |  | +0.005 (0.275) | -0.004 (0.020) | -0.003 (0.770) |
+| Brier P(Y>1) | 0.048 ± 0.008 | 0.050 ± 0.009 | 0.049 ± 0.009 | 0.050 ± 0.009 |  | +0.002 (0.020) | +0.001 (0.105) | +0.002 (0.160) |
+| Brier P(Y>2) | 0.099 ± 0.013 | 0.100 ± 0.011 | 0.097 ± 0.012 | 0.098 ± 0.014 |  | +0.001 (0.193) | -0.002 (0.105) | -0.001 (0.557) |
+| Brier P(Y>3) | 0.112 ± 0.014 | 0.113 ± 0.011 | 0.109 ± 0.010 | 0.108 ± 0.008 |  | +0.001 (0.557) | -0.003 (0.131) | -0.004 (0.275) |
+| Brier P(Y>4) | 0.050 ± 0.008 | 0.050 ± 0.010 | 0.048 ± 0.007 | 0.049 ± 0.006 |  | +0.000 (0.922) | -0.001 (0.105) | -0.001 (0.922) |
+| AUC P(Y>1), unanimous points | 0.950 ± 0.021 | 0.944 ± 0.031 | 0.944 ± 0.024 | 0.941 ± 0.033 |  | -0.006 (0.275) | -0.005 (0.027) | -0.009 (0.064) |
+| AUC P(Y>2), unanimous points | 0.906 ± 0.027 | 0.905 ± 0.029 | 0.907 ± 0.028 | 0.902 ± 0.032 |  | -0.001 (0.557) | +0.001 (0.492) | -0.004 (0.846) |
+| AUC P(Y>3), unanimous points | 0.850 ± 0.047 | 0.849 ± 0.050 | 0.848 ± 0.050 | 0.846 ± 0.055 |  | -0.001 (1.000) | -0.002 (0.375) | -0.004 (0.846) |
+| AUC P(Y>4), unanimous points | 0.823 ± 0.062 | 0.846 ± 0.082 | 0.821 ± 0.066 | 0.822 ± 0.080 |  | +0.023 (0.193) | -0.002 (1.000) | -0.001 (0.695) |
+| Predicted spread vs rater disagreement (rho) | 0.064 ± 0.052 | 0.029 ± 0.070 | 0.058 ± 0.054 | 0.047 ± 0.054 |  | -0.036 (0.064) | -0.006 (0.492) | -0.017 (0.193) |
+| Monotonicity violations (%) | 0.154 ± 0.488 | 0.421 ± 0.676 | 0.000 ± 0.000 | 0.000 ± 0.000 |  | +0.267 (0.031) | -0.154 (1.000) | -0.154 (1.000) |
+
+CE argmax decision (reference only): street_swin_base_ce: accuracy 0.367 ± 0.024, QWK 0.467 ± 0.032; street_swin_base_ce_sched: accuracy 0.367 ± 0.023, QWK 0.454 ± 0.045
+
+Folds: 10 paired. Human column = one rater scored against the other on the same test points. Correlation ceiling for the continuous score, sqrt(ICC(1,2)): 0.714 ± 0.023. p = paired Wilcoxon signed-rank over folds.
+QWK-tuned thresholds on P(Y>k) were tuned on: street_swin_base_ordinal: cross-fitted on other folds; street_swin_base_ordinal_sched: cross-fitted on other folds; street_swin_base_ce: cross-fitted on other folds; street_swin_base_ce_sched: cross-fitted on other folds
+
+-> results/report/04_lr_schedule/comparison.md
+results/finetune/street_swin_base_ordinal_lr5e-5: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/finetune/street_swin_base_ordinal_frozen_lr1e-3: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/finetune/street_swin_base_ordinal_lpft_lr5e-5: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/finetune/street_swin_base_ordinal_lpft_lrselected: 10 folds -> metrics_by_fold.csv, summary_full.csv
+**Discrete class vs raters**
+
+| Metric | street_swin_base_ordinal_lr5e-5 | street_swin_base_ordinal_frozen_lr1e-3 | street_swin_base_ordinal_lpft_lr5e-5 | street_swin_base_ordinal_lpft_lrselected | Human (rater vs rater) | Δ street_swin_base_ordinal_frozen_lr1e-3 − street_swin_base_ordinal_lr5e-5 (p) | Δ street_swin_base_ordinal_lpft_lr5e-5 − street_swin_base_ordinal_lr5e-5 (p) | Δ street_swin_base_ordinal_lpft_lrselected − street_swin_base_ordinal_lr5e-5 (p) |
+|---|---|---|---|---|---|---|---|---|
+| Accuracy (exact) | 0.369 ± 0.024 | 0.368 ± 0.020 | 0.372 ± 0.019 | 0.375 ± 0.020 | 0.306 ± 0.017 | -0.001 (0.922) | +0.003 (0.275) | +0.006 (0.129) |
+| One-off accuracy | 0.848 ± 0.019 | 0.848 ± 0.018 | 0.850 ± 0.019 | 0.852 ± 0.017 | 0.742 ± 0.020 | -0.000 (0.922) | +0.002 (0.432) | +0.003 (0.432) |
+| Macro-F1 | 0.300 ± 0.026 | 0.297 ± 0.020 | 0.302 ± 0.020 | 0.310 ± 0.022 | 0.293 ± 0.017 | -0.003 (0.557) | +0.002 (0.846) | +0.009 (0.322) |
+| MAE | 0.805 ± 0.042 | 0.805 ± 0.033 | 0.799 ± 0.034 | 0.795 ± 0.033 | 1.030 ± 0.035 | +0.000 (1.000) | -0.005 (0.375) | -0.009 (0.084) |
+| AMAE (macro MAE) | 0.924 ± 0.042 | 0.935 ± 0.047 | 0.927 ± 0.049 | 0.920 ± 0.045 | 1.108 ± 0.038 | +0.012 (0.322) | +0.004 (0.625) | -0.004 (0.322) |
+| MMAE (worst-class MAE) | 1.452 ± 0.161 | 1.513 ± 0.144 | 1.522 ± 0.130 | 1.507 ± 0.186 | 1.514 ± 0.164 | +0.060 (0.160) | +0.070 (0.105) | +0.055 (0.055) |
+| Quadratic weighted kappa | 0.455 ± 0.041 | 0.441 ± 0.048 | 0.448 ± 0.050 | 0.457 ± 0.045 | 0.342 ± 0.029 | -0.013 (0.160) | -0.007 (0.557) | +0.002 (0.432) |
+| Krippendorff alpha (ordinal) | 0.448 ± 0.044 | 0.435 ± 0.048 | 0.444 ± 0.051 | 0.454 ± 0.044 | 0.336 ± 0.031 | -0.013 (0.232) | -0.004 (0.770) | +0.007 (0.322) |
+| Krippendorff alpha (interval) | 0.451 ± 0.043 | 0.441 ± 0.048 | 0.447 ± 0.050 | 0.456 ± 0.045 | 0.343 ± 0.029 | -0.010 (0.275) | -0.004 (0.695) | +0.005 (0.432) |
+| Recall class 1 | 0.214 ± 0.093 | 0.236 ± 0.097 | 0.247 ± 0.103 | 0.257 ± 0.094 | 0.357 ± 0.020 | +0.022 (0.570) | +0.033 (0.770) | +0.043 (0.232) |
+| Recall class 5 | 0.028 ± 0.035 | 0.016 ± 0.017 | 0.011 ± 0.015 | 0.022 ± 0.025 | 0.182 ± 0.070 | -0.013 (0.562) | -0.017 (0.297) | -0.006 (0.625) |
+
+**Discrete class, QWK-tuned thresholds**
+
+| Metric | street_swin_base_ordinal_lr5e-5 | street_swin_base_ordinal_frozen_lr1e-3 | street_swin_base_ordinal_lpft_lr5e-5 | street_swin_base_ordinal_lpft_lrselected | Human (rater vs rater) | Δ street_swin_base_ordinal_frozen_lr1e-3 − street_swin_base_ordinal_lr5e-5 (p) | Δ street_swin_base_ordinal_lpft_lr5e-5 − street_swin_base_ordinal_lr5e-5 (p) | Δ street_swin_base_ordinal_lpft_lrselected − street_swin_base_ordinal_lr5e-5 (p) |
+|---|---|---|---|---|---|---|---|---|
+| Quadratic weighted kappa | 0.485 ± 0.036 | 0.478 ± 0.053 | 0.480 ± 0.057 | 0.484 ± 0.056 |  | -0.007 (0.695) | -0.005 (0.922) | -0.002 (0.846) |
+| MAE | 0.888 ± 0.061 | 0.873 ± 0.044 | 0.869 ± 0.050 | 0.872 ± 0.057 |  | -0.014 (0.496) | -0.019 (0.250) | -0.016 (0.695) |
+| Accuracy (exact) | 0.361 ± 0.023 | 0.365 ± 0.017 | 0.368 ± 0.019 | 0.366 ± 0.017 |  | +0.004 (0.625) | +0.008 (0.232) | +0.005 (0.695) |
+| One-off accuracy | 0.802 ± 0.030 | 0.808 ± 0.025 | 0.810 ± 0.028 | 0.809 ± 0.028 |  | +0.006 (0.426) | +0.008 (0.203) | +0.008 (0.695) |
+| Macro-F1 | 0.334 ± 0.025 | 0.335 ± 0.024 | 0.339 ± 0.030 | 0.339 ± 0.032 |  | +0.000 (1.000) | +0.004 (0.770) | +0.004 (0.846) |
+| AMAE (macro MAE) | 0.935 ± 0.042 | 0.934 ± 0.054 | 0.929 ± 0.061 | 0.927 ± 0.055 |  | -0.001 (0.922) | -0.006 (0.695) | -0.008 (0.922) |
+| Recall class 1 | 0.549 ± 0.087 | 0.525 ± 0.101 | 0.519 ± 0.110 | 0.542 ± 0.130 |  | -0.024 (0.447) | -0.029 (0.334) | -0.006 (0.846) |
+| Recall class 5 | 0.231 ± 0.188 | 0.188 ± 0.127 | 0.189 ± 0.139 | 0.224 ± 0.179 |  | -0.043 (0.359) | -0.042 (0.275) | -0.007 (1.000) |
+
+**Continuous score vs mean rating**
+
+| Metric | street_swin_base_ordinal_lr5e-5 | street_swin_base_ordinal_frozen_lr1e-3 | street_swin_base_ordinal_lpft_lr5e-5 | street_swin_base_ordinal_lpft_lrselected | Human (rater vs rater) | Δ street_swin_base_ordinal_frozen_lr1e-3 − street_swin_base_ordinal_lr5e-5 (p) | Δ street_swin_base_ordinal_lpft_lr5e-5 − street_swin_base_ordinal_lr5e-5 (p) | Δ street_swin_base_ordinal_lpft_lrselected − street_swin_base_ordinal_lr5e-5 (p) |
+|---|---|---|---|---|---|---|---|---|
+| Spearman rho | 0.601 ± 0.053 | 0.601 ± 0.058 | 0.602 ± 0.059 | 0.607 ± 0.060 |  | -0.000 (0.922) | +0.000 (1.000) | +0.006 (0.375) |
+| Kendall tau-b | 0.457 ± 0.046 | 0.455 ± 0.050 | 0.456 ± 0.051 | 0.462 ± 0.052 |  | -0.001 (0.922) | -0.001 (0.846) | +0.005 (0.432) |
+| Pearson r | 0.629 ± 0.046 | 0.628 ± 0.051 | 0.629 ± 0.052 | 0.633 ± 0.056 |  | -0.002 (0.695) | -0.000 (0.770) | +0.004 (0.492) |
+| R2 | 0.370 ± 0.064 | 0.389 ± 0.068 | 0.392 ± 0.068 | 0.391 ± 0.072 |  | +0.019 (0.049) | +0.021 (0.037) | +0.021 (0.049) |
+| MAE | 0.617 ± 0.030 | 0.611 ± 0.026 | 0.609 ± 0.026 | 0.607 ± 0.028 |  | -0.006 (0.322) | -0.008 (0.232) | -0.010 (0.160) |
+| RMSE | 0.775 ± 0.036 | 0.763 ± 0.035 | 0.761 ± 0.035 | 0.762 ± 0.037 |  | -0.012 (0.049) | -0.014 (0.049) | -0.013 (0.064) |
+
+**Probabilities vs soft targets**
+
+| Metric | street_swin_base_ordinal_lr5e-5 | street_swin_base_ordinal_frozen_lr1e-3 | street_swin_base_ordinal_lpft_lr5e-5 | street_swin_base_ordinal_lpft_lrselected | Human (rater vs rater) | Δ street_swin_base_ordinal_frozen_lr1e-3 − street_swin_base_ordinal_lr5e-5 (p) | Δ street_swin_base_ordinal_lpft_lr5e-5 − street_swin_base_ordinal_lr5e-5 (p) | Δ street_swin_base_ordinal_lpft_lrselected − street_swin_base_ordinal_lr5e-5 (p) |
+|---|---|---|---|---|---|---|---|---|
+| Cumulative BCE | 0.439 ± 0.014 | 0.435 ± 0.013 | 0.434 ± 0.013 | 0.433 ± 0.013 |  | -0.005 (0.131) | -0.006 (0.049) | -0.006 (0.020) |
+| Brier P(Y>1) | 0.048 ± 0.007 | 0.048 ± 0.007 | 0.048 ± 0.007 | 0.048 ± 0.007 |  | +0.000 (0.846) | -0.000 (0.922) | -0.000 (1.000) |
+| Brier P(Y>2) | 0.099 ± 0.012 | 0.098 ± 0.014 | 0.097 ± 0.014 | 0.097 ± 0.014 |  | -0.001 (0.695) | -0.001 (0.375) | -0.002 (0.232) |
+| Brier P(Y>3) | 0.111 ± 0.011 | 0.107 ± 0.008 | 0.106 ± 0.008 | 0.106 ± 0.009 |  | -0.004 (0.049) | -0.005 (0.010) | -0.005 (0.010) |
+| Brier P(Y>4) | 0.049 ± 0.009 | 0.048 ± 0.007 | 0.048 ± 0.007 | 0.048 ± 0.006 |  | -0.001 (0.375) | -0.001 (0.557) | -0.001 (0.105) |
+| AUC P(Y>1), unanimous points | 0.947 ± 0.022 | 0.945 ± 0.025 | 0.947 ± 0.024 | 0.947 ± 0.025 |  | -0.002 (0.492) | -0.000 (1.000) | -0.000 (1.000) |
+| AUC P(Y>2), unanimous points | 0.904 ± 0.030 | 0.898 ± 0.034 | 0.899 ± 0.035 | 0.902 ± 0.034 |  | -0.006 (0.160) | -0.005 (0.275) | -0.003 (0.492) |
+| AUC P(Y>3), unanimous points | 0.845 ± 0.051 | 0.847 ± 0.048 | 0.848 ± 0.049 | 0.849 ± 0.051 |  | +0.002 (0.846) | +0.003 (0.695) | +0.004 (0.557) |
+| AUC P(Y>4), unanimous points | 0.819 ± 0.065 | 0.830 ± 0.093 | 0.832 ± 0.095 | 0.837 ± 0.092 |  | +0.011 (0.557) | +0.014 (0.492) | +0.019 (0.275) |
+| Predicted spread vs rater disagreement (rho) | 0.057 ± 0.051 | 0.044 ± 0.050 | 0.051 ± 0.050 | 0.054 ± 0.046 |  | -0.013 (0.625) | -0.006 (1.000) | -0.003 (0.695) |
+| Monotonicity violations (%) | 0.165 ± 0.319 | 0.218 ± 0.276 | 0.148 ± 0.266 | 0.115 ± 0.159 |  | +0.053 (0.438) | -0.017 (1.000) | -0.050 (1.000) |
+
+Folds: 10 paired. Human column = one rater scored against the other on the same test points. Correlation ceiling for the continuous score, sqrt(ICC(1,2)): 0.714 ± 0.023. p = paired Wilcoxon signed-rank over folds.
+QWK-tuned thresholds on P(Y>k) were tuned on: street_swin_base_ordinal_lr5e-5: validation fold; street_swin_base_ordinal_frozen_lr1e-3: validation fold; street_swin_base_ordinal_lpft_lr5e-5: validation fold; street_swin_base_ordinal_lpft_lrselected: validation fold
+
+-> results/report/05_finetuning_modes/comparison.md
+results/finetune/street_swin_base_ordinal_lpft_lr5e-5: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/finetune/street_swin_base_ordinal_lpft_lr1e-5: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/finetune/street_swin_base_ordinal_lpft_lr2e-5: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/finetune/street_swin_base_ordinal_lpft_lr1e-4: 10 folds -> metrics_by_fold.csv, summary_full.csv
+**Discrete class vs raters**
+
+| Metric | street_swin_base_ordinal_lpft_lr5e-5 | street_swin_base_ordinal_lpft_lr1e-5 | street_swin_base_ordinal_lpft_lr2e-5 | street_swin_base_ordinal_lpft_lr1e-4 | Human (rater vs rater) | Δ street_swin_base_ordinal_lpft_lr1e-5 − street_swin_base_ordinal_lpft_lr5e-5 (p) | Δ street_swin_base_ordinal_lpft_lr2e-5 − street_swin_base_ordinal_lpft_lr5e-5 (p) | Δ street_swin_base_ordinal_lpft_lr1e-4 − street_swin_base_ordinal_lpft_lr5e-5 (p) |
+|---|---|---|---|---|---|---|---|---|
+| Accuracy (exact) | 0.372 ± 0.019 | 0.374 ± 0.020 | 0.375 ± 0.024 | 0.372 ± 0.019 | 0.306 ± 0.017 | +0.001 (0.641) | +0.003 (0.578) | -0.000 (1.000) |
+| One-off accuracy | 0.850 ± 0.019 | 0.852 ± 0.016 | 0.851 ± 0.017 | 0.849 ± 0.018 | 0.742 ± 0.020 | +0.002 (0.641) | +0.000 (0.742) | -0.001 (0.250) |
+| Macro-F1 | 0.302 ± 0.020 | 0.309 ± 0.022 | 0.311 ± 0.035 | 0.303 ± 0.021 | 0.293 ± 0.017 | +0.007 (0.055) | +0.009 (0.195) | +0.001 (0.750) |
+| MAE | 0.799 ± 0.034 | 0.796 ± 0.031 | 0.796 ± 0.038 | 0.800 ± 0.034 | 1.030 ± 0.035 | -0.003 (0.742) | -0.003 (0.641) | +0.001 (0.500) |
+| AMAE (macro MAE) | 0.927 ± 0.049 | 0.919 ± 0.042 | 0.921 ± 0.055 | 0.926 ± 0.049 | 1.108 ± 0.038 | -0.008 (0.074) | -0.007 (0.109) | -0.001 (0.750) |
+| MMAE (worst-class MAE) | 1.522 ± 0.130 | 1.502 ± 0.189 | 1.515 ± 0.200 | 1.530 ± 0.122 | 1.514 ± 0.164 | -0.020 (0.383) | -0.007 (0.578) | +0.008 (0.750) |
+| Quadratic weighted kappa | 0.448 ± 0.050 | 0.460 ± 0.043 | 0.455 ± 0.053 | 0.446 ± 0.048 | 0.342 ± 0.029 | +0.012 (0.020) | +0.007 (0.148) | -0.002 (0.250) |
+| Krippendorff alpha (ordinal) | 0.444 ± 0.051 | 0.457 ± 0.042 | 0.452 ± 0.051 | 0.442 ± 0.050 | 0.336 ± 0.031 | +0.013 (0.012) | +0.009 (0.109) | -0.002 (0.250) |
+| Krippendorff alpha (interval) | 0.447 ± 0.050 | 0.459 ± 0.043 | 0.454 ± 0.053 | 0.446 ± 0.048 | 0.343 ± 0.029 | +0.011 (0.039) | +0.007 (0.195) | -0.002 (0.250) |
+| Recall class 1 | 0.247 ± 0.103 | 0.255 ± 0.090 | 0.264 ± 0.093 | 0.249 ± 0.101 | 0.357 ± 0.020 | +0.008 (0.812) | +0.016 (0.688) | +0.001 (1.000) |
+| Recall class 5 | 0.011 ± 0.015 | 0.023 ± 0.026 | 0.028 ± 0.058 | 0.011 ± 0.015 | 0.182 ± 0.070 | +0.012 (0.312) | +0.017 (0.625) | +0.000 (nan) |
+
+**Discrete class, QWK-tuned thresholds**
+
+| Metric | street_swin_base_ordinal_lpft_lr5e-5 | street_swin_base_ordinal_lpft_lr1e-5 | street_swin_base_ordinal_lpft_lr2e-5 | street_swin_base_ordinal_lpft_lr1e-4 | Human (rater vs rater) | Δ street_swin_base_ordinal_lpft_lr1e-5 − street_swin_base_ordinal_lpft_lr5e-5 (p) | Δ street_swin_base_ordinal_lpft_lr2e-5 − street_swin_base_ordinal_lpft_lr5e-5 (p) | Δ street_swin_base_ordinal_lpft_lr1e-4 − street_swin_base_ordinal_lpft_lr5e-5 (p) |
+|---|---|---|---|---|---|---|---|---|
+| Quadratic weighted kappa | 0.480 ± 0.057 | 0.482 ± 0.051 | 0.478 ± 0.057 | 0.477 ± 0.053 |  | +0.002 (0.910) | -0.003 (0.547) | -0.003 (0.250) |
+| MAE | 0.869 ± 0.050 | 0.880 ± 0.043 | 0.883 ± 0.057 | 0.880 ± 0.052 |  | +0.011 (0.426) | +0.014 (0.156) | +0.011 (0.500) |
+| Accuracy (exact) | 0.368 ± 0.019 | 0.360 ± 0.014 | 0.361 ± 0.018 | 0.367 ± 0.019 |  | -0.008 (0.250) | -0.007 (0.039) | -0.002 (0.500) |
+| One-off accuracy | 0.810 ± 0.028 | 0.807 ± 0.023 | 0.805 ± 0.031 | 0.803 ± 0.027 |  | -0.003 (0.547) | -0.005 (0.461) | -0.007 (0.500) |
+| Macro-F1 | 0.339 ± 0.030 | 0.333 ± 0.026 | 0.331 ± 0.030 | 0.335 ± 0.024 |  | -0.005 (0.496) | -0.008 (0.023) | -0.004 (0.500) |
+| AMAE (macro MAE) | 0.929 ± 0.061 | 0.932 ± 0.043 | 0.937 ± 0.056 | 0.937 ± 0.054 |  | +0.002 (0.910) | +0.007 (0.312) | +0.008 (0.500) |
+| Recall class 1 | 0.519 ± 0.110 | 0.548 ± 0.122 | 0.519 ± 0.142 | 0.550 ± 0.099 |  | +0.029 (0.164) | +0.000 (1.000) | +0.031 (0.250) |
+| Recall class 5 | 0.189 ± 0.139 | 0.220 ± 0.172 | 0.219 ± 0.177 | 0.190 ± 0.141 |  | +0.031 (0.211) | +0.030 (0.312) | +0.001 (1.000) |
+
+**Continuous score vs mean rating**
+
+| Metric | street_swin_base_ordinal_lpft_lr5e-5 | street_swin_base_ordinal_lpft_lr1e-5 | street_swin_base_ordinal_lpft_lr2e-5 | street_swin_base_ordinal_lpft_lr1e-4 | Human (rater vs rater) | Δ street_swin_base_ordinal_lpft_lr1e-5 − street_swin_base_ordinal_lpft_lr5e-5 (p) | Δ street_swin_base_ordinal_lpft_lr2e-5 − street_swin_base_ordinal_lpft_lr5e-5 (p) | Δ street_swin_base_ordinal_lpft_lr1e-4 − street_swin_base_ordinal_lpft_lr5e-5 (p) |
+|---|---|---|---|---|---|---|---|---|
+| Spearman rho | 0.602 ± 0.059 | 0.608 ± 0.058 | 0.603 ± 0.061 | 0.600 ± 0.059 |  | +0.006 (0.098) | +0.002 (0.461) | -0.002 (0.250) |
+| Kendall tau-b | 0.456 ± 0.051 | 0.462 ± 0.051 | 0.458 ± 0.052 | 0.455 ± 0.051 |  | +0.006 (0.074) | +0.002 (0.461) | -0.001 (0.250) |
+| Pearson r | 0.629 ± 0.052 | 0.633 ± 0.055 | 0.629 ± 0.056 | 0.627 ± 0.051 |  | +0.004 (0.301) | -0.000 (1.000) | -0.001 (0.250) |
+| R2 | 0.392 ± 0.068 | 0.391 ± 0.072 | 0.387 ± 0.077 | 0.388 ± 0.068 |  | -0.001 (0.734) | -0.005 (0.461) | -0.004 (0.250) |
+| MAE | 0.609 ± 0.026 | 0.606 ± 0.028 | 0.608 ± 0.029 | 0.611 ± 0.027 |  | -0.003 (0.359) | -0.001 (1.000) | +0.002 (0.250) |
+| RMSE | 0.761 ± 0.035 | 0.762 ± 0.037 | 0.764 ± 0.039 | 0.764 ± 0.035 |  | +0.001 (0.820) | +0.003 (0.461) | +0.002 (0.250) |
+
+**Probabilities vs soft targets**
+
+| Metric | street_swin_base_ordinal_lpft_lr5e-5 | street_swin_base_ordinal_lpft_lr1e-5 | street_swin_base_ordinal_lpft_lr2e-5 | street_swin_base_ordinal_lpft_lr1e-4 | Human (rater vs rater) | Δ street_swin_base_ordinal_lpft_lr1e-5 − street_swin_base_ordinal_lpft_lr5e-5 (p) | Δ street_swin_base_ordinal_lpft_lr2e-5 − street_swin_base_ordinal_lpft_lr5e-5 (p) | Δ street_swin_base_ordinal_lpft_lr1e-4 − street_swin_base_ordinal_lpft_lr5e-5 (p) |
+|---|---|---|---|---|---|---|---|---|
+| Cumulative BCE | 0.434 ± 0.013 | 0.434 ± 0.012 | 0.435 ± 0.014 | 0.434 ± 0.013 |  | -0.000 (1.000) | +0.001 (0.547) | +0.001 (0.250) |
+| Brier P(Y>1) | 0.048 ± 0.007 | 0.048 ± 0.007 | 0.048 ± 0.007 | 0.047 ± 0.007 |  | +0.000 (0.496) | +0.001 (0.250) | -0.000 (0.250) |
+| Brier P(Y>2) | 0.097 ± 0.014 | 0.097 ± 0.014 | 0.098 ± 0.015 | 0.098 ± 0.014 |  | -0.000 (0.910) | +0.000 (0.461) | +0.000 (0.500) |
+| Brier P(Y>3) | 0.106 ± 0.008 | 0.106 ± 0.009 | 0.107 ± 0.009 | 0.107 ± 0.008 |  | -0.000 (0.652) | +0.000 (0.945) | +0.001 (0.250) |
+| Brier P(Y>4) | 0.048 ± 0.007 | 0.048 ± 0.006 | 0.048 ± 0.006 | 0.048 ± 0.007 |  | -0.000 (0.570) | -0.000 (0.383) | +0.000 (0.500) |
+| AUC P(Y>1), unanimous points | 0.947 ± 0.024 | 0.947 ± 0.025 | 0.945 ± 0.024 | 0.947 ± 0.024 |  | -0.001 (0.820) | -0.002 (0.312) | +0.000 (1.000) |
+| AUC P(Y>2), unanimous points | 0.899 ± 0.035 | 0.902 ± 0.033 | 0.901 ± 0.034 | 0.898 ± 0.035 |  | +0.002 (0.203) | +0.001 (0.742) | -0.001 (0.250) |
+| AUC P(Y>3), unanimous points | 0.848 ± 0.049 | 0.849 ± 0.051 | 0.847 ± 0.051 | 0.847 ± 0.049 |  | +0.001 (0.570) | -0.001 (0.641) | -0.001 (0.250) |
+| AUC P(Y>4), unanimous points | 0.832 ± 0.095 | 0.836 ± 0.090 | 0.833 ± 0.097 | 0.832 ± 0.098 |  | +0.003 (0.496) | +0.001 (0.945) | -0.001 (1.000) |
+| Predicted spread vs rater disagreement (rho) | 0.051 ± 0.050 | 0.052 ± 0.042 | 0.050 ± 0.052 | 0.050 ± 0.052 |  | +0.000 (0.820) | -0.001 (0.742) | -0.001 (0.750) |
+| Monotonicity violations (%) | 0.148 ± 0.266 | 0.115 ± 0.159 | 0.249 ± 0.326 | 0.148 ± 0.266 |  | -0.033 (0.625) | +0.101 (0.250) | +0.000 (nan) |
+
+Folds: 10 paired. Human column = one rater scored against the other on the same test points. Correlation ceiling for the continuous score, sqrt(ICC(1,2)): 0.714 ± 0.023. p = paired Wilcoxon signed-rank over folds.
+QWK-tuned thresholds on P(Y>k) were tuned on: street_swin_base_ordinal_lpft_lr5e-5: validation fold; street_swin_base_ordinal_lpft_lr1e-5: validation fold; street_swin_base_ordinal_lpft_lr2e-5: validation fold; street_swin_base_ordinal_lpft_lr1e-4: validation fold
+
+-> results/report/05b_lpft_learning_rates/comparison.md
+results/finetune/street_swin_base_ordinal_lr5e-5: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/coral/street_swin_base_ordinal_coral_prior: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/coral/street_swin_base_ordinal_coral: 10 folds -> metrics_by_fold.csv, summary_full.csv
+**Discrete class vs raters**
+
+| Metric | street_swin_base_ordinal_lr5e-5 | street_swin_base_ordinal_coral_prior | street_swin_base_ordinal_coral | Human (rater vs rater) | Δ street_swin_base_ordinal_coral_prior − street_swin_base_ordinal_lr5e-5 (p) | Δ street_swin_base_ordinal_coral − street_swin_base_ordinal_lr5e-5 (p) |
+|---|---|---|---|---|---|---|
+| Accuracy (exact) | 0.369 ± 0.024 | 0.360 ± 0.030 | 0.323 ± 0.030 | 0.306 ± 0.017 | -0.009 (0.105) | -0.047 (0.004) |
+| One-off accuracy | 0.848 ± 0.019 | 0.833 ± 0.024 | 0.754 ± 0.039 | 0.742 ± 0.020 | -0.015 (0.008) | -0.094 (0.002) |
+| Macro-F1 | 0.300 ± 0.026 | 0.309 ± 0.034 | 0.306 ± 0.024 | 0.293 ± 0.017 | +0.009 (0.625) | +0.006 (0.557) |
+| MAE | 0.805 ± 0.042 | 0.835 ± 0.051 | 0.995 ± 0.088 | 1.030 ± 0.035 | +0.030 (0.002) | +0.190 (0.002) |
+| AMAE (macro MAE) | 0.924 ± 0.042 | 0.940 ± 0.054 | 1.009 ± 0.053 | 1.108 ± 0.038 | +0.016 (0.131) | +0.085 (0.002) |
+| MMAE (worst-class MAE) | 1.452 ± 0.161 | 1.416 ± 0.184 | 1.377 ± 0.193 | 1.514 ± 0.164 | -0.036 (0.496) | -0.075 (0.275) |
+| Quadratic weighted kappa | 0.455 ± 0.041 | 0.453 ± 0.052 | 0.457 ± 0.042 | 0.342 ± 0.029 | -0.002 (0.695) | +0.003 (0.695) |
+| Krippendorff alpha (ordinal) | 0.448 ± 0.044 | 0.437 ± 0.054 | 0.428 ± 0.047 | 0.336 ± 0.031 | -0.011 (0.131) | -0.020 (0.375) |
+| Krippendorff alpha (interval) | 0.451 ± 0.043 | 0.448 ± 0.052 | 0.452 ± 0.042 | 0.343 ± 0.029 | -0.003 (0.492) | +0.001 (0.625) |
+| Recall class 1 | 0.214 ± 0.093 | 0.269 ± 0.098 | 0.586 ± 0.094 | 0.357 ± 0.020 | +0.055 (0.160) | +0.373 (0.002) |
+| Recall class 5 | 0.028 ± 0.035 | 0.083 ± 0.091 | 0.455 ± 0.201 | 0.182 ± 0.070 | +0.054 (0.078) | +0.427 (0.002) |
+
+**Discrete class, QWK-tuned thresholds**
+
+| Metric | street_swin_base_ordinal_lr5e-5 | street_swin_base_ordinal_coral_prior | street_swin_base_ordinal_coral | Human (rater vs rater) | Δ street_swin_base_ordinal_coral_prior − street_swin_base_ordinal_lr5e-5 (p) | Δ street_swin_base_ordinal_coral − street_swin_base_ordinal_lr5e-5 (p) |
+|---|---|---|---|---|---|---|
+| Quadratic weighted kappa | 0.485 ± 0.036 | 0.486 ± 0.048 | 0.466 ± 0.060 |  | +0.001 (0.922) | -0.019 (0.160) |
+| MAE | 0.888 ± 0.061 | 0.889 ± 0.042 | 0.899 ± 0.050 |  | +0.002 (0.375) | +0.012 (0.432) |
+| Accuracy (exact) | 0.361 ± 0.023 | 0.355 ± 0.022 | 0.351 ± 0.020 |  | -0.005 (0.275) | -0.009 (0.375) |
+| One-off accuracy | 0.802 ± 0.030 | 0.804 ± 0.017 | 0.801 ± 0.024 |  | +0.002 (1.000) | -0.001 (0.770) |
+| Macro-F1 | 0.334 ± 0.025 | 0.327 ± 0.025 | 0.322 ± 0.036 |  | -0.007 (0.232) | -0.012 (0.275) |
+| AMAE (macro MAE) | 0.935 ± 0.042 | 0.939 ± 0.048 | 0.955 ± 0.063 |  | +0.004 (0.557) | +0.020 (0.322) |
+| Recall class 1 | 0.549 ± 0.087 | 0.542 ± 0.117 | 0.521 ± 0.150 |  | -0.007 (0.846) | -0.027 (0.496) |
+| Recall class 5 | 0.231 ± 0.188 | 0.200 ± 0.156 | 0.223 ± 0.196 |  | -0.031 (1.000) | -0.009 (0.547) |
+
+**Continuous score vs mean rating**
+
+| Metric | street_swin_base_ordinal_lr5e-5 | street_swin_base_ordinal_coral_prior | street_swin_base_ordinal_coral | Human (rater vs rater) | Δ street_swin_base_ordinal_coral_prior − street_swin_base_ordinal_lr5e-5 (p) | Δ street_swin_base_ordinal_coral − street_swin_base_ordinal_lr5e-5 (p) |
+|---|---|---|---|---|---|---|
+| Spearman rho | 0.601 ± 0.053 | 0.591 ± 0.066 | 0.581 ± 0.064 |  | -0.010 (0.105) | -0.021 (0.037) |
+| Kendall tau-b | 0.457 ± 0.046 | 0.446 ± 0.056 | 0.438 ± 0.055 |  | -0.010 (0.084) | -0.019 (0.020) |
+| Pearson r | 0.629 ± 0.046 | 0.617 ± 0.055 | 0.609 ± 0.059 |  | -0.012 (0.064) | -0.020 (0.037) |
+| R2 | 0.370 ± 0.064 | 0.340 ± 0.076 | 0.348 ± 0.080 |  | -0.031 (0.014) | -0.022 (0.193) |
+| MAE | 0.617 ± 0.030 | 0.631 ± 0.033 | 0.628 ± 0.031 |  | +0.014 (0.064) | +0.011 (0.105) |
+| RMSE | 0.775 ± 0.036 | 0.793 ± 0.040 | 0.788 ± 0.038 |  | +0.018 (0.014) | +0.013 (0.193) |
+
+**Probabilities vs soft targets**
+
+| Metric | street_swin_base_ordinal_lr5e-5 | street_swin_base_ordinal_coral_prior | street_swin_base_ordinal_coral | Human (rater vs rater) | Δ street_swin_base_ordinal_coral_prior − street_swin_base_ordinal_lr5e-5 (p) | Δ street_swin_base_ordinal_coral − street_swin_base_ordinal_lr5e-5 (p) |
+|---|---|---|---|---|---|---|
+| Cumulative BCE | 0.439 ± 0.014 | 0.446 ± 0.014 | 0.527 ± 0.019 |  | +0.007 (0.006) | +0.087 (0.002) |
+| Brier P(Y>1) | 0.048 ± 0.007 | 0.051 ± 0.007 | 0.099 ± 0.012 |  | +0.003 (0.014) | +0.051 (0.002) |
+| Brier P(Y>2) | 0.099 ± 0.012 | 0.098 ± 0.012 | 0.103 ± 0.013 |  | -0.000 (1.000) | +0.004 (0.064) |
+| Brier P(Y>3) | 0.111 ± 0.011 | 0.114 ± 0.011 | 0.112 ± 0.008 |  | +0.003 (0.375) | +0.001 (0.770) |
+| Brier P(Y>4) | 0.049 ± 0.009 | 0.054 ± 0.008 | 0.125 ± 0.027 |  | +0.005 (0.064) | +0.076 (0.002) |
+| AUC P(Y>1), unanimous points | 0.947 ± 0.022 | 0.944 ± 0.018 | 0.940 ± 0.022 |  | -0.003 (0.557) | -0.007 (0.432) |
+| AUC P(Y>2), unanimous points | 0.904 ± 0.030 | 0.905 ± 0.029 | 0.897 ± 0.034 |  | +0.001 (0.770) | -0.008 (0.232) |
+| AUC P(Y>3), unanimous points | 0.845 ± 0.051 | 0.841 ± 0.056 | 0.835 ± 0.053 |  | -0.004 (0.322) | -0.010 (0.105) |
+| AUC P(Y>4), unanimous points | 0.819 ± 0.065 | 0.824 ± 0.075 | 0.847 ± 0.057 |  | +0.005 (1.000) | +0.028 (0.084) |
+| Predicted spread vs rater disagreement (rho) | 0.057 ± 0.051 | 0.073 ± 0.041 | 0.081 ± 0.043 |  | +0.016 (0.232) | +0.024 (0.492) |
+| Monotonicity violations (%) | 0.165 ± 0.319 | 0.000 ± 0.000 | 0.000 ± 0.000 |  | -0.165 (0.125) | -0.165 (0.125) |
+
+Folds: 10 paired. Human column = one rater scored against the other on the same test points. Correlation ceiling for the continuous score, sqrt(ICC(1,2)): 0.714 ± 0.023. p = paired Wilcoxon signed-rank over folds.
+QWK-tuned thresholds on P(Y>k) were tuned on: street_swin_base_ordinal_lr5e-5: validation fold; street_swin_base_ordinal_coral_prior: validation fold; street_swin_base_ordinal_coral: validation fold
+
+-> results/report/06_coral/comparison.md
+results/grid/street_swin_base_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/street_vit_base_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/street_deit_base_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/street_vgg16_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/street_googlenet_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/street_alexnet_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+**Discrete class vs raters**
+
+| Metric | street_swin_base_ordinal | street_vit_base_ordinal | street_deit_base_ordinal | street_vgg16_ordinal | street_googlenet_ordinal | street_alexnet_ordinal | Human (rater vs rater) | Δ street_vit_base_ordinal − street_swin_base_ordinal (p) | Δ street_deit_base_ordinal − street_swin_base_ordinal (p) | Δ street_vgg16_ordinal − street_swin_base_ordinal (p) | Δ street_googlenet_ordinal − street_swin_base_ordinal (p) | Δ street_alexnet_ordinal − street_swin_base_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Accuracy (exact) | 0.364 ± 0.027 | 0.365 ± 0.030 | 0.360 ± 0.024 | 0.373 ± 0.022 | 0.362 ± 0.023 | 0.365 ± 0.020 | 0.306 ± 0.017 | +0.000 (0.922) | -0.004 (0.203) | +0.008 (0.064) | -0.003 (0.492) | +0.001 (1.000) |
+| One-off accuracy | 0.840 ± 0.023 | 0.833 ± 0.023 | 0.839 ± 0.021 | 0.853 ± 0.017 | 0.849 ± 0.014 | 0.841 ± 0.019 | 0.742 ± 0.020 | -0.007 (0.432) | -0.002 (0.203) | +0.012 (0.020) | +0.009 (0.105) | +0.000 (0.922) |
+| Macro-F1 | 0.300 ± 0.025 | 0.287 ± 0.028 | 0.292 ± 0.025 | 0.300 ± 0.021 | 0.288 ± 0.026 | 0.294 ± 0.022 | 0.293 ± 0.017 | -0.013 (0.037) | -0.008 (0.049) | -0.000 (0.695) | -0.012 (0.160) | -0.006 (0.557) |
+| MAE | 0.820 ± 0.055 | 0.828 ± 0.050 | 0.827 ± 0.047 | 0.796 ± 0.037 | 0.809 ± 0.035 | 0.817 ± 0.039 | 1.030 ± 0.035 | +0.009 (0.492) | +0.008 (0.203) | -0.023 (0.004) | -0.011 (0.250) | -0.003 (0.922) |
+| AMAE (macro MAE) | 0.936 ± 0.039 | 0.952 ± 0.049 | 0.943 ± 0.038 | 0.926 ± 0.042 | 0.939 ± 0.046 | 0.948 ± 0.042 | 1.108 ± 0.038 | +0.016 (0.160) | +0.008 (0.322) | -0.009 (0.492) | +0.003 (0.695) | +0.012 (0.275) |
+| MMAE (worst-class MAE) | 1.459 ± 0.204 | 1.517 ± 0.244 | 1.493 ± 0.207 | 1.538 ± 0.157 | 1.554 ± 0.157 | 1.539 ± 0.175 | 1.514 ± 0.164 | +0.058 (0.432) | +0.034 (0.275) | +0.078 (0.164) | +0.095 (0.250) | +0.079 (0.232) |
+| Quadratic weighted kappa | 0.450 ± 0.040 | 0.433 ± 0.044 | 0.436 ± 0.039 | 0.449 ± 0.038 | 0.437 ± 0.046 | 0.431 ± 0.045 | 0.342 ± 0.029 | -0.018 (0.037) | -0.014 (0.049) | -0.001 (1.000) | -0.013 (0.160) | -0.019 (0.064) |
+| Krippendorff alpha (ordinal) | 0.437 ± 0.042 | 0.418 ± 0.052 | 0.426 ± 0.042 | 0.450 ± 0.037 | 0.438 ± 0.043 | 0.425 ± 0.043 | 0.336 ± 0.031 | -0.019 (0.131) | -0.011 (0.232) | +0.013 (0.160) | +0.002 (0.770) | -0.011 (0.492) |
+| Krippendorff alpha (interval) | 0.446 ± 0.042 | 0.426 ± 0.051 | 0.431 ± 0.040 | 0.449 ± 0.038 | 0.437 ± 0.046 | 0.430 ± 0.045 | 0.343 ± 0.029 | -0.020 (0.064) | -0.015 (0.037) | +0.002 (0.846) | -0.009 (0.492) | -0.016 (0.160) |
+| Recall class 1 | 0.250 ± 0.099 | 0.247 ± 0.165 | 0.233 ± 0.110 | 0.217 ± 0.091 | 0.194 ± 0.083 | 0.218 ± 0.096 | 0.357 ± 0.020 | -0.003 (0.820) | -0.017 (0.287) | -0.034 (0.232) | -0.056 (0.027) | -0.032 (0.232) |
+| Recall class 5 | 0.030 ± 0.033 | 0.007 ± 0.010 | 0.020 ± 0.033 | 0.011 ± 0.016 | 0.011 ± 0.018 | 0.023 ± 0.025 | 0.182 ± 0.070 | -0.024 (0.031) | -0.011 (0.438) | -0.019 (0.031) | -0.019 (0.031) | -0.008 (0.297) |
+
+**Discrete class, QWK-tuned thresholds**
+
+| Metric | street_swin_base_ordinal | street_vit_base_ordinal | street_deit_base_ordinal | street_vgg16_ordinal | street_googlenet_ordinal | street_alexnet_ordinal | Human (rater vs rater) | Δ street_vit_base_ordinal − street_swin_base_ordinal (p) | Δ street_deit_base_ordinal − street_swin_base_ordinal (p) | Δ street_vgg16_ordinal − street_swin_base_ordinal (p) | Δ street_googlenet_ordinal − street_swin_base_ordinal (p) | Δ street_alexnet_ordinal − street_swin_base_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Quadratic weighted kappa | 0.484 ± 0.044 | 0.463 ± 0.048 | 0.478 ± 0.047 | 0.485 ± 0.042 | 0.473 ± 0.046 | 0.459 ± 0.042 |  | -0.020 (0.027) | -0.006 (0.375) | +0.002 (0.625) | -0.010 (0.105) | -0.025 (0.002) |
+| MAE | 0.882 ± 0.067 | 0.900 ± 0.066 | 0.900 ± 0.060 | 0.881 ± 0.061 | 0.898 ± 0.059 | 0.889 ± 0.050 |  | +0.019 (0.322) | +0.018 (0.160) | -0.001 (0.695) | +0.016 (0.193) | +0.007 (0.432) |
+| Accuracy (exact) | 0.359 ± 0.025 | 0.356 ± 0.027 | 0.351 ± 0.024 | 0.362 ± 0.022 | 0.357 ± 0.020 | 0.356 ± 0.021 |  | -0.003 (0.301) | -0.008 (0.105) | +0.003 (0.359) | -0.003 (0.625) | -0.003 (0.695) |
+| One-off accuracy | 0.806 ± 0.029 | 0.798 ± 0.029 | 0.802 ± 0.029 | 0.806 ± 0.032 | 0.797 ± 0.032 | 0.803 ± 0.026 |  | -0.008 (0.492) | -0.004 (0.432) | -0.000 (0.695) | -0.009 (0.193) | -0.003 (0.770) |
+| Macro-F1 | 0.332 ± 0.025 | 0.315 ± 0.028 | 0.319 ± 0.026 | 0.334 ± 0.018 | 0.327 ± 0.026 | 0.321 ± 0.022 |  | -0.017 (0.049) | -0.013 (0.064) | +0.003 (0.695) | -0.005 (0.625) | -0.011 (0.160) |
+| AMAE (macro MAE) | 0.935 ± 0.048 | 0.956 ± 0.059 | 0.948 ± 0.056 | 0.933 ± 0.044 | 0.947 ± 0.048 | 0.958 ± 0.045 |  | +0.021 (0.193) | +0.013 (0.232) | -0.001 (0.695) | +0.012 (0.105) | +0.023 (0.064) |
+| Recall class 1 | 0.563 ± 0.090 | 0.563 ± 0.104 | 0.599 ± 0.085 | 0.568 ± 0.091 | 0.569 ± 0.089 | 0.505 ± 0.150 |  | +0.000 (0.910) | +0.036 (0.375) | +0.005 (0.375) | +0.006 (1.000) | -0.058 (0.232) |
+| Recall class 5 | 0.217 ± 0.172 | 0.178 ± 0.145 | 0.213 ± 0.139 | 0.215 ± 0.119 | 0.217 ± 0.144 | 0.176 ± 0.145 |  | -0.039 (0.734) | -0.004 (0.652) | -0.002 (1.000) | +0.000 (0.496) | -0.041 (0.232) |
+
+**Continuous score vs mean rating**
+
+| Metric | street_swin_base_ordinal | street_vit_base_ordinal | street_deit_base_ordinal | street_vgg16_ordinal | street_googlenet_ordinal | street_alexnet_ordinal | Human (rater vs rater) | Δ street_vit_base_ordinal − street_swin_base_ordinal (p) | Δ street_deit_base_ordinal − street_swin_base_ordinal (p) | Δ street_vgg16_ordinal − street_swin_base_ordinal (p) | Δ street_googlenet_ordinal − street_swin_base_ordinal (p) | Δ street_alexnet_ordinal − street_swin_base_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Spearman rho | 0.603 ± 0.054 | 0.571 ± 0.057 | 0.592 ± 0.059 | 0.598 ± 0.056 | 0.580 ± 0.053 | 0.569 ± 0.051 |  | -0.032 (0.002) | -0.011 (0.037) | -0.005 (0.557) | -0.023 (0.002) | -0.035 (0.002) |
+| Kendall tau-b | 0.458 ± 0.046 | 0.429 ± 0.050 | 0.447 ± 0.051 | 0.453 ± 0.049 | 0.436 ± 0.046 | 0.427 ± 0.044 |  | -0.028 (0.002) | -0.011 (0.020) | -0.005 (0.557) | -0.021 (0.002) | -0.031 (0.002) |
+| Pearson r | 0.629 ± 0.048 | 0.605 ± 0.048 | 0.617 ± 0.052 | 0.623 ± 0.052 | 0.608 ± 0.049 | 0.599 ± 0.050 |  | -0.024 (0.002) | -0.012 (0.027) | -0.006 (0.322) | -0.021 (0.002) | -0.030 (0.002) |
+| R2 | 0.355 ± 0.095 | 0.327 ± 0.080 | 0.342 ± 0.075 | 0.380 ± 0.067 | 0.366 ± 0.062 | 0.348 ± 0.069 |  | -0.028 (0.193) | -0.013 (0.193) | +0.025 (0.160) | +0.011 (0.846) | -0.006 (0.557) |
+| MAE | 0.622 ± 0.041 | 0.643 ± 0.036 | 0.632 ± 0.033 | 0.615 ± 0.032 | 0.628 ± 0.029 | 0.632 ± 0.032 |  | +0.021 (0.037) | +0.010 (0.049) | -0.007 (0.375) | +0.005 (0.275) | +0.010 (0.232) |
+| RMSE | 0.784 ± 0.054 | 0.801 ± 0.039 | 0.792 ± 0.041 | 0.769 ± 0.038 | 0.778 ± 0.034 | 0.788 ± 0.039 |  | +0.017 (0.105) | +0.008 (0.131) | -0.015 (0.160) | -0.006 (0.846) | +0.005 (0.432) |
+
+**Probabilities vs soft targets**
+
+| Metric | street_swin_base_ordinal | street_vit_base_ordinal | street_deit_base_ordinal | street_vgg16_ordinal | street_googlenet_ordinal | street_alexnet_ordinal | Human (rater vs rater) | Δ street_vit_base_ordinal − street_swin_base_ordinal (p) | Δ street_deit_base_ordinal − street_swin_base_ordinal (p) | Δ street_vgg16_ordinal − street_swin_base_ordinal (p) | Δ street_googlenet_ordinal − street_swin_base_ordinal (p) | Δ street_alexnet_ordinal − street_swin_base_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Cumulative BCE | 0.441 ± 0.020 | 0.448 ± 0.013 | 0.446 ± 0.016 | 0.434 ± 0.013 | 0.436 ± 0.012 | 0.443 ± 0.014 |  | +0.007 (0.193) | +0.005 (0.193) | -0.007 (0.084) | -0.005 (0.275) | +0.002 (0.492) |
+| Brier P(Y>1) | 0.048 ± 0.008 | 0.051 ± 0.008 | 0.049 ± 0.009 | 0.048 ± 0.008 | 0.049 ± 0.007 | 0.049 ± 0.007 |  | +0.003 (0.105) | +0.001 (0.014) | +0.000 (0.557) | +0.001 (0.232) | +0.001 (0.275) |
+| Brier P(Y>2) | 0.099 ± 0.014 | 0.103 ± 0.012 | 0.101 ± 0.011 | 0.097 ± 0.014 | 0.099 ± 0.013 | 0.101 ± 0.014 |  | +0.004 (0.105) | +0.002 (0.375) | -0.002 (0.160) | -0.000 (0.625) | +0.001 (0.432) |
+| Brier P(Y>3) | 0.114 ± 0.015 | 0.115 ± 0.013 | 0.115 ± 0.012 | 0.106 ± 0.008 | 0.109 ± 0.008 | 0.112 ± 0.010 |  | +0.001 (0.492) | +0.000 (0.922) | -0.008 (0.037) | -0.006 (0.232) | -0.002 (0.922) |
+| Brier P(Y>4) | 0.049 ± 0.007 | 0.050 ± 0.008 | 0.050 ± 0.009 | 0.048 ± 0.007 | 0.048 ± 0.008 | 0.050 ± 0.007 |  | +0.001 (0.105) | +0.001 (0.322) | -0.001 (0.695) | -0.001 (0.625) | +0.001 (0.160) |
+| AUC P(Y>1), unanimous points | 0.949 ± 0.022 | 0.935 ± 0.034 | 0.943 ± 0.025 | 0.941 ± 0.031 | 0.936 ± 0.028 | 0.928 ± 0.036 |  | -0.014 (0.014) | -0.007 (0.084) | -0.008 (0.084) | -0.013 (0.002) | -0.021 (0.010) |
+| AUC P(Y>2), unanimous points | 0.907 ± 0.030 | 0.894 ± 0.030 | 0.904 ± 0.026 | 0.900 ± 0.034 | 0.894 ± 0.032 | 0.886 ± 0.036 |  | -0.013 (0.010) | -0.003 (0.160) | -0.007 (0.064) | -0.013 (0.010) | -0.021 (0.004) |
+| AUC P(Y>3), unanimous points | 0.846 ± 0.051 | 0.834 ± 0.051 | 0.843 ± 0.049 | 0.854 ± 0.047 | 0.840 ± 0.047 | 0.830 ± 0.047 |  | -0.012 (0.004) | -0.003 (0.432) | +0.007 (0.020) | -0.006 (0.131) | -0.016 (0.006) |
+| AUC P(Y>4), unanimous points | 0.824 ± 0.065 | 0.779 ± 0.073 | 0.815 ± 0.073 | 0.825 ± 0.048 | 0.813 ± 0.079 | 0.789 ± 0.107 |  | -0.045 (0.006) | -0.009 (0.432) | +0.001 (0.846) | -0.011 (0.496) | -0.036 (0.232) |
+| Predicted spread vs rater disagreement (rho) | 0.059 ± 0.047 | 0.043 ± 0.036 | 0.027 ± 0.033 | 0.042 ± 0.053 | 0.046 ± 0.053 | 0.056 ± 0.059 |  | -0.016 (0.193) | -0.032 (0.020) | -0.017 (0.322) | -0.014 (0.492) | -0.004 (0.846) |
+| Monotonicity violations (%) | 0.222 ± 0.476 | 0.212 ± 0.527 | 0.157 ± 0.254 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.122 ± 0.324 |  | -0.010 (1.000) | -0.065 (0.438) | -0.222 (0.125) | -0.222 (0.125) | -0.101 (0.250) |
+
+Folds: 10 paired. Human column = one rater scored against the other on the same test points. Correlation ceiling for the continuous score, sqrt(ICC(1,2)): 0.714 ± 0.023. p = paired Wilcoxon signed-rank over folds.
+QWK-tuned thresholds on P(Y>k) were tuned on: street_swin_base_ordinal: validation fold; street_vit_base_ordinal: validation fold; street_deit_base_ordinal: validation fold; street_vgg16_ordinal: validation fold; street_googlenet_ordinal: validation fold; street_alexnet_ordinal: validation fold
+
+-> results/report/07_backbone_view_grid/by_view/street/comparison.md
+results/grid/aerial_swin_base_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/aerial_vit_base_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/aerial_deit_base_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/aerial_vgg16_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/aerial_googlenet_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/aerial_alexnet_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+**Discrete class vs raters**
+
+| Metric | aerial_swin_base_ordinal | aerial_vit_base_ordinal | aerial_deit_base_ordinal | aerial_vgg16_ordinal | aerial_googlenet_ordinal | aerial_alexnet_ordinal | Human (rater vs rater) | Δ aerial_vit_base_ordinal − aerial_swin_base_ordinal (p) | Δ aerial_deit_base_ordinal − aerial_swin_base_ordinal (p) | Δ aerial_vgg16_ordinal − aerial_swin_base_ordinal (p) | Δ aerial_googlenet_ordinal − aerial_swin_base_ordinal (p) | Δ aerial_alexnet_ordinal − aerial_swin_base_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Accuracy (exact) | 0.340 ± 0.017 | 0.337 ± 0.022 | 0.338 ± 0.012 | 0.343 ± 0.023 | 0.340 ± 0.016 | 0.336 ± 0.017 | 0.306 ± 0.017 | -0.002 (0.770) | -0.002 (0.734) | +0.004 (0.570) | +0.000 (0.625) | -0.004 (0.322) |
+| One-off accuracy | 0.819 ± 0.018 | 0.814 ± 0.022 | 0.819 ± 0.027 | 0.820 ± 0.018 | 0.822 ± 0.018 | 0.812 ± 0.014 | 0.742 ± 0.020 | -0.005 (0.193) | -0.000 (0.820) | +0.000 (0.770) | +0.003 (0.652) | -0.007 (0.055) |
+| Macro-F1 | 0.257 ± 0.021 | 0.254 ± 0.037 | 0.260 ± 0.021 | 0.267 ± 0.027 | 0.263 ± 0.010 | 0.256 ± 0.025 | 0.293 ± 0.017 | -0.002 (0.770) | +0.003 (0.922) | +0.010 (0.131) | +0.007 (0.322) | -0.001 (1.000) |
+| MAE | 0.864 ± 0.028 | 0.874 ± 0.039 | 0.867 ± 0.039 | 0.859 ± 0.032 | 0.859 ± 0.033 | 0.876 ± 0.021 | 1.030 ± 0.035 | +0.011 (0.160) | +0.003 (0.770) | -0.005 (0.432) | -0.005 (0.322) | +0.012 (0.064) |
+| AMAE (macro MAE) | 1.011 ± 0.029 | 1.014 ± 0.044 | 1.003 ± 0.028 | 1.004 ± 0.036 | 1.006 ± 0.030 | 1.029 ± 0.027 | 1.108 ± 0.038 | +0.003 (0.557) | -0.008 (0.432) | -0.007 (0.432) | -0.005 (0.695) | +0.018 (0.002) |
+| MMAE (worst-class MAE) | 1.693 ± 0.187 | 1.700 ± 0.223 | 1.586 ± 0.153 | 1.638 ± 0.135 | 1.682 ± 0.125 | 1.720 ± 0.093 | 1.514 ± 0.164 | +0.007 (1.000) | -0.107 (0.020) | -0.055 (0.375) | -0.011 (0.570) | +0.027 (0.570) |
+| Quadratic weighted kappa | 0.359 ± 0.032 | 0.357 ± 0.041 | 0.370 ± 0.034 | 0.367 ± 0.043 | 0.368 ± 0.036 | 0.339 ± 0.038 | 0.342 ± 0.029 | -0.002 (0.846) | +0.010 (0.432) | +0.008 (0.922) | +0.008 (0.695) | -0.021 (0.084) |
+| Krippendorff alpha (ordinal) | 0.349 ± 0.036 | 0.345 ± 0.046 | 0.355 ± 0.040 | 0.356 ± 0.043 | 0.361 ± 0.044 | 0.328 ± 0.029 | 0.336 ± 0.031 | -0.004 (0.695) | +0.006 (0.492) | +0.007 (0.625) | +0.013 (0.322) | -0.020 (0.049) |
+| Krippendorff alpha (interval) | 0.355 ± 0.033 | 0.350 ± 0.045 | 0.366 ± 0.034 | 0.367 ± 0.043 | 0.367 ± 0.036 | 0.337 ± 0.038 | 0.343 ± 0.029 | -0.005 (0.846) | +0.011 (0.275) | +0.012 (0.375) | +0.012 (0.432) | -0.018 (0.131) |
+| Recall class 1 | 0.176 ± 0.098 | 0.179 ± 0.122 | 0.165 ± 0.099 | 0.196 ± 0.081 | 0.171 ± 0.065 | 0.166 ± 0.075 | 0.357 ± 0.020 | +0.004 (1.000) | -0.011 (0.844) | +0.021 (0.496) | -0.005 (0.922) | -0.010 (0.846) |
+| Recall class 5 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.001 ± 0.002 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.001 ± 0.002 | 0.182 ± 0.070 | +0.000 (nan) | +0.001 (1.000) | +0.000 (nan) | +0.000 (nan) | +0.001 (1.000) |
+
+**Discrete class, QWK-tuned thresholds**
+
+| Metric | aerial_swin_base_ordinal | aerial_vit_base_ordinal | aerial_deit_base_ordinal | aerial_vgg16_ordinal | aerial_googlenet_ordinal | aerial_alexnet_ordinal | Human (rater vs rater) | Δ aerial_vit_base_ordinal − aerial_swin_base_ordinal (p) | Δ aerial_deit_base_ordinal − aerial_swin_base_ordinal (p) | Δ aerial_vgg16_ordinal − aerial_swin_base_ordinal (p) | Δ aerial_googlenet_ordinal − aerial_swin_base_ordinal (p) | Δ aerial_alexnet_ordinal − aerial_swin_base_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Quadratic weighted kappa | 0.403 ± 0.045 | 0.411 ± 0.047 | 0.411 ± 0.040 | 0.412 ± 0.042 | 0.395 ± 0.039 | 0.386 ± 0.037 |  | +0.009 (0.375) | +0.009 (0.193) | +0.009 (0.492) | -0.008 (0.492) | -0.017 (0.084) |
+| MAE | 0.920 ± 0.039 | 0.934 ± 0.048 | 0.932 ± 0.031 | 0.915 ± 0.038 | 0.938 ± 0.039 | 0.954 ± 0.062 |  | +0.014 (0.131) | +0.013 (0.232) | -0.005 (1.000) | +0.019 (0.432) | +0.035 (0.064) |
+| Accuracy (exact) | 0.345 ± 0.019 | 0.342 ± 0.024 | 0.343 ± 0.018 | 0.354 ± 0.013 | 0.338 ± 0.017 | 0.339 ± 0.026 |  | -0.003 (0.625) | -0.001 (1.000) | +0.009 (0.250) | -0.007 (0.492) | -0.006 (0.557) |
+| One-off accuracy | 0.786 ± 0.023 | 0.781 ± 0.025 | 0.781 ± 0.014 | 0.784 ± 0.021 | 0.781 ± 0.021 | 0.767 ± 0.031 |  | -0.005 (0.496) | -0.005 (0.275) | -0.002 (0.922) | -0.006 (0.492) | -0.019 (0.064) |
+| Macro-F1 | 0.285 ± 0.019 | 0.288 ± 0.024 | 0.278 ± 0.027 | 0.278 ± 0.018 | 0.268 ± 0.024 | 0.272 ± 0.015 |  | +0.003 (1.000) | -0.007 (0.375) | -0.007 (0.375) | -0.017 (0.193) | -0.014 (0.131) |
+| AMAE (macro MAE) | 1.014 ± 0.041 | 1.019 ± 0.044 | 1.017 ± 0.027 | 1.005 ± 0.042 | 1.034 ± 0.042 | 1.049 ± 0.042 |  | +0.005 (1.000) | +0.003 (0.770) | -0.009 (0.557) | +0.019 (0.193) | +0.034 (0.037) |
+| Recall class 1 | 0.487 ± 0.122 | 0.517 ± 0.112 | 0.533 ± 0.113 | 0.531 ± 0.111 | 0.489 ± 0.132 | 0.533 ± 0.075 |  | +0.030 (0.695) | +0.046 (0.322) | +0.044 (0.250) | +0.002 (0.652) | +0.046 (0.695) |
+| Recall class 5 | 0.068 ± 0.080 | 0.090 ± 0.110 | 0.055 ± 0.066 | 0.015 ± 0.022 | 0.026 ± 0.047 | 0.031 ± 0.054 |  | +0.022 (0.557) | -0.013 (0.578) | -0.053 (0.055) | -0.042 (0.129) | -0.037 (0.359) |
+
+**Continuous score vs mean rating**
+
+| Metric | aerial_swin_base_ordinal | aerial_vit_base_ordinal | aerial_deit_base_ordinal | aerial_vgg16_ordinal | aerial_googlenet_ordinal | aerial_alexnet_ordinal | Human (rater vs rater) | Δ aerial_vit_base_ordinal − aerial_swin_base_ordinal (p) | Δ aerial_deit_base_ordinal − aerial_swin_base_ordinal (p) | Δ aerial_vgg16_ordinal − aerial_swin_base_ordinal (p) | Δ aerial_googlenet_ordinal − aerial_swin_base_ordinal (p) | Δ aerial_alexnet_ordinal − aerial_swin_base_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Spearman rho | 0.491 ± 0.050 | 0.484 ± 0.054 | 0.489 ± 0.047 | 0.476 ± 0.056 | 0.470 ± 0.053 | 0.452 ± 0.046 |  | -0.007 (0.492) | -0.002 (1.000) | -0.015 (0.695) | -0.022 (0.160) | -0.040 (0.014) |
+| Kendall tau-b | 0.363 ± 0.041 | 0.356 ± 0.042 | 0.360 ± 0.037 | 0.349 ± 0.045 | 0.344 ± 0.043 | 0.331 ± 0.036 |  | -0.007 (0.492) | -0.003 (0.625) | -0.014 (0.695) | -0.019 (0.084) | -0.032 (0.014) |
+| Pearson r | 0.532 ± 0.045 | 0.537 ± 0.053 | 0.538 ± 0.048 | 0.533 ± 0.049 | 0.524 ± 0.047 | 0.512 ± 0.050 |  | +0.005 (0.770) | +0.006 (0.322) | +0.001 (0.557) | -0.008 (0.625) | -0.021 (0.014) |
+| R2 | 0.266 ± 0.056 | 0.258 ± 0.068 | 0.268 ± 0.065 | 0.276 ± 0.053 | 0.269 ± 0.050 | 0.248 ± 0.060 |  | -0.008 (0.492) | +0.002 (0.770) | +0.010 (0.375) | +0.003 (0.695) | -0.017 (0.064) |
+| MAE | 0.683 ± 0.034 | 0.686 ± 0.035 | 0.681 ± 0.035 | 0.678 ± 0.034 | 0.681 ± 0.031 | 0.690 ± 0.034 |  | +0.003 (0.557) | -0.002 (0.625) | -0.004 (0.625) | -0.002 (0.557) | +0.007 (0.275) |
+| RMSE | 0.838 ± 0.038 | 0.842 ± 0.042 | 0.836 ± 0.043 | 0.832 ± 0.037 | 0.836 ± 0.035 | 0.848 ± 0.037 |  | +0.004 (0.492) | -0.002 (0.770) | -0.006 (0.375) | -0.002 (0.625) | +0.010 (0.064) |
+
+**Probabilities vs soft targets**
+
+| Metric | aerial_swin_base_ordinal | aerial_vit_base_ordinal | aerial_deit_base_ordinal | aerial_vgg16_ordinal | aerial_googlenet_ordinal | aerial_alexnet_ordinal | Human (rater vs rater) | Δ aerial_vit_base_ordinal − aerial_swin_base_ordinal (p) | Δ aerial_deit_base_ordinal − aerial_swin_base_ordinal (p) | Δ aerial_vgg16_ordinal − aerial_swin_base_ordinal (p) | Δ aerial_googlenet_ordinal − aerial_swin_base_ordinal (p) | Δ aerial_alexnet_ordinal − aerial_swin_base_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Cumulative BCE | 0.460 ± 0.013 | 0.461 ± 0.014 | 0.460 ± 0.016 | 0.457 ± 0.012 | 0.458 ± 0.012 | 0.466 ± 0.013 |  | +0.001 (0.846) | +0.000 (1.000) | -0.003 (0.105) | -0.002 (0.432) | +0.006 (0.064) |
+| Brier P(Y>1) | 0.052 ± 0.006 | 0.053 ± 0.007 | 0.052 ± 0.007 | 0.051 ± 0.006 | 0.052 ± 0.008 | 0.052 ± 0.007 |  | +0.001 (0.557) | -0.000 (1.000) | -0.001 (0.322) | -0.000 (0.275) | +0.000 (1.000) |
+| Brier P(Y>2) | 0.109 ± 0.011 | 0.110 ± 0.012 | 0.108 ± 0.013 | 0.108 ± 0.014 | 0.109 ± 0.012 | 0.112 ± 0.015 |  | +0.001 (0.625) | -0.001 (0.557) | -0.001 (0.131) | -0.000 (1.000) | +0.003 (0.193) |
+| Brier P(Y>3) | 0.124 ± 0.010 | 0.124 ± 0.010 | 0.125 ± 0.010 | 0.121 ± 0.010 | 0.123 ± 0.013 | 0.128 ± 0.007 |  | -0.000 (1.000) | +0.001 (0.492) | -0.003 (0.131) | -0.001 (0.492) | +0.003 (0.275) |
+| Brier P(Y>4) | 0.052 ± 0.012 | 0.053 ± 0.013 | 0.053 ± 0.012 | 0.053 ± 0.010 | 0.053 ± 0.012 | 0.054 ± 0.011 |  | +0.000 (0.322) | +0.001 (0.027) | +0.000 (0.557) | +0.000 (0.846) | +0.002 (0.037) |
+| AUC P(Y>1), unanimous points | 0.919 ± 0.039 | 0.910 ± 0.039 | 0.919 ± 0.053 | 0.923 ± 0.030 | 0.913 ± 0.043 | 0.915 ± 0.039 |  | -0.008 (0.203) | +0.000 (1.000) | +0.005 (0.695) | -0.006 (0.232) | -0.004 (0.432) |
+| AUC P(Y>2), unanimous points | 0.858 ± 0.040 | 0.857 ± 0.052 | 0.860 ± 0.046 | 0.854 ± 0.048 | 0.854 ± 0.039 | 0.841 ± 0.050 |  | -0.001 (1.000) | +0.002 (0.557) | -0.004 (0.846) | -0.004 (0.432) | -0.017 (0.006) |
+| AUC P(Y>3), unanimous points | 0.774 ± 0.049 | 0.774 ± 0.047 | 0.773 ± 0.044 | 0.772 ± 0.047 | 0.768 ± 0.047 | 0.754 ± 0.032 |  | -0.000 (0.770) | -0.001 (0.695) | -0.003 (0.770) | -0.007 (0.557) | -0.021 (0.105) |
+| AUC P(Y>4), unanimous points | 0.715 ± 0.076 | 0.668 ± 0.044 | 0.709 ± 0.083 | 0.659 ± 0.070 | 0.666 ± 0.085 | 0.627 ± 0.075 |  | -0.048 (0.084) | -0.006 (1.000) | -0.057 (0.064) | -0.049 (0.084) | -0.088 (0.049) |
+| Predicted spread vs rater disagreement (rho) | 0.002 ± 0.042 | 0.019 ± 0.049 | 0.017 ± 0.048 | 0.031 ± 0.045 | 0.044 ± 0.044 | 0.015 ± 0.045 |  | +0.017 (0.432) | +0.015 (0.492) | +0.029 (0.232) | +0.042 (0.131) | +0.013 (0.375) |
+| Monotonicity violations (%) | 0.073 ± 0.117 | 0.153 ± 0.282 | 0.118 ± 0.207 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.300 ± 0.399 |  | +0.080 (0.844) | +0.046 (0.375) | -0.073 (0.250) | -0.073 (0.250) | +0.227 (0.094) |
+
+Folds: 10 paired. Human column = one rater scored against the other on the same test points. Correlation ceiling for the continuous score, sqrt(ICC(1,2)): 0.714 ± 0.023. p = paired Wilcoxon signed-rank over folds.
+QWK-tuned thresholds on P(Y>k) were tuned on: aerial_swin_base_ordinal: validation fold; aerial_vit_base_ordinal: validation fold; aerial_deit_base_ordinal: validation fold; aerial_vgg16_ordinal: validation fold; aerial_googlenet_ordinal: validation fold; aerial_alexnet_ordinal: validation fold
+
+-> results/report/07_backbone_view_grid/by_view/aerial/comparison.md
+results/grid/avg_swin_base_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/avg_vit_base_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/avg_deit_base_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/avg_vgg16_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/avg_googlenet_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/avg_alexnet_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+**Discrete class vs raters**
+
+| Metric | avg_swin_base_ordinal | avg_vit_base_ordinal | avg_deit_base_ordinal | avg_vgg16_ordinal | avg_googlenet_ordinal | avg_alexnet_ordinal | Human (rater vs rater) | Δ avg_vit_base_ordinal − avg_swin_base_ordinal (p) | Δ avg_deit_base_ordinal − avg_swin_base_ordinal (p) | Δ avg_vgg16_ordinal − avg_swin_base_ordinal (p) | Δ avg_googlenet_ordinal − avg_swin_base_ordinal (p) | Δ avg_alexnet_ordinal − avg_swin_base_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Accuracy (exact) | 0.363 ± 0.020 | 0.357 ± 0.033 | 0.356 ± 0.021 | 0.366 ± 0.024 | 0.360 ± 0.021 | 0.361 ± 0.023 | 0.306 ± 0.017 | -0.006 (0.232) | -0.007 (0.064) | +0.003 (0.557) | -0.003 (0.770) | -0.003 (0.770) |
+| One-off accuracy | 0.848 ± 0.019 | 0.839 ± 0.023 | 0.843 ± 0.021 | 0.855 ± 0.018 | 0.852 ± 0.014 | 0.845 ± 0.016 | 0.742 ± 0.020 | -0.009 (0.074) | -0.005 (0.098) | +0.007 (0.084) | +0.004 (0.432) | -0.003 (0.375) |
+| Macro-F1 | 0.279 ± 0.022 | 0.269 ± 0.034 | 0.271 ± 0.018 | 0.283 ± 0.023 | 0.276 ± 0.016 | 0.275 ± 0.024 | 0.293 ± 0.017 | -0.010 (0.160) | -0.008 (0.131) | +0.004 (0.922) | -0.003 (0.625) | -0.004 (0.375) |
+| MAE | 0.808 ± 0.034 | 0.825 ± 0.051 | 0.823 ± 0.042 | 0.797 ± 0.038 | 0.806 ± 0.035 | 0.813 ± 0.035 | 1.030 ± 0.035 | +0.016 (0.131) | +0.015 (0.039) | -0.011 (0.074) | -0.003 (0.844) | +0.005 (0.432) |
+| AMAE (macro MAE) | 0.941 ± 0.033 | 0.958 ± 0.051 | 0.952 ± 0.035 | 0.938 ± 0.044 | 0.948 ± 0.043 | 0.958 ± 0.041 | 1.108 ± 0.038 | +0.018 (0.084) | +0.011 (0.084) | -0.003 (0.695) | +0.008 (0.275) | +0.017 (0.193) |
+| MMAE (worst-class MAE) | 1.528 ± 0.174 | 1.568 ± 0.219 | 1.517 ± 0.192 | 1.564 ± 0.169 | 1.588 ± 0.166 | 1.592 ± 0.171 | 1.514 ± 0.164 | +0.040 (0.301) | -0.011 (0.844) | +0.037 (0.770) | +0.060 (0.557) | +0.065 (0.275) |
+| Quadratic weighted kappa | 0.437 ± 0.035 | 0.418 ± 0.045 | 0.421 ± 0.037 | 0.434 ± 0.043 | 0.425 ± 0.041 | 0.415 ± 0.040 | 0.342 ± 0.029 | -0.019 (0.037) | -0.016 (0.027) | -0.003 (1.000) | -0.012 (0.232) | -0.022 (0.160) |
+| Krippendorff alpha (ordinal) | 0.431 ± 0.037 | 0.409 ± 0.055 | 0.414 ± 0.044 | 0.437 ± 0.045 | 0.430 ± 0.039 | 0.414 ± 0.039 | 0.336 ± 0.031 | -0.023 (0.037) | -0.017 (0.049) | +0.006 (0.432) | -0.002 (0.846) | -0.017 (0.084) |
+| Krippendorff alpha (interval) | 0.434 ± 0.037 | 0.411 ± 0.051 | 0.416 ± 0.040 | 0.434 ± 0.043 | 0.424 ± 0.041 | 0.414 ± 0.040 | 0.343 ± 0.029 | -0.023 (0.020) | -0.018 (0.027) | +0.000 (1.000) | -0.009 (0.492) | -0.020 (0.193) |
+| Recall class 1 | 0.188 ± 0.112 | 0.186 ± 0.129 | 0.164 ± 0.092 | 0.179 ± 0.073 | 0.154 ± 0.053 | 0.170 ± 0.075 | 0.357 ± 0.020 | -0.002 (0.734) | -0.023 (0.219) | -0.009 (0.625) | -0.034 (0.203) | -0.018 (0.426) |
+| Recall class 5 | 0.001 ± 0.003 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.182 ± 0.070 | -0.001 (1.000) | -0.001 (1.000) | -0.001 (1.000) | -0.001 (1.000) | -0.001 (1.000) |
+
+**Discrete class, QWK-tuned thresholds**
+
+| Metric | avg_swin_base_ordinal | avg_vit_base_ordinal | avg_deit_base_ordinal | avg_vgg16_ordinal | avg_googlenet_ordinal | avg_alexnet_ordinal | Human (rater vs rater) | Δ avg_vit_base_ordinal − avg_swin_base_ordinal (p) | Δ avg_deit_base_ordinal − avg_swin_base_ordinal (p) | Δ avg_vgg16_ordinal − avg_swin_base_ordinal (p) | Δ avg_googlenet_ordinal − avg_swin_base_ordinal (p) | Δ avg_alexnet_ordinal − avg_swin_base_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Quadratic weighted kappa | 0.479 ± 0.034 | 0.475 ± 0.041 | 0.471 ± 0.039 | 0.473 ± 0.039 | 0.466 ± 0.043 | 0.454 ± 0.045 |  | -0.004 (0.492) | -0.007 (0.275) | -0.006 (0.232) | -0.013 (0.232) | -0.025 (0.010) |
+| MAE | 0.852 ± 0.067 | 0.883 ± 0.052 | 0.881 ± 0.059 | 0.881 ± 0.045 | 0.870 ± 0.036 | 0.894 ± 0.063 |  | +0.031 (0.037) | +0.029 (0.160) | +0.029 (0.049) | +0.018 (0.232) | +0.042 (0.010) |
+| Accuracy (exact) | 0.369 ± 0.023 | 0.358 ± 0.026 | 0.358 ± 0.031 | 0.365 ± 0.022 | 0.363 ± 0.018 | 0.360 ± 0.029 |  | -0.012 (0.027) | -0.011 (0.193) | -0.004 (0.557) | -0.007 (0.375) | -0.009 (0.037) |
+| One-off accuracy | 0.820 ± 0.032 | 0.809 ± 0.020 | 0.810 ± 0.024 | 0.804 ± 0.018 | 0.811 ± 0.015 | 0.796 ± 0.029 |  | -0.012 (0.064) | -0.011 (0.275) | -0.016 (0.049) | -0.010 (0.193) | -0.024 (0.014) |
+| Macro-F1 | 0.328 ± 0.026 | 0.329 ± 0.029 | 0.328 ± 0.023 | 0.331 ± 0.030 | 0.333 ± 0.022 | 0.315 ± 0.026 |  | +0.001 (0.770) | +0.001 (0.922) | +0.003 (0.922) | +0.005 (1.000) | -0.012 (0.232) |
+| AMAE (macro MAE) | 0.926 ± 0.046 | 0.943 ± 0.052 | 0.944 ± 0.047 | 0.944 ± 0.036 | 0.943 ± 0.043 | 0.966 ± 0.052 |  | +0.017 (0.027) | +0.018 (0.037) | +0.017 (0.020) | +0.017 (0.131) | +0.040 (0.002) |
+| Recall class 1 | 0.505 ± 0.160 | 0.536 ± 0.083 | 0.499 ± 0.144 | 0.557 ± 0.118 | 0.512 ± 0.119 | 0.532 ± 0.091 |  | +0.032 (0.557) | -0.005 (0.846) | +0.053 (0.014) | +0.007 (0.922) | +0.027 (0.734) |
+| Recall class 5 | 0.129 ± 0.113 | 0.182 ± 0.119 | 0.174 ± 0.109 | 0.171 ± 0.143 | 0.164 ± 0.113 | 0.124 ± 0.089 |  | +0.053 (0.322) | +0.045 (0.250) | +0.042 (0.846) | +0.035 (0.734) | -0.005 (0.846) |
+
+**Continuous score vs mean rating**
+
+| Metric | avg_swin_base_ordinal | avg_vit_base_ordinal | avg_deit_base_ordinal | avg_vgg16_ordinal | avg_googlenet_ordinal | avg_alexnet_ordinal | Human (rater vs rater) | Δ avg_vit_base_ordinal − avg_swin_base_ordinal (p) | Δ avg_deit_base_ordinal − avg_swin_base_ordinal (p) | Δ avg_vgg16_ordinal − avg_swin_base_ordinal (p) | Δ avg_googlenet_ordinal − avg_swin_base_ordinal (p) | Δ avg_alexnet_ordinal − avg_swin_base_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Spearman rho | 0.593 ± 0.049 | 0.571 ± 0.054 | 0.586 ± 0.048 | 0.593 ± 0.051 | 0.572 ± 0.050 | 0.563 ± 0.049 |  | -0.022 (0.010) | -0.007 (0.105) | -0.000 (0.846) | -0.021 (0.010) | -0.031 (0.006) |
+| Kendall tau-b | 0.449 ± 0.044 | 0.429 ± 0.046 | 0.442 ± 0.043 | 0.449 ± 0.045 | 0.429 ± 0.045 | 0.422 ± 0.042 |  | -0.020 (0.004) | -0.007 (0.131) | -0.001 (0.770) | -0.020 (0.006) | -0.027 (0.006) |
+| Pearson r | 0.619 ± 0.044 | 0.606 ± 0.051 | 0.612 ± 0.048 | 0.618 ± 0.047 | 0.603 ± 0.044 | 0.595 ± 0.045 |  | -0.012 (0.010) | -0.007 (0.160) | -0.000 (0.922) | -0.016 (0.002) | -0.024 (0.002) |
+| R2 | 0.368 ± 0.063 | 0.341 ± 0.068 | 0.352 ± 0.066 | 0.375 ± 0.052 | 0.360 ± 0.051 | 0.348 ± 0.051 |  | -0.027 (0.010) | -0.017 (0.105) | +0.007 (0.375) | -0.008 (0.232) | -0.020 (0.020) |
+| MAE | 0.628 ± 0.029 | 0.645 ± 0.032 | 0.636 ± 0.032 | 0.629 ± 0.027 | 0.637 ± 0.026 | 0.640 ± 0.027 |  | +0.017 (0.004) | +0.009 (0.131) | +0.001 (1.000) | +0.010 (0.010) | +0.012 (0.037) |
+| RMSE | 0.776 ± 0.036 | 0.793 ± 0.037 | 0.787 ± 0.039 | 0.772 ± 0.033 | 0.782 ± 0.031 | 0.789 ± 0.031 |  | +0.016 (0.010) | +0.010 (0.131) | -0.004 (0.375) | +0.005 (0.131) | +0.013 (0.020) |
+
+**Probabilities vs soft targets**
+
+| Metric | avg_swin_base_ordinal | avg_vit_base_ordinal | avg_deit_base_ordinal | avg_vgg16_ordinal | avg_googlenet_ordinal | avg_alexnet_ordinal | Human (rater vs rater) | Δ avg_vit_base_ordinal − avg_swin_base_ordinal (p) | Δ avg_deit_base_ordinal − avg_swin_base_ordinal (p) | Δ avg_vgg16_ordinal − avg_swin_base_ordinal (p) | Δ avg_googlenet_ordinal − avg_swin_base_ordinal (p) | Δ avg_alexnet_ordinal − avg_swin_base_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Cumulative BCE | 0.436 ± 0.011 | 0.442 ± 0.011 | 0.441 ± 0.012 | 0.434 ± 0.010 | 0.437 ± 0.009 | 0.441 ± 0.010 |  | +0.006 (0.002) | +0.004 (0.160) | -0.002 (0.322) | +0.001 (0.432) | +0.005 (0.010) |
+| Brier P(Y>1) | 0.048 ± 0.007 | 0.048 ± 0.006 | 0.048 ± 0.007 | 0.047 ± 0.007 | 0.048 ± 0.007 | 0.048 ± 0.007 |  | +0.001 (0.322) | +0.001 (0.064) | -0.000 (0.846) | +0.001 (0.131) | +0.001 (0.232) |
+| Brier P(Y>2) | 0.098 ± 0.012 | 0.101 ± 0.012 | 0.099 ± 0.012 | 0.097 ± 0.013 | 0.098 ± 0.012 | 0.100 ± 0.013 |  | +0.003 (0.064) | +0.001 (0.625) | -0.001 (0.432) | +0.001 (0.492) | +0.002 (0.049) |
+| Brier P(Y>3) | 0.111 ± 0.010 | 0.114 ± 0.012 | 0.113 ± 0.011 | 0.107 ± 0.007 | 0.110 ± 0.009 | 0.113 ± 0.006 |  | +0.003 (0.084) | +0.002 (0.049) | -0.004 (0.049) | -0.001 (1.000) | +0.002 (0.322) |
+| Brier P(Y>4) | 0.048 ± 0.008 | 0.050 ± 0.010 | 0.050 ± 0.010 | 0.049 ± 0.009 | 0.049 ± 0.009 | 0.050 ± 0.008 |  | +0.002 (0.010) | +0.002 (0.049) | +0.001 (0.064) | +0.001 (0.193) | +0.002 (0.004) |
+| AUC P(Y>1), unanimous points | 0.944 ± 0.026 | 0.934 ± 0.035 | 0.942 ± 0.030 | 0.942 ± 0.026 | 0.933 ± 0.034 | 0.935 ± 0.032 |  | -0.010 (0.027) | -0.002 (0.770) | -0.002 (0.922) | -0.011 (0.037) | -0.010 (0.131) |
+| AUC P(Y>2), unanimous points | 0.903 ± 0.029 | 0.893 ± 0.037 | 0.900 ± 0.029 | 0.898 ± 0.037 | 0.893 ± 0.032 | 0.888 ± 0.035 |  | -0.010 (0.014) | -0.004 (0.322) | -0.006 (0.232) | -0.010 (0.002) | -0.016 (0.002) |
+| AUC P(Y>3), unanimous points | 0.843 ± 0.047 | 0.834 ± 0.052 | 0.841 ± 0.045 | 0.852 ± 0.046 | 0.835 ± 0.045 | 0.828 ± 0.044 |  | -0.009 (0.105) | -0.003 (0.322) | +0.009 (0.049) | -0.008 (0.232) | -0.016 (0.049) |
+| AUC P(Y>4), unanimous points | 0.815 ± 0.063 | 0.771 ± 0.069 | 0.801 ± 0.067 | 0.798 ± 0.054 | 0.794 ± 0.074 | 0.763 ± 0.090 |  | -0.045 (0.002) | -0.015 (0.275) | -0.018 (0.375) | -0.021 (0.432) | -0.052 (0.084) |
+| Predicted spread vs rater disagreement (rho) | 0.020 ± 0.023 | 0.033 ± 0.047 | 0.021 ± 0.039 | 0.045 ± 0.037 | 0.049 ± 0.045 | 0.045 ± 0.047 |  | +0.013 (0.492) | +0.000 (0.922) | +0.025 (0.027) | +0.029 (0.193) | +0.024 (0.131) |
+| Monotonicity violations (%) | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 |  | +0.000 (nan) | +0.000 (nan) | +0.000 (nan) | +0.000 (nan) | +0.000 (nan) |
+
+Folds: 10 paired. Human column = one rater scored against the other on the same test points. Correlation ceiling for the continuous score, sqrt(ICC(1,2)): 0.714 ± 0.023. p = paired Wilcoxon signed-rank over folds.
+QWK-tuned thresholds on P(Y>k) were tuned on: avg_swin_base_ordinal: validation fold; avg_vit_base_ordinal: validation fold; avg_deit_base_ordinal: validation fold; avg_vgg16_ordinal: validation fold; avg_googlenet_ordinal: validation fold; avg_alexnet_ordinal: validation fold
+
+-> results/report/07_backbone_view_grid/by_view/avg/comparison.md
+results/grid/late_swin_base_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/late_vit_base_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/late_deit_base_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/late_vgg16_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/late_googlenet_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/late_alexnet_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+**Discrete class vs raters**
+
+| Metric | late_swin_base_ordinal | late_vit_base_ordinal | late_deit_base_ordinal | late_vgg16_ordinal | late_googlenet_ordinal | late_alexnet_ordinal | Human (rater vs rater) | Δ late_vit_base_ordinal − late_swin_base_ordinal (p) | Δ late_deit_base_ordinal − late_swin_base_ordinal (p) | Δ late_vgg16_ordinal − late_swin_base_ordinal (p) | Δ late_googlenet_ordinal − late_swin_base_ordinal (p) | Δ late_alexnet_ordinal − late_swin_base_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Accuracy (exact) | 0.365 ± 0.019 | 0.364 ± 0.026 | 0.364 ± 0.021 | 0.373 ± 0.029 | 0.357 ± 0.022 | 0.358 ± 0.025 | 0.306 ± 0.017 | -0.000 (1.000) | -0.001 (1.000) | +0.008 (0.131) | -0.007 (0.160) | -0.007 (0.322) |
+| One-off accuracy | 0.851 ± 0.023 | 0.841 ± 0.017 | 0.844 ± 0.018 | 0.850 ± 0.015 | 0.842 ± 0.014 | 0.834 ± 0.023 | 0.742 ± 0.020 | -0.010 (0.131) | -0.006 (0.625) | -0.001 (1.000) | -0.009 (0.301) | -0.017 (0.008) |
+| Macro-F1 | 0.286 ± 0.026 | 0.294 ± 0.032 | 0.291 ± 0.023 | 0.293 ± 0.029 | 0.279 ± 0.020 | 0.281 ± 0.024 | 0.293 ± 0.017 | +0.008 (0.625) | +0.005 (0.557) | +0.007 (0.432) | -0.007 (0.695) | -0.004 (0.557) |
+| MAE | 0.808 ± 0.041 | 0.816 ± 0.034 | 0.814 ± 0.035 | 0.798 ± 0.039 | 0.824 ± 0.034 | 0.835 ± 0.047 | 1.030 ± 0.035 | +0.008 (0.557) | +0.006 (0.846) | -0.010 (0.131) | +0.016 (0.232) | +0.027 (0.010) |
+| AMAE (macro MAE) | 0.935 ± 0.042 | 0.950 ± 0.054 | 0.944 ± 0.038 | 0.930 ± 0.045 | 0.958 ± 0.049 | 0.964 ± 0.046 | 1.108 ± 0.038 | +0.015 (0.160) | +0.009 (0.625) | -0.005 (0.557) | +0.023 (0.014) | +0.029 (0.010) |
+| MMAE (worst-class MAE) | 1.508 ± 0.138 | 1.566 ± 0.242 | 1.505 ± 0.196 | 1.511 ± 0.171 | 1.617 ± 0.248 | 1.582 ± 0.189 | 1.514 ± 0.164 | +0.058 (0.312) | -0.003 (0.846) | +0.003 (0.695) | +0.109 (0.301) | +0.074 (0.131) |
+| Quadratic weighted kappa | 0.445 ± 0.036 | 0.427 ± 0.061 | 0.433 ± 0.042 | 0.448 ± 0.043 | 0.418 ± 0.046 | 0.416 ± 0.043 | 0.342 ± 0.029 | -0.018 (0.193) | -0.011 (0.375) | +0.004 (0.432) | -0.027 (0.037) | -0.029 (0.064) |
+| Krippendorff alpha (ordinal) | 0.443 ± 0.040 | 0.422 ± 0.054 | 0.432 ± 0.041 | 0.448 ± 0.041 | 0.421 ± 0.043 | 0.414 ± 0.046 | 0.336 ± 0.031 | -0.021 (0.084) | -0.011 (0.695) | +0.005 (0.625) | -0.022 (0.084) | -0.029 (0.027) |
+| Krippendorff alpha (interval) | 0.443 ± 0.037 | 0.425 ± 0.061 | 0.432 ± 0.043 | 0.447 ± 0.043 | 0.414 ± 0.052 | 0.414 ± 0.044 | 0.343 ± 0.029 | -0.018 (0.193) | -0.011 (0.492) | +0.004 (0.432) | -0.029 (0.027) | -0.028 (0.064) |
+| Recall class 1 | 0.191 ± 0.117 | 0.226 ± 0.072 | 0.180 ± 0.084 | 0.179 ± 0.073 | 0.157 ± 0.056 | 0.190 ± 0.132 | 0.357 ± 0.020 | +0.036 (0.375) | -0.010 (0.922) | -0.011 (0.846) | -0.033 (0.432) | -0.000 (0.846) |
+| Recall class 5 | 0.006 ± 0.012 | 0.020 ± 0.054 | 0.025 ± 0.031 | 0.007 ± 0.015 | 0.007 ± 0.022 | 0.011 ± 0.022 | 0.182 ± 0.070 | +0.014 (0.625) | +0.020 (0.125) | +0.001 (0.750) | +0.002 (1.000) | +0.005 (0.375) |
+
+**Discrete class, QWK-tuned thresholds**
+
+| Metric | late_swin_base_ordinal | late_vit_base_ordinal | late_deit_base_ordinal | late_vgg16_ordinal | late_googlenet_ordinal | late_alexnet_ordinal | Human (rater vs rater) | Δ late_vit_base_ordinal − late_swin_base_ordinal (p) | Δ late_deit_base_ordinal − late_swin_base_ordinal (p) | Δ late_vgg16_ordinal − late_swin_base_ordinal (p) | Δ late_googlenet_ordinal − late_swin_base_ordinal (p) | Δ late_alexnet_ordinal − late_swin_base_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Quadratic weighted kappa | 0.473 ± 0.048 | 0.456 ± 0.060 | 0.469 ± 0.046 | 0.477 ± 0.047 | 0.463 ± 0.028 | 0.436 ± 0.060 |  | -0.017 (0.275) | -0.004 (0.770) | +0.004 (0.922) | -0.010 (0.770) | -0.037 (0.006) |
+| MAE | 0.873 ± 0.075 | 0.897 ± 0.067 | 0.888 ± 0.057 | 0.879 ± 0.064 | 0.892 ± 0.063 | 0.898 ± 0.063 |  | +0.024 (0.375) | +0.015 (0.375) | +0.006 (0.846) | +0.019 (0.193) | +0.025 (0.275) |
+| Accuracy (exact) | 0.364 ± 0.028 | 0.357 ± 0.027 | 0.358 ± 0.022 | 0.362 ± 0.027 | 0.358 ± 0.021 | 0.361 ± 0.027 |  | -0.007 (0.770) | -0.007 (0.375) | -0.002 (1.000) | -0.007 (0.695) | -0.003 (0.557) |
+| One-off accuracy | 0.811 ± 0.034 | 0.798 ± 0.031 | 0.807 ± 0.028 | 0.806 ± 0.026 | 0.799 ± 0.032 | 0.793 ± 0.031 |  | -0.013 (0.160) | -0.003 (0.846) | -0.005 (0.695) | -0.011 (0.193) | -0.018 (0.064) |
+| Macro-F1 | 0.332 ± 0.028 | 0.326 ± 0.032 | 0.329 ± 0.024 | 0.329 ± 0.028 | 0.313 ± 0.023 | 0.313 ± 0.022 |  | -0.006 (0.625) | -0.003 (1.000) | -0.004 (0.557) | -0.019 (0.105) | -0.019 (0.027) |
+| AMAE (macro MAE) | 0.938 ± 0.054 | 0.962 ± 0.066 | 0.948 ± 0.055 | 0.940 ± 0.048 | 0.960 ± 0.037 | 0.980 ± 0.065 |  | +0.023 (0.160) | +0.010 (0.557) | +0.002 (0.922) | +0.022 (0.064) | +0.042 (0.020) |
+| Recall class 1 | 0.489 ± 0.130 | 0.536 ± 0.109 | 0.533 ± 0.115 | 0.528 ± 0.145 | 0.519 ± 0.137 | 0.512 ± 0.104 |  | +0.048 (0.426) | +0.044 (0.734) | +0.039 (0.496) | +0.030 (0.496) | +0.023 (0.557) |
+| Recall class 5 | 0.189 ± 0.182 | 0.216 ± 0.166 | 0.167 ± 0.122 | 0.208 ± 0.132 | 0.181 ± 0.163 | 0.112 ± 0.112 |  | +0.027 (0.922) | -0.023 (0.570) | +0.019 (0.922) | -0.009 (1.000) | -0.078 (0.203) |
+
+**Continuous score vs mean rating**
+
+| Metric | late_swin_base_ordinal | late_vit_base_ordinal | late_deit_base_ordinal | late_vgg16_ordinal | late_googlenet_ordinal | late_alexnet_ordinal | Human (rater vs rater) | Δ late_vit_base_ordinal − late_swin_base_ordinal (p) | Δ late_deit_base_ordinal − late_swin_base_ordinal (p) | Δ late_vgg16_ordinal − late_swin_base_ordinal (p) | Δ late_googlenet_ordinal − late_swin_base_ordinal (p) | Δ late_alexnet_ordinal − late_swin_base_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Spearman rho | 0.596 ± 0.050 | 0.573 ± 0.064 | 0.583 ± 0.055 | 0.594 ± 0.058 | 0.570 ± 0.044 | 0.548 ± 0.069 |  | -0.023 (0.049) | -0.013 (0.232) | -0.002 (1.000) | -0.026 (0.002) | -0.047 (0.002) |
+| Kendall tau-b | 0.451 ± 0.045 | 0.432 ± 0.056 | 0.439 ± 0.049 | 0.450 ± 0.049 | 0.428 ± 0.039 | 0.410 ± 0.058 |  | -0.020 (0.037) | -0.013 (0.105) | -0.001 (1.000) | -0.024 (0.002) | -0.041 (0.002) |
+| Pearson r | 0.624 ± 0.043 | 0.604 ± 0.059 | 0.607 ± 0.051 | 0.619 ± 0.056 | 0.597 ± 0.043 | 0.577 ± 0.062 |  | -0.020 (0.049) | -0.017 (0.084) | -0.006 (0.492) | -0.028 (0.002) | -0.047 (0.002) |
+| R2 | 0.368 ± 0.071 | 0.351 ± 0.068 | 0.353 ± 0.066 | 0.371 ± 0.077 | 0.338 ± 0.063 | 0.309 ± 0.091 |  | -0.017 (0.275) | -0.016 (0.322) | +0.003 (0.432) | -0.031 (0.064) | -0.059 (0.006) |
+| MAE | 0.621 ± 0.031 | 0.629 ± 0.034 | 0.627 ± 0.034 | 0.616 ± 0.036 | 0.639 ± 0.030 | 0.650 ± 0.036 |  | +0.008 (0.432) | +0.006 (0.275) | -0.005 (0.322) | +0.018 (0.049) | +0.028 (0.010) |
+| RMSE | 0.776 ± 0.039 | 0.786 ± 0.033 | 0.786 ± 0.040 | 0.774 ± 0.044 | 0.795 ± 0.036 | 0.811 ± 0.044 |  | +0.011 (0.275) | +0.010 (0.322) | -0.002 (0.432) | +0.019 (0.064) | +0.035 (0.006) |
+
+**Probabilities vs soft targets**
+
+| Metric | late_swin_base_ordinal | late_vit_base_ordinal | late_deit_base_ordinal | late_vgg16_ordinal | late_googlenet_ordinal | late_alexnet_ordinal | Human (rater vs rater) | Δ late_vit_base_ordinal − late_swin_base_ordinal (p) | Δ late_deit_base_ordinal − late_swin_base_ordinal (p) | Δ late_vgg16_ordinal − late_swin_base_ordinal (p) | Δ late_googlenet_ordinal − late_swin_base_ordinal (p) | Δ late_alexnet_ordinal − late_swin_base_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Cumulative BCE | 0.445 ± 0.017 | 0.446 ± 0.013 | 0.458 ± 0.026 | 0.441 ± 0.018 | 0.448 ± 0.013 | 0.455 ± 0.021 |  | +0.001 (0.770) | +0.013 (0.105) | -0.005 (0.322) | +0.003 (0.922) | +0.010 (0.084) |
+| Brier P(Y>1) | 0.049 ± 0.007 | 0.049 ± 0.008 | 0.051 ± 0.007 | 0.049 ± 0.008 | 0.050 ± 0.009 | 0.052 ± 0.008 |  | -0.000 (0.322) | +0.002 (0.131) | -0.000 (0.770) | +0.001 (0.432) | +0.002 (0.010) |
+| Brier P(Y>2) | 0.098 ± 0.014 | 0.099 ± 0.013 | 0.103 ± 0.015 | 0.099 ± 0.016 | 0.104 ± 0.015 | 0.103 ± 0.015 |  | +0.001 (0.492) | +0.005 (0.010) | +0.001 (0.695) | +0.006 (0.014) | +0.005 (0.004) |
+| Brier P(Y>3) | 0.111 ± 0.010 | 0.112 ± 0.007 | 0.115 ± 0.008 | 0.107 ± 0.009 | 0.113 ± 0.011 | 0.120 ± 0.011 |  | +0.001 (0.770) | +0.004 (0.131) | -0.004 (0.049) | +0.002 (1.000) | +0.009 (0.049) |
+| Brier P(Y>4) | 0.049 ± 0.008 | 0.050 ± 0.008 | 0.050 ± 0.010 | 0.049 ± 0.008 | 0.050 ± 0.010 | 0.051 ± 0.007 |  | +0.001 (0.492) | +0.001 (0.275) | -0.000 (1.000) | +0.001 (0.432) | +0.002 (0.010) |
+| AUC P(Y>1), unanimous points | 0.946 ± 0.020 | 0.934 ± 0.034 | 0.940 ± 0.030 | 0.940 ± 0.027 | 0.931 ± 0.037 | 0.926 ± 0.032 |  | -0.012 (0.160) | -0.006 (0.322) | -0.006 (0.232) | -0.016 (0.064) | -0.020 (0.010) |
+| AUC P(Y>2), unanimous points | 0.902 ± 0.033 | 0.893 ± 0.038 | 0.896 ± 0.035 | 0.896 ± 0.042 | 0.893 ± 0.028 | 0.885 ± 0.036 |  | -0.009 (0.027) | -0.006 (0.160) | -0.006 (0.557) | -0.009 (0.232) | -0.018 (0.004) |
+| AUC P(Y>3), unanimous points | 0.846 ± 0.046 | 0.832 ± 0.055 | 0.838 ± 0.043 | 0.853 ± 0.044 | 0.833 ± 0.043 | 0.810 ± 0.060 |  | -0.014 (0.193) | -0.009 (0.105) | +0.007 (0.193) | -0.013 (0.160) | -0.036 (0.014) |
+| AUC P(Y>4), unanimous points | 0.810 ± 0.097 | 0.795 ± 0.082 | 0.804 ± 0.086 | 0.795 ± 0.054 | 0.790 ± 0.086 | 0.771 ± 0.088 |  | -0.015 (0.492) | -0.006 (0.770) | -0.015 (0.322) | -0.020 (0.922) | -0.038 (0.193) |
+| Predicted spread vs rater disagreement (rho) | 0.055 ± 0.038 | 0.060 ± 0.049 | 0.046 ± 0.054 | 0.052 ± 0.049 | 0.071 ± 0.054 | 0.042 ± 0.064 |  | +0.005 (0.770) | -0.009 (0.322) | -0.003 (0.695) | +0.016 (0.432) | -0.013 (0.492) |
+| Monotonicity violations (%) | 0.026 ± 0.081 | 0.093 ± 0.296 | 0.099 ± 0.314 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.209 ± 0.499 |  | +0.068 (1.000) | +0.074 (1.000) | -0.026 (1.000) | -0.026 (1.000) | +0.184 (0.500) |
+
+Folds: 10 paired. Human column = one rater scored against the other on the same test points. Correlation ceiling for the continuous score, sqrt(ICC(1,2)): 0.714 ± 0.023. p = paired Wilcoxon signed-rank over folds.
+QWK-tuned thresholds on P(Y>k) were tuned on: late_swin_base_ordinal: validation fold; late_vit_base_ordinal: validation fold; late_deit_base_ordinal: validation fold; late_vgg16_ordinal: validation fold; late_googlenet_ordinal: validation fold; late_alexnet_ordinal: validation fold
+
+-> results/report/07_backbone_view_grid/by_view/late/comparison.md
+results/grid/dual_swin_base_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/dual_vit_base_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/dual_deit_base_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/dual_vgg16_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/dual_googlenet_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/dual_alexnet_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+**Discrete class vs raters**
+
+| Metric | dual_swin_base_ordinal | dual_vit_base_ordinal | dual_deit_base_ordinal | dual_vgg16_ordinal | dual_googlenet_ordinal | dual_alexnet_ordinal | Human (rater vs rater) | Δ dual_vit_base_ordinal − dual_swin_base_ordinal (p) | Δ dual_deit_base_ordinal − dual_swin_base_ordinal (p) | Δ dual_vgg16_ordinal − dual_swin_base_ordinal (p) | Δ dual_googlenet_ordinal − dual_swin_base_ordinal (p) | Δ dual_alexnet_ordinal − dual_swin_base_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Accuracy (exact) | 0.371 ± 0.024 | 0.357 ± 0.023 | 0.366 ± 0.022 | 0.372 ± 0.021 | 0.366 ± 0.021 | 0.371 ± 0.014 | 0.306 ± 0.017 | -0.014 (0.004) | -0.005 (0.250) | +0.001 (1.000) | -0.005 (0.084) | -0.000 (0.922) |
+| One-off accuracy | 0.849 ± 0.022 | 0.837 ± 0.023 | 0.839 ± 0.020 | 0.851 ± 0.013 | 0.847 ± 0.014 | 0.843 ± 0.013 | 0.742 ± 0.020 | -0.011 (0.027) | -0.010 (0.010) | +0.002 (0.625) | -0.002 (0.770) | -0.005 (0.203) |
+| Macro-F1 | 0.287 ± 0.025 | 0.275 ± 0.019 | 0.286 ± 0.024 | 0.302 ± 0.026 | 0.285 ± 0.016 | 0.295 ± 0.014 | 0.293 ± 0.017 | -0.012 (0.232) | -0.001 (0.846) | +0.015 (0.375) | -0.001 (0.770) | +0.009 (0.375) |
+| MAE | 0.802 ± 0.048 | 0.830 ± 0.046 | 0.822 ± 0.042 | 0.799 ± 0.034 | 0.807 ± 0.032 | 0.809 ± 0.022 | 1.030 ± 0.035 | +0.028 (0.014) | +0.020 (0.006) | -0.003 (0.922) | +0.005 (0.557) | +0.007 (0.426) |
+| AMAE (macro MAE) | 0.928 ± 0.042 | 0.962 ± 0.037 | 0.941 ± 0.041 | 0.927 ± 0.045 | 0.944 ± 0.043 | 0.945 ± 0.032 | 1.108 ± 0.038 | +0.033 (0.010) | +0.013 (0.084) | -0.001 (0.770) | +0.016 (0.037) | +0.017 (0.105) |
+| MMAE (worst-class MAE) | 1.492 ± 0.156 | 1.478 ± 0.160 | 1.508 ± 0.176 | 1.516 ± 0.169 | 1.588 ± 0.184 | 1.563 ± 0.173 | 1.514 ± 0.164 | -0.014 (0.846) | +0.016 (0.641) | +0.024 (0.846) | +0.096 (0.275) | +0.070 (0.375) |
+| Quadratic weighted kappa | 0.450 ± 0.040 | 0.420 ± 0.042 | 0.443 ± 0.042 | 0.452 ± 0.042 | 0.429 ± 0.044 | 0.432 ± 0.027 | 0.342 ± 0.029 | -0.031 (0.006) | -0.008 (0.492) | +0.002 (1.000) | -0.021 (0.064) | -0.018 (0.105) |
+| Krippendorff alpha (ordinal) | 0.449 ± 0.043 | 0.408 ± 0.045 | 0.430 ± 0.043 | 0.446 ± 0.041 | 0.431 ± 0.042 | 0.428 ± 0.026 | 0.336 ± 0.031 | -0.041 (0.002) | -0.019 (0.027) | -0.003 (1.000) | -0.018 (0.049) | -0.020 (0.037) |
+| Krippendorff alpha (interval) | 0.447 ± 0.042 | 0.416 ± 0.044 | 0.437 ± 0.045 | 0.451 ± 0.042 | 0.428 ± 0.045 | 0.432 ± 0.027 | 0.343 ± 0.029 | -0.031 (0.006) | -0.010 (0.322) | +0.004 (0.846) | -0.019 (0.084) | -0.015 (0.131) |
+| Recall class 1 | 0.186 ± 0.136 | 0.171 ± 0.093 | 0.226 ± 0.149 | 0.246 ± 0.102 | 0.180 ± 0.057 | 0.221 ± 0.064 | 0.357 ± 0.020 | -0.015 (0.652) | +0.040 (0.109) | +0.060 (0.193) | -0.006 (0.922) | +0.035 (0.275) |
+| Recall class 5 | 0.005 ± 0.007 | 0.010 ± 0.017 | 0.007 ± 0.012 | 0.010 ± 0.019 | 0.000 ± 0.000 | 0.001 ± 0.003 | 0.182 ± 0.070 | +0.004 (0.875) | +0.002 (1.000) | +0.004 (0.625) | -0.005 (0.125) | -0.004 (0.250) |
+
+**Discrete class, QWK-tuned thresholds**
+
+| Metric | dual_swin_base_ordinal | dual_vit_base_ordinal | dual_deit_base_ordinal | dual_vgg16_ordinal | dual_googlenet_ordinal | dual_alexnet_ordinal | Human (rater vs rater) | Δ dual_vit_base_ordinal − dual_swin_base_ordinal (p) | Δ dual_deit_base_ordinal − dual_swin_base_ordinal (p) | Δ dual_vgg16_ordinal − dual_swin_base_ordinal (p) | Δ dual_googlenet_ordinal − dual_swin_base_ordinal (p) | Δ dual_alexnet_ordinal − dual_swin_base_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Quadratic weighted kappa | 0.489 ± 0.047 | 0.451 ± 0.048 | 0.483 ± 0.047 | 0.473 ± 0.046 | 0.472 ± 0.034 | 0.456 ± 0.041 |  | -0.037 (0.004) | -0.006 (0.557) | -0.016 (0.037) | -0.017 (0.084) | -0.032 (0.004) |
+| MAE | 0.876 ± 0.057 | 0.895 ± 0.051 | 0.886 ± 0.047 | 0.882 ± 0.063 | 0.885 ± 0.041 | 0.899 ± 0.047 |  | +0.019 (0.193) | +0.010 (0.322) | +0.006 (0.922) | +0.009 (0.922) | +0.023 (0.131) |
+| Accuracy (exact) | 0.360 ± 0.025 | 0.348 ± 0.024 | 0.355 ± 0.019 | 0.356 ± 0.032 | 0.356 ± 0.021 | 0.359 ± 0.023 |  | -0.012 (0.055) | -0.005 (0.432) | -0.004 (0.922) | -0.004 (0.557) | -0.000 (0.922) |
+| One-off accuracy | 0.812 ± 0.026 | 0.806 ± 0.022 | 0.807 ± 0.022 | 0.806 ± 0.027 | 0.805 ± 0.017 | 0.797 ± 0.023 |  | -0.006 (0.492) | -0.005 (0.383) | -0.005 (0.652) | -0.007 (0.625) | -0.015 (0.002) |
+| Macro-F1 | 0.329 ± 0.038 | 0.305 ± 0.021 | 0.325 ± 0.031 | 0.325 ± 0.035 | 0.318 ± 0.024 | 0.321 ± 0.024 |  | -0.024 (0.160) | -0.004 (0.492) | -0.005 (0.846) | -0.012 (0.232) | -0.008 (0.492) |
+| AMAE (macro MAE) | 0.931 ± 0.055 | 0.968 ± 0.049 | 0.938 ± 0.050 | 0.945 ± 0.053 | 0.951 ± 0.041 | 0.965 ± 0.048 |  | +0.037 (0.010) | +0.006 (0.625) | +0.013 (0.375) | +0.020 (0.375) | +0.034 (0.010) |
+| Recall class 1 | 0.538 ± 0.120 | 0.522 ± 0.163 | 0.557 ± 0.096 | 0.531 ± 0.096 | 0.561 ± 0.125 | 0.516 ± 0.168 |  | -0.016 (1.000) | +0.019 (0.652) | -0.006 (0.945) | +0.023 (0.625) | -0.022 (0.846) |
+| Recall class 5 | 0.193 ± 0.157 | 0.150 ± 0.142 | 0.217 ± 0.151 | 0.199 ± 0.164 | 0.146 ± 0.106 | 0.179 ± 0.147 |  | -0.043 (0.322) | +0.024 (0.922) | +0.006 (0.432) | -0.047 (0.160) | -0.014 (1.000) |
+
+**Continuous score vs mean rating**
+
+| Metric | dual_swin_base_ordinal | dual_vit_base_ordinal | dual_deit_base_ordinal | dual_vgg16_ordinal | dual_googlenet_ordinal | dual_alexnet_ordinal | Human (rater vs rater) | Δ dual_vit_base_ordinal − dual_swin_base_ordinal (p) | Δ dual_deit_base_ordinal − dual_swin_base_ordinal (p) | Δ dual_vgg16_ordinal − dual_swin_base_ordinal (p) | Δ dual_googlenet_ordinal − dual_swin_base_ordinal (p) | Δ dual_alexnet_ordinal − dual_swin_base_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Spearman rho | 0.604 ± 0.053 | 0.565 ± 0.054 | 0.594 ± 0.059 | 0.591 ± 0.055 | 0.568 ± 0.053 | 0.567 ± 0.055 |  | -0.039 (0.002) | -0.010 (0.037) | -0.013 (0.064) | -0.036 (0.004) | -0.037 (0.004) |
+| Kendall tau-b | 0.458 ± 0.046 | 0.425 ± 0.045 | 0.450 ± 0.051 | 0.447 ± 0.048 | 0.426 ± 0.047 | 0.425 ± 0.048 |  | -0.034 (0.002) | -0.009 (0.049) | -0.011 (0.064) | -0.032 (0.004) | -0.033 (0.002) |
+| Pearson r | 0.628 ± 0.047 | 0.594 ± 0.047 | 0.621 ± 0.050 | 0.621 ± 0.051 | 0.601 ± 0.049 | 0.599 ± 0.049 |  | -0.034 (0.002) | -0.007 (0.160) | -0.007 (0.232) | -0.027 (0.010) | -0.029 (0.006) |
+| R2 | 0.364 ± 0.081 | 0.332 ± 0.073 | 0.347 ± 0.075 | 0.376 ± 0.068 | 0.356 ± 0.063 | 0.353 ± 0.058 |  | -0.031 (0.049) | -0.016 (0.131) | +0.012 (0.432) | -0.008 (0.625) | -0.011 (0.492) |
+| MAE | 0.620 ± 0.034 | 0.641 ± 0.032 | 0.628 ± 0.030 | 0.618 ± 0.033 | 0.635 ± 0.034 | 0.633 ± 0.026 |  | +0.021 (0.014) | +0.008 (0.064) | -0.003 (0.770) | +0.014 (0.105) | +0.013 (0.049) |
+| RMSE | 0.778 ± 0.044 | 0.798 ± 0.037 | 0.789 ± 0.038 | 0.771 ± 0.039 | 0.784 ± 0.038 | 0.786 ± 0.031 |  | +0.019 (0.027) | +0.010 (0.131) | -0.007 (0.492) | +0.006 (0.557) | +0.007 (0.492) |
+
+**Probabilities vs soft targets**
+
+| Metric | dual_swin_base_ordinal | dual_vit_base_ordinal | dual_deit_base_ordinal | dual_vgg16_ordinal | dual_googlenet_ordinal | dual_alexnet_ordinal | Human (rater vs rater) | Δ dual_vit_base_ordinal − dual_swin_base_ordinal (p) | Δ dual_deit_base_ordinal − dual_swin_base_ordinal (p) | Δ dual_vgg16_ordinal − dual_swin_base_ordinal (p) | Δ dual_googlenet_ordinal − dual_swin_base_ordinal (p) | Δ dual_alexnet_ordinal − dual_swin_base_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Cumulative BCE | 0.439 ± 0.015 | 0.444 ± 0.012 | 0.442 ± 0.013 | 0.434 ± 0.013 | 0.438 ± 0.011 | 0.440 ± 0.011 |  | +0.004 (0.105) | +0.002 (0.432) | -0.005 (0.131) | -0.001 (0.846) | +0.000 (0.846) |
+| Brier P(Y>1) | 0.049 ± 0.009 | 0.050 ± 0.007 | 0.049 ± 0.008 | 0.047 ± 0.007 | 0.049 ± 0.007 | 0.048 ± 0.007 |  | +0.000 (0.770) | -0.000 (0.922) | -0.002 (0.232) | -0.001 (0.770) | -0.001 (0.770) |
+| Brier P(Y>2) | 0.099 ± 0.012 | 0.101 ± 0.014 | 0.099 ± 0.012 | 0.097 ± 0.015 | 0.099 ± 0.013 | 0.099 ± 0.013 |  | +0.002 (0.232) | +0.001 (0.922) | -0.002 (0.275) | -0.000 (0.770) | +0.000 (0.695) |
+| Brier P(Y>3) | 0.110 ± 0.011 | 0.115 ± 0.010 | 0.113 ± 0.011 | 0.107 ± 0.008 | 0.110 ± 0.010 | 0.111 ± 0.009 |  | +0.005 (0.020) | +0.003 (0.049) | -0.003 (0.557) | +0.000 (0.922) | +0.001 (0.492) |
+| Brier P(Y>4) | 0.048 ± 0.007 | 0.049 ± 0.008 | 0.049 ± 0.008 | 0.049 ± 0.008 | 0.049 ± 0.009 | 0.050 ± 0.008 |  | +0.001 (0.432) | +0.001 (0.232) | +0.000 (0.322) | +0.001 (0.557) | +0.002 (0.064) |
+| AUC P(Y>1), unanimous points | 0.946 ± 0.023 | 0.937 ± 0.035 | 0.944 ± 0.026 | 0.941 ± 0.030 | 0.934 ± 0.034 | 0.934 ± 0.030 |  | -0.009 (0.322) | -0.002 (0.625) | -0.005 (0.232) | -0.012 (0.049) | -0.012 (0.064) |
+| AUC P(Y>2), unanimous points | 0.908 ± 0.025 | 0.887 ± 0.030 | 0.905 ± 0.026 | 0.899 ± 0.037 | 0.896 ± 0.029 | 0.890 ± 0.034 |  | -0.021 (0.002) | -0.004 (0.064) | -0.009 (0.084) | -0.013 (0.027) | -0.018 (0.006) |
+| AUC P(Y>3), unanimous points | 0.851 ± 0.048 | 0.831 ± 0.053 | 0.847 ± 0.047 | 0.849 ± 0.046 | 0.830 ± 0.048 | 0.832 ± 0.050 |  | -0.019 (0.004) | -0.004 (0.557) | -0.002 (0.625) | -0.020 (0.027) | -0.018 (0.004) |
+| AUC P(Y>4), unanimous points | 0.822 ± 0.065 | 0.792 ± 0.058 | 0.806 ± 0.071 | 0.803 ± 0.054 | 0.790 ± 0.075 | 0.778 ± 0.085 |  | -0.030 (0.037) | -0.016 (0.232) | -0.019 (0.275) | -0.032 (0.275) | -0.044 (0.131) |
+| Predicted spread vs rater disagreement (rho) | 0.054 ± 0.038 | 0.033 ± 0.029 | 0.058 ± 0.057 | 0.053 ± 0.040 | 0.066 ± 0.056 | 0.056 ± 0.052 |  | -0.020 (0.275) | +0.004 (1.000) | -0.001 (0.770) | +0.013 (0.492) | +0.002 (0.695) |
+| Monotonicity violations (%) | 0.000 ± 0.000 | 0.026 ± 0.082 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 |  | +0.026 (1.000) | +0.000 (nan) | +0.000 (nan) | +0.000 (nan) | +0.000 (nan) |
+
+Folds: 10 paired. Human column = one rater scored against the other on the same test points. Correlation ceiling for the continuous score, sqrt(ICC(1,2)): 0.714 ± 0.023. p = paired Wilcoxon signed-rank over folds.
+QWK-tuned thresholds on P(Y>k) were tuned on: dual_swin_base_ordinal: validation fold; dual_vit_base_ordinal: validation fold; dual_deit_base_ordinal: validation fold; dual_vgg16_ordinal: validation fold; dual_googlenet_ordinal: validation fold; dual_alexnet_ordinal: validation fold
+
+-> results/report/07_backbone_view_grid/by_view/dual/comparison.md
+results/grid/street_swin_base_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/aerial_swin_base_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/avg_swin_base_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/late_swin_base_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/dual_swin_base_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+**Discrete class vs raters**
+
+| Metric | street_swin_base_ordinal | aerial_swin_base_ordinal | avg_swin_base_ordinal | late_swin_base_ordinal | dual_swin_base_ordinal | Human (rater vs rater) | Δ aerial_swin_base_ordinal − street_swin_base_ordinal (p) | Δ avg_swin_base_ordinal − street_swin_base_ordinal (p) | Δ late_swin_base_ordinal − street_swin_base_ordinal (p) | Δ dual_swin_base_ordinal − street_swin_base_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Accuracy (exact) | 0.364 ± 0.027 | 0.340 ± 0.017 | 0.363 ± 0.020 | 0.365 ± 0.019 | 0.371 ± 0.024 | 0.306 ± 0.017 | -0.025 (0.010) | -0.001 (1.000) | +0.000 (0.695) | +0.006 (0.084) |
+| One-off accuracy | 0.840 ± 0.023 | 0.819 ± 0.018 | 0.848 ± 0.019 | 0.851 ± 0.023 | 0.849 ± 0.022 | 0.742 ± 0.020 | -0.021 (0.010) | +0.008 (0.064) | +0.010 (0.049) | +0.008 (0.020) |
+| Macro-F1 | 0.300 ± 0.025 | 0.257 ± 0.021 | 0.279 ± 0.022 | 0.286 ± 0.026 | 0.287 ± 0.025 | 0.293 ± 0.017 | -0.043 (0.002) | -0.021 (0.020) | -0.014 (0.232) | -0.013 (0.131) |
+| MAE | 0.820 ± 0.055 | 0.864 ± 0.028 | 0.808 ± 0.034 | 0.808 ± 0.041 | 0.802 ± 0.048 | 1.030 ± 0.035 | +0.044 (0.020) | -0.011 (0.375) | -0.011 (0.322) | -0.017 (0.027) |
+| AMAE (macro MAE) | 0.936 ± 0.039 | 1.011 ± 0.029 | 0.941 ± 0.033 | 0.935 ± 0.042 | 0.928 ± 0.042 | 1.108 ± 0.038 | +0.075 (0.002) | +0.005 (0.557) | -0.001 (1.000) | -0.008 (0.695) |
+| MMAE (worst-class MAE) | 1.459 ± 0.204 | 1.693 ± 0.187 | 1.528 ± 0.174 | 1.508 ± 0.138 | 1.492 ± 0.156 | 1.514 ± 0.164 | +0.234 (0.027) | +0.068 (0.105) | +0.049 (0.275) | +0.033 (0.375) |
+| Quadratic weighted kappa | 0.450 ± 0.040 | 0.359 ± 0.032 | 0.437 ± 0.035 | 0.445 ± 0.036 | 0.450 ± 0.040 | 0.342 ± 0.029 | -0.091 (0.002) | -0.013 (0.131) | -0.006 (0.492) | +0.000 (1.000) |
+| Krippendorff alpha (ordinal) | 0.437 ± 0.042 | 0.349 ± 0.036 | 0.431 ± 0.037 | 0.443 ± 0.040 | 0.449 ± 0.043 | 0.336 ± 0.031 | -0.088 (0.002) | -0.005 (0.557) | +0.006 (0.375) | +0.012 (0.105) |
+| Krippendorff alpha (interval) | 0.446 ± 0.042 | 0.355 ± 0.033 | 0.434 ± 0.037 | 0.443 ± 0.037 | 0.447 ± 0.042 | 0.343 ± 0.029 | -0.091 (0.002) | -0.012 (0.232) | -0.003 (0.695) | +0.001 (0.922) |
+| Recall class 1 | 0.250 ± 0.099 | 0.176 ± 0.098 | 0.188 ± 0.112 | 0.191 ± 0.117 | 0.186 ± 0.136 | 0.357 ± 0.020 | -0.075 (0.014) | -0.062 (0.006) | -0.060 (0.160) | -0.064 (0.055) |
+| Recall class 5 | 0.030 ± 0.033 | 0.000 ± 0.000 | 0.001 ± 0.003 | 0.006 ± 0.012 | 0.005 ± 0.007 | 0.182 ± 0.070 | -0.030 (0.031) | -0.029 (0.031) | -0.025 (0.031) | -0.025 (0.031) |
+
+**Discrete class, QWK-tuned thresholds**
+
+| Metric | street_swin_base_ordinal | aerial_swin_base_ordinal | avg_swin_base_ordinal | late_swin_base_ordinal | dual_swin_base_ordinal | Human (rater vs rater) | Δ aerial_swin_base_ordinal − street_swin_base_ordinal (p) | Δ avg_swin_base_ordinal − street_swin_base_ordinal (p) | Δ late_swin_base_ordinal − street_swin_base_ordinal (p) | Δ dual_swin_base_ordinal − street_swin_base_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Quadratic weighted kappa | 0.484 ± 0.044 | 0.403 ± 0.045 | 0.479 ± 0.034 | 0.473 ± 0.048 | 0.489 ± 0.047 |  | -0.081 (0.002) | -0.005 (0.557) | -0.011 (0.232) | +0.005 (0.492) |
+| MAE | 0.882 ± 0.067 | 0.920 ± 0.039 | 0.852 ± 0.067 | 0.873 ± 0.075 | 0.876 ± 0.057 |  | +0.038 (0.064) | -0.030 (0.164) | -0.009 (0.770) | -0.005 (0.910) |
+| Accuracy (exact) | 0.359 ± 0.025 | 0.345 ± 0.019 | 0.369 ± 0.023 | 0.364 ± 0.028 | 0.360 ± 0.025 |  | -0.015 (0.193) | +0.010 (0.105) | +0.005 (0.820) | +0.001 (0.557) |
+| One-off accuracy | 0.806 ± 0.029 | 0.786 ± 0.023 | 0.820 ± 0.032 | 0.811 ± 0.034 | 0.812 ± 0.026 |  | -0.020 (0.049) | +0.014 (0.193) | +0.004 (0.922) | +0.005 (0.820) |
+| Macro-F1 | 0.332 ± 0.025 | 0.285 ± 0.019 | 0.328 ± 0.026 | 0.332 ± 0.028 | 0.329 ± 0.038 |  | -0.047 (0.002) | -0.004 (0.846) | +0.000 (0.557) | -0.003 (0.375) |
+| AMAE (macro MAE) | 0.935 ± 0.048 | 1.014 ± 0.041 | 0.926 ± 0.046 | 0.938 ± 0.054 | 0.931 ± 0.055 |  | +0.080 (0.002) | -0.008 (0.322) | +0.004 (0.695) | -0.003 (1.000) |
+| Recall class 1 | 0.563 ± 0.090 | 0.487 ± 0.122 | 0.505 ± 0.160 | 0.489 ± 0.130 | 0.538 ± 0.120 |  | -0.076 (0.105) | -0.059 (0.359) | -0.074 (0.055) | -0.025 (0.375) |
+| Recall class 5 | 0.217 ± 0.172 | 0.068 ± 0.080 | 0.129 ± 0.113 | 0.189 ± 0.182 | 0.193 ± 0.157 |  | -0.149 (0.039) | -0.088 (0.375) | -0.027 (0.734) | -0.024 (0.557) |
+
+**Continuous score vs mean rating**
+
+| Metric | street_swin_base_ordinal | aerial_swin_base_ordinal | avg_swin_base_ordinal | late_swin_base_ordinal | dual_swin_base_ordinal | Human (rater vs rater) | Δ aerial_swin_base_ordinal − street_swin_base_ordinal (p) | Δ avg_swin_base_ordinal − street_swin_base_ordinal (p) | Δ late_swin_base_ordinal − street_swin_base_ordinal (p) | Δ dual_swin_base_ordinal − street_swin_base_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Spearman rho | 0.603 ± 0.054 | 0.491 ± 0.050 | 0.593 ± 0.049 | 0.596 ± 0.050 | 0.604 ± 0.053 |  | -0.112 (0.002) | -0.010 (0.131) | -0.007 (0.275) | +0.001 (0.695) |
+| Kendall tau-b | 0.458 ± 0.046 | 0.363 ± 0.041 | 0.449 ± 0.044 | 0.451 ± 0.045 | 0.458 ± 0.046 |  | -0.095 (0.002) | -0.008 (0.064) | -0.006 (0.275) | +0.001 (0.557) |
+| Pearson r | 0.629 ± 0.048 | 0.532 ± 0.045 | 0.619 ± 0.044 | 0.624 ± 0.043 | 0.628 ± 0.047 |  | -0.097 (0.002) | -0.010 (0.064) | -0.005 (0.432) | -0.001 (0.922) |
+| R2 | 0.355 ± 0.095 | 0.266 ± 0.056 | 0.368 ± 0.063 | 0.368 ± 0.071 | 0.364 ± 0.081 |  | -0.089 (0.014) | +0.013 (0.557) | +0.013 (0.492) | +0.009 (1.000) |
+| MAE | 0.622 ± 0.041 | 0.683 ± 0.034 | 0.628 ± 0.029 | 0.621 ± 0.031 | 0.620 ± 0.034 |  | +0.060 (0.004) | +0.005 (0.322) | -0.001 (1.000) | -0.002 (0.695) |
+| RMSE | 0.784 ± 0.054 | 0.838 ± 0.038 | 0.776 ± 0.036 | 0.776 ± 0.039 | 0.778 ± 0.044 |  | +0.054 (0.014) | -0.007 (0.695) | -0.008 (0.492) | -0.005 (0.846) |
+
+**Probabilities vs soft targets**
+
+| Metric | street_swin_base_ordinal | aerial_swin_base_ordinal | avg_swin_base_ordinal | late_swin_base_ordinal | dual_swin_base_ordinal | Human (rater vs rater) | Δ aerial_swin_base_ordinal − street_swin_base_ordinal (p) | Δ avg_swin_base_ordinal − street_swin_base_ordinal (p) | Δ late_swin_base_ordinal − street_swin_base_ordinal (p) | Δ dual_swin_base_ordinal − street_swin_base_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Cumulative BCE | 0.441 ± 0.020 | 0.460 ± 0.013 | 0.436 ± 0.011 | 0.445 ± 0.017 | 0.439 ± 0.015 |  | +0.019 (0.014) | -0.005 (0.232) | +0.004 (0.322) | -0.002 (0.557) |
+| Brier P(Y>1) | 0.048 ± 0.008 | 0.052 ± 0.006 | 0.048 ± 0.007 | 0.049 ± 0.007 | 0.049 ± 0.009 |  | +0.004 (0.037) | -0.000 (0.846) | +0.001 (0.432) | +0.001 (0.105) |
+| Brier P(Y>2) | 0.099 ± 0.014 | 0.109 ± 0.011 | 0.098 ± 0.012 | 0.098 ± 0.014 | 0.099 ± 0.012 |  | +0.010 (0.010) | -0.001 (0.846) | -0.001 (0.432) | -0.000 (0.770) |
+| Brier P(Y>3) | 0.114 ± 0.015 | 0.124 ± 0.010 | 0.111 ± 0.010 | 0.111 ± 0.010 | 0.110 ± 0.011 |  | +0.010 (0.049) | -0.004 (0.322) | -0.003 (0.625) | -0.004 (0.160) |
+| Brier P(Y>4) | 0.049 ± 0.007 | 0.052 ± 0.012 | 0.048 ± 0.008 | 0.049 ± 0.008 | 0.048 ± 0.007 |  | +0.003 (0.193) | -0.001 (0.846) | -0.000 (0.922) | -0.001 (0.770) |
+| AUC P(Y>1), unanimous points | 0.949 ± 0.022 | 0.919 ± 0.039 | 0.944 ± 0.026 | 0.946 ± 0.020 | 0.946 ± 0.023 |  | -0.030 (0.002) | -0.005 (0.064) | -0.003 (1.000) | -0.003 (0.557) |
+| AUC P(Y>2), unanimous points | 0.907 ± 0.030 | 0.858 ± 0.040 | 0.903 ± 0.029 | 0.902 ± 0.033 | 0.908 ± 0.025 |  | -0.049 (0.002) | -0.004 (0.084) | -0.005 (0.557) | +0.001 (1.000) |
+| AUC P(Y>3), unanimous points | 0.846 ± 0.051 | 0.774 ± 0.049 | 0.843 ± 0.047 | 0.846 ± 0.046 | 0.851 ± 0.048 |  | -0.072 (0.002) | -0.003 (0.492) | -0.000 (0.770) | +0.004 (0.160) |
+| AUC P(Y>4), unanimous points | 0.824 ± 0.065 | 0.715 ± 0.076 | 0.815 ± 0.063 | 0.810 ± 0.097 | 0.822 ± 0.065 |  | -0.109 (0.004) | -0.009 (0.037) | -0.015 (0.375) | -0.003 (0.492) |
+| Predicted spread vs rater disagreement (rho) | 0.059 ± 0.047 | 0.002 ± 0.042 | 0.020 ± 0.023 | 0.055 ± 0.038 | 0.054 ± 0.038 |  | -0.057 (0.006) | -0.039 (0.010) | -0.005 (0.922) | -0.006 (0.557) |
+| Monotonicity violations (%) | 0.222 ± 0.476 | 0.073 ± 0.117 | 0.000 ± 0.000 | 0.026 ± 0.081 | 0.000 ± 0.000 |  | -0.150 (0.375) | -0.222 (0.125) | -0.197 (0.125) | -0.222 (0.125) |
+
+Folds: 10 paired. Human column = one rater scored against the other on the same test points. Correlation ceiling for the continuous score, sqrt(ICC(1,2)): 0.714 ± 0.023. p = paired Wilcoxon signed-rank over folds.
+QWK-tuned thresholds on P(Y>k) were tuned on: street_swin_base_ordinal: validation fold; aerial_swin_base_ordinal: validation fold; avg_swin_base_ordinal: validation fold; late_swin_base_ordinal: validation fold; dual_swin_base_ordinal: validation fold
+
+-> results/report/07_backbone_view_grid/by_backbone/swin_base/comparison.md
+results/grid/street_vit_base_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/aerial_vit_base_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/avg_vit_base_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/late_vit_base_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/dual_vit_base_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+**Discrete class vs raters**
+
+| Metric | street_vit_base_ordinal | aerial_vit_base_ordinal | avg_vit_base_ordinal | late_vit_base_ordinal | dual_vit_base_ordinal | Human (rater vs rater) | Δ aerial_vit_base_ordinal − street_vit_base_ordinal (p) | Δ avg_vit_base_ordinal − street_vit_base_ordinal (p) | Δ late_vit_base_ordinal − street_vit_base_ordinal (p) | Δ dual_vit_base_ordinal − street_vit_base_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Accuracy (exact) | 0.365 ± 0.030 | 0.337 ± 0.022 | 0.357 ± 0.033 | 0.364 ± 0.026 | 0.357 ± 0.023 | 0.306 ± 0.017 | -0.027 (0.008) | -0.008 (0.164) | -0.000 (1.000) | -0.007 (0.064) |
+| One-off accuracy | 0.833 ± 0.023 | 0.814 ± 0.022 | 0.839 ± 0.023 | 0.841 ± 0.017 | 0.837 ± 0.023 | 0.742 ± 0.020 | -0.019 (0.027) | +0.006 (0.193) | +0.008 (0.232) | +0.004 (0.625) |
+| Macro-F1 | 0.287 ± 0.028 | 0.254 ± 0.037 | 0.269 ± 0.034 | 0.294 ± 0.032 | 0.275 ± 0.019 | 0.293 ± 0.017 | -0.032 (0.037) | -0.017 (0.084) | +0.007 (0.846) | -0.012 (0.160) |
+| MAE | 0.828 ± 0.050 | 0.874 ± 0.039 | 0.825 ± 0.051 | 0.816 ± 0.034 | 0.830 ± 0.046 | 1.030 ± 0.035 | +0.046 (0.002) | -0.004 (0.359) | -0.013 (0.275) | +0.002 (0.846) |
+| AMAE (macro MAE) | 0.952 ± 0.049 | 1.014 ± 0.044 | 0.958 ± 0.051 | 0.950 ± 0.054 | 0.962 ± 0.037 | 1.108 ± 0.038 | +0.062 (0.002) | +0.006 (0.432) | -0.002 (0.695) | +0.009 (0.557) |
+| MMAE (worst-class MAE) | 1.517 ± 0.244 | 1.700 ± 0.223 | 1.568 ± 0.219 | 1.566 ± 0.242 | 1.478 ± 0.160 | 1.514 ± 0.164 | +0.183 (0.004) | +0.051 (0.084) | +0.049 (0.695) | -0.039 (0.770) |
+| Quadratic weighted kappa | 0.433 ± 0.044 | 0.357 ± 0.041 | 0.418 ± 0.045 | 0.427 ± 0.061 | 0.420 ± 0.042 | 0.342 ± 0.029 | -0.075 (0.002) | -0.014 (0.004) | -0.006 (0.625) | -0.013 (0.193) |
+| Krippendorff alpha (ordinal) | 0.418 ± 0.052 | 0.345 ± 0.046 | 0.409 ± 0.055 | 0.422 ± 0.054 | 0.408 ± 0.045 | 0.336 ± 0.031 | -0.073 (0.002) | -0.009 (0.020) | +0.004 (1.000) | -0.010 (0.557) |
+| Krippendorff alpha (interval) | 0.426 ± 0.051 | 0.350 ± 0.045 | 0.411 ± 0.051 | 0.425 ± 0.061 | 0.416 ± 0.044 | 0.343 ± 0.029 | -0.076 (0.002) | -0.015 (0.004) | -0.001 (1.000) | -0.010 (0.375) |
+| Recall class 1 | 0.247 ± 0.165 | 0.179 ± 0.122 | 0.186 ± 0.129 | 0.226 ± 0.072 | 0.171 ± 0.093 | 0.357 ± 0.020 | -0.067 (0.375) | -0.061 (0.049) | -0.021 (0.770) | -0.076 (0.160) |
+| Recall class 5 | 0.007 ± 0.010 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.020 ± 0.054 | 0.010 ± 0.017 | 0.182 ± 0.070 | -0.007 (0.125) | -0.007 (0.125) | +0.013 (0.844) | +0.003 (1.000) |
+
+**Discrete class, QWK-tuned thresholds**
+
+| Metric | street_vit_base_ordinal | aerial_vit_base_ordinal | avg_vit_base_ordinal | late_vit_base_ordinal | dual_vit_base_ordinal | Human (rater vs rater) | Δ aerial_vit_base_ordinal − street_vit_base_ordinal (p) | Δ avg_vit_base_ordinal − street_vit_base_ordinal (p) | Δ late_vit_base_ordinal − street_vit_base_ordinal (p) | Δ dual_vit_base_ordinal − street_vit_base_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Quadratic weighted kappa | 0.463 ± 0.048 | 0.411 ± 0.047 | 0.475 ± 0.041 | 0.456 ± 0.060 | 0.451 ± 0.048 |  | -0.052 (0.002) | +0.012 (0.064) | -0.008 (0.625) | -0.012 (0.027) |
+| MAE | 0.900 ± 0.066 | 0.934 ± 0.048 | 0.883 ± 0.052 | 0.897 ± 0.067 | 0.895 ± 0.051 |  | +0.033 (0.084) | -0.017 (0.232) | -0.003 (0.922) | -0.005 (0.734) |
+| Accuracy (exact) | 0.356 ± 0.027 | 0.342 ± 0.024 | 0.358 ± 0.026 | 0.357 ± 0.027 | 0.348 ± 0.024 |  | -0.014 (0.131) | +0.002 (0.695) | +0.001 (0.820) | -0.007 (0.129) |
+| One-off accuracy | 0.798 ± 0.029 | 0.781 ± 0.025 | 0.809 ± 0.020 | 0.798 ± 0.031 | 0.806 ± 0.022 |  | -0.017 (0.027) | +0.011 (0.131) | -0.000 (0.922) | +0.008 (0.432) |
+| Macro-F1 | 0.315 ± 0.028 | 0.288 ± 0.024 | 0.329 ± 0.029 | 0.326 ± 0.032 | 0.305 ± 0.021 |  | -0.027 (0.014) | +0.014 (0.193) | +0.012 (0.049) | -0.010 (0.322) |
+| AMAE (macro MAE) | 0.956 ± 0.059 | 1.019 ± 0.044 | 0.943 ± 0.052 | 0.962 ± 0.066 | 0.968 ± 0.049 |  | +0.063 (0.002) | -0.013 (0.232) | +0.006 (0.625) | +0.012 (0.275) |
+| Recall class 1 | 0.563 ± 0.104 | 0.517 ± 0.112 | 0.536 ± 0.083 | 0.536 ± 0.109 | 0.522 ± 0.163 |  | -0.046 (0.496) | -0.027 (0.375) | -0.027 (0.312) | -0.041 (0.570) |
+| Recall class 5 | 0.178 ± 0.145 | 0.090 ± 0.110 | 0.182 ± 0.119 | 0.216 ± 0.166 | 0.150 ± 0.142 |  | -0.088 (0.055) | +0.004 (0.922) | +0.038 (0.625) | -0.028 (0.496) |
+
+**Continuous score vs mean rating**
+
+| Metric | street_vit_base_ordinal | aerial_vit_base_ordinal | avg_vit_base_ordinal | late_vit_base_ordinal | dual_vit_base_ordinal | Human (rater vs rater) | Δ aerial_vit_base_ordinal − street_vit_base_ordinal (p) | Δ avg_vit_base_ordinal − street_vit_base_ordinal (p) | Δ late_vit_base_ordinal − street_vit_base_ordinal (p) | Δ dual_vit_base_ordinal − street_vit_base_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Spearman rho | 0.571 ± 0.057 | 0.484 ± 0.054 | 0.571 ± 0.054 | 0.573 ± 0.064 | 0.565 ± 0.054 |  | -0.087 (0.002) | +0.000 (1.000) | +0.002 (1.000) | -0.006 (0.322) |
+| Kendall tau-b | 0.429 ± 0.050 | 0.356 ± 0.042 | 0.429 ± 0.046 | 0.432 ± 0.056 | 0.425 ± 0.045 |  | -0.073 (0.002) | -0.000 (1.000) | +0.002 (1.000) | -0.005 (0.322) |
+| Pearson r | 0.605 ± 0.048 | 0.537 ± 0.053 | 0.606 ± 0.051 | 0.604 ± 0.059 | 0.594 ± 0.047 |  | -0.068 (0.002) | +0.002 (0.557) | -0.001 (0.846) | -0.011 (0.049) |
+| R2 | 0.327 ± 0.080 | 0.258 ± 0.068 | 0.341 ± 0.068 | 0.351 ± 0.068 | 0.332 ± 0.073 |  | -0.069 (0.002) | +0.014 (0.160) | +0.024 (0.160) | +0.005 (0.557) |
+| MAE | 0.643 ± 0.036 | 0.686 ± 0.035 | 0.645 ± 0.032 | 0.629 ± 0.034 | 0.641 ± 0.032 |  | +0.042 (0.002) | +0.001 (1.000) | -0.014 (0.105) | -0.002 (0.492) |
+| RMSE | 0.801 ± 0.039 | 0.842 ± 0.042 | 0.793 ± 0.037 | 0.786 ± 0.033 | 0.798 ± 0.037 |  | +0.041 (0.002) | -0.008 (0.160) | -0.014 (0.275) | -0.003 (0.625) |
+
+**Probabilities vs soft targets**
+
+| Metric | street_vit_base_ordinal | aerial_vit_base_ordinal | avg_vit_base_ordinal | late_vit_base_ordinal | dual_vit_base_ordinal | Human (rater vs rater) | Δ aerial_vit_base_ordinal − street_vit_base_ordinal (p) | Δ avg_vit_base_ordinal − street_vit_base_ordinal (p) | Δ late_vit_base_ordinal − street_vit_base_ordinal (p) | Δ dual_vit_base_ordinal − street_vit_base_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Cumulative BCE | 0.448 ± 0.013 | 0.461 ± 0.014 | 0.442 ± 0.011 | 0.446 ± 0.013 | 0.444 ± 0.012 |  | +0.013 (0.004) | -0.005 (0.049) | -0.002 (0.625) | -0.004 (0.105) |
+| Brier P(Y>1) | 0.051 ± 0.008 | 0.053 ± 0.007 | 0.048 ± 0.006 | 0.049 ± 0.008 | 0.050 ± 0.007 |  | +0.002 (0.131) | -0.003 (0.037) | -0.002 (0.193) | -0.001 (0.557) |
+| Brier P(Y>2) | 0.103 ± 0.012 | 0.110 ± 0.012 | 0.101 ± 0.012 | 0.099 ± 0.013 | 0.101 ± 0.014 |  | +0.007 (0.010) | -0.002 (0.084) | -0.004 (0.049) | -0.002 (0.160) |
+| Brier P(Y>3) | 0.115 ± 0.013 | 0.124 ± 0.010 | 0.114 ± 0.012 | 0.112 ± 0.007 | 0.115 ± 0.010 |  | +0.009 (0.004) | -0.002 (0.160) | -0.003 (0.432) | -0.000 (1.000) |
+| Brier P(Y>4) | 0.050 ± 0.008 | 0.053 ± 0.013 | 0.050 ± 0.010 | 0.050 ± 0.008 | 0.049 ± 0.008 |  | +0.003 (0.105) | +0.000 (1.000) | +0.000 (1.000) | -0.000 (0.131) |
+| AUC P(Y>1), unanimous points | 0.935 ± 0.034 | 0.910 ± 0.039 | 0.934 ± 0.035 | 0.934 ± 0.034 | 0.937 ± 0.035 |  | -0.025 (0.006) | -0.002 (1.000) | -0.001 (0.922) | +0.001 (0.922) |
+| AUC P(Y>2), unanimous points | 0.894 ± 0.030 | 0.857 ± 0.052 | 0.893 ± 0.037 | 0.893 ± 0.038 | 0.887 ± 0.030 |  | -0.038 (0.004) | -0.001 (1.000) | -0.001 (1.000) | -0.007 (0.084) |
+| AUC P(Y>3), unanimous points | 0.834 ± 0.051 | 0.774 ± 0.047 | 0.834 ± 0.052 | 0.832 ± 0.055 | 0.831 ± 0.053 |  | -0.060 (0.002) | -0.000 (0.846) | -0.002 (0.770) | -0.003 (0.557) |
+| AUC P(Y>4), unanimous points | 0.779 ± 0.073 | 0.668 ± 0.044 | 0.771 ± 0.069 | 0.795 ± 0.082 | 0.792 ± 0.058 |  | -0.112 (0.002) | -0.008 (0.375) | +0.015 (0.492) | +0.013 (0.193) |
+| Predicted spread vs rater disagreement (rho) | 0.043 ± 0.036 | 0.019 ± 0.049 | 0.033 ± 0.047 | 0.060 ± 0.049 | 0.033 ± 0.029 |  | -0.025 (0.275) | -0.011 (0.492) | +0.016 (0.432) | -0.010 (0.375) |
+| Monotonicity violations (%) | 0.212 ± 0.527 | 0.153 ± 0.282 | 0.000 ± 0.000 | 0.093 ± 0.296 | 0.026 ± 0.082 |  | -0.059 (1.000) | -0.212 (0.500) | -0.119 (0.750) | -0.186 (0.500) |
+
+Folds: 10 paired. Human column = one rater scored against the other on the same test points. Correlation ceiling for the continuous score, sqrt(ICC(1,2)): 0.714 ± 0.023. p = paired Wilcoxon signed-rank over folds.
+QWK-tuned thresholds on P(Y>k) were tuned on: street_vit_base_ordinal: validation fold; aerial_vit_base_ordinal: validation fold; avg_vit_base_ordinal: validation fold; late_vit_base_ordinal: validation fold; dual_vit_base_ordinal: validation fold
+
+-> results/report/07_backbone_view_grid/by_backbone/vit_base/comparison.md
+results/grid/street_deit_base_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/aerial_deit_base_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/avg_deit_base_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/late_deit_base_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/dual_deit_base_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+**Discrete class vs raters**
+
+| Metric | street_deit_base_ordinal | aerial_deit_base_ordinal | avg_deit_base_ordinal | late_deit_base_ordinal | dual_deit_base_ordinal | Human (rater vs rater) | Δ aerial_deit_base_ordinal − street_deit_base_ordinal (p) | Δ avg_deit_base_ordinal − street_deit_base_ordinal (p) | Δ late_deit_base_ordinal − street_deit_base_ordinal (p) | Δ dual_deit_base_ordinal − street_deit_base_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Accuracy (exact) | 0.360 ± 0.024 | 0.338 ± 0.012 | 0.356 ± 0.021 | 0.364 ± 0.021 | 0.366 ± 0.022 | 0.306 ± 0.017 | -0.022 (0.020) | -0.004 (0.203) | +0.003 (0.846) | +0.005 (0.250) |
+| One-off accuracy | 0.839 ± 0.021 | 0.819 ± 0.027 | 0.843 ± 0.021 | 0.844 ± 0.018 | 0.839 ± 0.020 | 0.742 ± 0.020 | -0.020 (0.006) | +0.004 (0.160) | +0.006 (0.275) | -0.000 (0.820) |
+| Macro-F1 | 0.292 ± 0.025 | 0.260 ± 0.021 | 0.271 ± 0.018 | 0.291 ± 0.023 | 0.286 ± 0.024 | 0.293 ± 0.017 | -0.033 (0.010) | -0.021 (0.010) | -0.001 (0.695) | -0.006 (0.770) |
+| MAE | 0.827 ± 0.047 | 0.867 ± 0.039 | 0.823 ± 0.042 | 0.814 ± 0.035 | 0.822 ± 0.042 | 1.030 ± 0.035 | +0.040 (0.010) | -0.004 (0.496) | -0.013 (0.232) | -0.005 (0.432) |
+| AMAE (macro MAE) | 0.943 ± 0.038 | 1.003 ± 0.028 | 0.952 ± 0.035 | 0.944 ± 0.038 | 0.941 ± 0.041 | 1.108 ± 0.038 | +0.060 (0.002) | +0.009 (0.160) | +0.000 (0.770) | -0.002 (0.922) |
+| MMAE (worst-class MAE) | 1.493 ± 0.207 | 1.586 ± 0.153 | 1.517 ± 0.192 | 1.505 ± 0.196 | 1.508 ± 0.176 | 1.514 ± 0.164 | +0.093 (0.064) | +0.024 (0.375) | +0.012 (1.000) | +0.015 (0.641) |
+| Quadratic weighted kappa | 0.436 ± 0.039 | 0.370 ± 0.034 | 0.421 ± 0.037 | 0.433 ± 0.042 | 0.443 ± 0.042 | 0.342 ± 0.029 | -0.067 (0.002) | -0.016 (0.010) | -0.003 (1.000) | +0.006 (0.557) |
+| Krippendorff alpha (ordinal) | 0.426 ± 0.042 | 0.355 ± 0.040 | 0.414 ± 0.044 | 0.432 ± 0.041 | 0.430 ± 0.043 | 0.336 ± 0.031 | -0.071 (0.002) | -0.012 (0.027) | +0.006 (0.557) | +0.004 (0.770) |
+| Krippendorff alpha (interval) | 0.431 ± 0.040 | 0.366 ± 0.034 | 0.416 ± 0.040 | 0.432 ± 0.043 | 0.437 ± 0.045 | 0.343 ± 0.029 | -0.065 (0.002) | -0.015 (0.010) | +0.001 (1.000) | +0.006 (0.492) |
+| Recall class 1 | 0.233 ± 0.110 | 0.165 ± 0.099 | 0.164 ± 0.092 | 0.180 ± 0.084 | 0.226 ± 0.149 | 0.357 ± 0.020 | -0.068 (0.055) | -0.069 (0.008) | -0.053 (0.193) | -0.007 (0.820) |
+| Recall class 5 | 0.020 ± 0.033 | 0.001 ± 0.002 | 0.000 ± 0.000 | 0.025 ± 0.031 | 0.007 ± 0.012 | 0.182 ± 0.070 | -0.019 (0.062) | -0.020 (0.062) | +0.006 (0.625) | -0.012 (0.125) |
+
+**Discrete class, QWK-tuned thresholds**
+
+| Metric | street_deit_base_ordinal | aerial_deit_base_ordinal | avg_deit_base_ordinal | late_deit_base_ordinal | dual_deit_base_ordinal | Human (rater vs rater) | Δ aerial_deit_base_ordinal − street_deit_base_ordinal (p) | Δ avg_deit_base_ordinal − street_deit_base_ordinal (p) | Δ late_deit_base_ordinal − street_deit_base_ordinal (p) | Δ dual_deit_base_ordinal − street_deit_base_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Quadratic weighted kappa | 0.478 ± 0.047 | 0.411 ± 0.040 | 0.471 ± 0.039 | 0.469 ± 0.046 | 0.483 ± 0.047 |  | -0.066 (0.002) | -0.006 (0.322) | -0.009 (0.492) | +0.005 (0.322) |
+| MAE | 0.900 ± 0.060 | 0.932 ± 0.031 | 0.881 ± 0.059 | 0.888 ± 0.057 | 0.886 ± 0.047 |  | +0.033 (0.055) | -0.019 (0.064) | -0.012 (0.432) | -0.013 (0.160) |
+| Accuracy (exact) | 0.351 ± 0.024 | 0.343 ± 0.018 | 0.358 ± 0.031 | 0.358 ± 0.022 | 0.355 ± 0.019 |  | -0.008 (0.193) | +0.007 (0.250) | +0.006 (0.064) | +0.003 (0.359) |
+| One-off accuracy | 0.802 ± 0.029 | 0.781 ± 0.014 | 0.810 ± 0.024 | 0.807 ± 0.028 | 0.807 ± 0.022 |  | -0.021 (0.014) | +0.008 (0.193) | +0.005 (0.322) | +0.005 (0.359) |
+| Macro-F1 | 0.319 ± 0.026 | 0.278 ± 0.027 | 0.328 ± 0.023 | 0.329 ± 0.024 | 0.325 ± 0.031 |  | -0.041 (0.010) | +0.009 (0.232) | +0.010 (0.064) | +0.005 (0.084) |
+| AMAE (macro MAE) | 0.948 ± 0.056 | 1.017 ± 0.027 | 0.944 ± 0.047 | 0.948 ± 0.055 | 0.938 ± 0.050 |  | +0.069 (0.002) | -0.004 (0.625) | +0.001 (0.846) | -0.010 (0.232) |
+| Recall class 1 | 0.599 ± 0.085 | 0.533 ± 0.113 | 0.499 ± 0.144 | 0.533 ± 0.115 | 0.557 ± 0.096 |  | -0.066 (0.164) | -0.099 (0.020) | -0.066 (0.037) | -0.042 (0.389) |
+| Recall class 5 | 0.213 ± 0.139 | 0.055 ± 0.066 | 0.174 ± 0.109 | 0.167 ± 0.122 | 0.217 ± 0.151 |  | -0.158 (0.020) | -0.039 (0.359) | -0.046 (0.037) | +0.004 (1.000) |
+
+**Continuous score vs mean rating**
+
+| Metric | street_deit_base_ordinal | aerial_deit_base_ordinal | avg_deit_base_ordinal | late_deit_base_ordinal | dual_deit_base_ordinal | Human (rater vs rater) | Δ aerial_deit_base_ordinal − street_deit_base_ordinal (p) | Δ avg_deit_base_ordinal − street_deit_base_ordinal (p) | Δ late_deit_base_ordinal − street_deit_base_ordinal (p) | Δ dual_deit_base_ordinal − street_deit_base_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Spearman rho | 0.592 ± 0.059 | 0.489 ± 0.047 | 0.586 ± 0.048 | 0.583 ± 0.055 | 0.594 ± 0.059 |  | -0.102 (0.002) | -0.006 (0.492) | -0.009 (0.432) | +0.002 (0.492) |
+| Kendall tau-b | 0.447 ± 0.051 | 0.360 ± 0.037 | 0.442 ± 0.043 | 0.439 ± 0.049 | 0.450 ± 0.051 |  | -0.087 (0.002) | -0.005 (0.557) | -0.008 (0.375) | +0.003 (0.375) |
+| Pearson r | 0.617 ± 0.052 | 0.538 ± 0.048 | 0.612 ± 0.048 | 0.607 ± 0.051 | 0.621 ± 0.050 |  | -0.078 (0.002) | -0.005 (0.770) | -0.009 (0.432) | +0.004 (0.322) |
+| R2 | 0.342 ± 0.075 | 0.268 ± 0.065 | 0.352 ± 0.066 | 0.353 ± 0.066 | 0.347 ± 0.075 |  | -0.074 (0.010) | +0.010 (0.322) | +0.011 (0.557) | +0.005 (0.770) |
+| MAE | 0.632 ± 0.033 | 0.681 ± 0.035 | 0.636 ± 0.032 | 0.627 ± 0.034 | 0.628 ± 0.030 |  | +0.048 (0.002) | +0.004 (0.557) | -0.005 (0.375) | -0.004 (0.625) |
+| RMSE | 0.792 ± 0.041 | 0.836 ± 0.043 | 0.787 ± 0.039 | 0.786 ± 0.040 | 0.789 ± 0.038 |  | +0.044 (0.010) | -0.005 (0.432) | -0.006 (0.625) | -0.003 (0.695) |
+
+**Probabilities vs soft targets**
+
+| Metric | street_deit_base_ordinal | aerial_deit_base_ordinal | avg_deit_base_ordinal | late_deit_base_ordinal | dual_deit_base_ordinal | Human (rater vs rater) | Δ aerial_deit_base_ordinal − street_deit_base_ordinal (p) | Δ avg_deit_base_ordinal − street_deit_base_ordinal (p) | Δ late_deit_base_ordinal − street_deit_base_ordinal (p) | Δ dual_deit_base_ordinal − street_deit_base_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Cumulative BCE | 0.446 ± 0.016 | 0.460 ± 0.016 | 0.441 ± 0.012 | 0.458 ± 0.026 | 0.442 ± 0.013 |  | +0.015 (0.020) | -0.005 (0.049) | +0.013 (0.232) | -0.004 (0.131) |
+| Brier P(Y>1) | 0.049 ± 0.009 | 0.052 ± 0.007 | 0.048 ± 0.007 | 0.051 ± 0.007 | 0.049 ± 0.008 |  | +0.003 (0.084) | -0.001 (0.322) | +0.002 (0.432) | -0.000 (0.922) |
+| Brier P(Y>2) | 0.101 ± 0.011 | 0.108 ± 0.013 | 0.099 ± 0.012 | 0.103 ± 0.015 | 0.099 ± 0.012 |  | +0.006 (0.037) | -0.003 (0.131) | +0.001 (0.557) | -0.002 (0.084) |
+| Brier P(Y>3) | 0.115 ± 0.012 | 0.125 ± 0.010 | 0.113 ± 0.011 | 0.115 ± 0.008 | 0.113 ± 0.011 |  | +0.011 (0.010) | -0.002 (0.193) | +0.001 (0.922) | -0.001 (0.557) |
+| Brier P(Y>4) | 0.050 ± 0.009 | 0.053 ± 0.012 | 0.050 ± 0.010 | 0.050 ± 0.010 | 0.049 ± 0.008 |  | +0.003 (0.160) | -0.000 (0.846) | -0.000 (0.492) | -0.001 (0.375) |
+| AUC P(Y>1), unanimous points | 0.943 ± 0.025 | 0.919 ± 0.053 | 0.942 ± 0.030 | 0.940 ± 0.030 | 0.944 ± 0.026 |  | -0.024 (0.027) | -0.000 (0.770) | -0.003 (0.625) | +0.001 (0.557) |
+| AUC P(Y>2), unanimous points | 0.904 ± 0.026 | 0.860 ± 0.046 | 0.900 ± 0.029 | 0.896 ± 0.035 | 0.905 ± 0.026 |  | -0.044 (0.006) | -0.004 (0.322) | -0.008 (0.275) | +0.001 (0.492) |
+| AUC P(Y>3), unanimous points | 0.843 ± 0.049 | 0.773 ± 0.044 | 0.841 ± 0.045 | 0.838 ± 0.043 | 0.847 ± 0.047 |  | -0.069 (0.002) | -0.002 (0.625) | -0.005 (0.432) | +0.004 (0.322) |
+| AUC P(Y>4), unanimous points | 0.815 ± 0.073 | 0.709 ± 0.083 | 0.801 ± 0.067 | 0.804 ± 0.086 | 0.806 ± 0.071 |  | -0.107 (0.006) | -0.015 (0.695) | -0.011 (0.625) | -0.009 (0.375) |
+| Predicted spread vs rater disagreement (rho) | 0.027 ± 0.033 | 0.017 ± 0.048 | 0.021 ± 0.039 | 0.046 ± 0.054 | 0.058 ± 0.057 |  | -0.010 (0.695) | -0.007 (0.770) | +0.019 (0.232) | +0.030 (0.084) |
+| Monotonicity violations (%) | 0.157 ± 0.254 | 0.118 ± 0.207 | 0.000 ± 0.000 | 0.099 ± 0.314 | 0.000 ± 0.000 |  | -0.039 (0.875) | -0.157 (0.125) | -0.058 (0.875) | -0.157 (0.125) |
+
+Folds: 10 paired. Human column = one rater scored against the other on the same test points. Correlation ceiling for the continuous score, sqrt(ICC(1,2)): 0.714 ± 0.023. p = paired Wilcoxon signed-rank over folds.
+QWK-tuned thresholds on P(Y>k) were tuned on: street_deit_base_ordinal: validation fold; aerial_deit_base_ordinal: validation fold; avg_deit_base_ordinal: validation fold; late_deit_base_ordinal: validation fold; dual_deit_base_ordinal: validation fold
+
+-> results/report/07_backbone_view_grid/by_backbone/deit_base/comparison.md
+results/grid/street_vgg16_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/aerial_vgg16_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/avg_vgg16_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/late_vgg16_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/dual_vgg16_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+**Discrete class vs raters**
+
+| Metric | street_vgg16_ordinal | aerial_vgg16_ordinal | avg_vgg16_ordinal | late_vgg16_ordinal | dual_vgg16_ordinal | Human (rater vs rater) | Δ aerial_vgg16_ordinal − street_vgg16_ordinal (p) | Δ avg_vgg16_ordinal − street_vgg16_ordinal (p) | Δ late_vgg16_ordinal − street_vgg16_ordinal (p) | Δ dual_vgg16_ordinal − street_vgg16_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Accuracy (exact) | 0.373 ± 0.022 | 0.343 ± 0.023 | 0.366 ± 0.024 | 0.373 ± 0.029 | 0.372 ± 0.021 | 0.306 ± 0.017 | -0.030 (0.002) | -0.007 (0.375) | +0.000 (0.770) | -0.000 (0.652) |
+| One-off accuracy | 0.853 ± 0.017 | 0.820 ± 0.018 | 0.855 ± 0.018 | 0.850 ± 0.015 | 0.851 ± 0.013 | 0.742 ± 0.020 | -0.033 (0.002) | +0.002 (0.557) | -0.003 (0.160) | -0.002 (0.383) |
+| Macro-F1 | 0.300 ± 0.021 | 0.267 ± 0.027 | 0.283 ± 0.023 | 0.293 ± 0.029 | 0.302 ± 0.026 | 0.293 ± 0.017 | -0.033 (0.014) | -0.017 (0.037) | -0.007 (0.322) | +0.002 (0.432) |
+| MAE | 0.796 ± 0.037 | 0.859 ± 0.032 | 0.797 ± 0.038 | 0.798 ± 0.039 | 0.799 ± 0.034 | 1.030 ± 0.035 | +0.062 (0.002) | +0.001 (1.000) | +0.002 (0.625) | +0.003 (0.570) |
+| AMAE (macro MAE) | 0.926 ± 0.042 | 1.004 ± 0.036 | 0.938 ± 0.044 | 0.930 ± 0.045 | 0.927 ± 0.045 | 1.108 ± 0.038 | +0.078 (0.002) | +0.011 (0.084) | +0.003 (0.557) | +0.000 (0.695) |
+| MMAE (worst-class MAE) | 1.538 ± 0.157 | 1.638 ± 0.135 | 1.564 ± 0.169 | 1.511 ± 0.171 | 1.516 ± 0.169 | 1.514 ± 0.164 | +0.100 (0.049) | +0.027 (0.203) | -0.027 (0.266) | -0.022 (0.322) |
+| Quadratic weighted kappa | 0.449 ± 0.038 | 0.367 ± 0.043 | 0.434 ± 0.043 | 0.448 ± 0.043 | 0.452 ± 0.042 | 0.342 ± 0.029 | -0.082 (0.002) | -0.015 (0.049) | -0.001 (0.846) | +0.003 (0.557) |
+| Krippendorff alpha (ordinal) | 0.450 ± 0.037 | 0.356 ± 0.043 | 0.437 ± 0.045 | 0.448 ± 0.041 | 0.446 ± 0.041 | 0.336 ± 0.031 | -0.094 (0.002) | -0.013 (0.105) | -0.002 (1.000) | -0.004 (0.375) |
+| Krippendorff alpha (interval) | 0.449 ± 0.038 | 0.367 ± 0.043 | 0.434 ± 0.043 | 0.447 ± 0.043 | 0.451 ± 0.042 | 0.343 ± 0.029 | -0.081 (0.002) | -0.015 (0.084) | -0.001 (0.922) | +0.002 (0.695) |
+| Recall class 1 | 0.217 ± 0.091 | 0.196 ± 0.081 | 0.179 ± 0.073 | 0.179 ± 0.073 | 0.246 ± 0.102 | 0.357 ± 0.020 | -0.020 (0.375) | -0.038 (0.098) | -0.037 (0.250) | +0.029 (0.301) |
+| Recall class 5 | 0.011 ± 0.016 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.007 ± 0.015 | 0.010 ± 0.019 | 0.182 ± 0.070 | -0.011 (0.062) | -0.011 (0.062) | -0.004 (0.625) | -0.001 (1.000) |
+
+**Discrete class, QWK-tuned thresholds**
+
+| Metric | street_vgg16_ordinal | aerial_vgg16_ordinal | avg_vgg16_ordinal | late_vgg16_ordinal | dual_vgg16_ordinal | Human (rater vs rater) | Δ aerial_vgg16_ordinal − street_vgg16_ordinal (p) | Δ avg_vgg16_ordinal − street_vgg16_ordinal (p) | Δ late_vgg16_ordinal − street_vgg16_ordinal (p) | Δ dual_vgg16_ordinal − street_vgg16_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Quadratic weighted kappa | 0.485 ± 0.042 | 0.412 ± 0.042 | 0.473 ± 0.039 | 0.477 ± 0.047 | 0.473 ± 0.046 |  | -0.073 (0.002) | -0.013 (0.037) | -0.008 (0.275) | -0.013 (0.037) |
+| MAE | 0.881 ± 0.061 | 0.915 ± 0.038 | 0.881 ± 0.045 | 0.879 ± 0.064 | 0.882 ± 0.063 |  | +0.034 (0.203) | -0.000 (0.922) | -0.002 (0.625) | +0.001 (0.625) |
+| Accuracy (exact) | 0.362 ± 0.022 | 0.354 ± 0.013 | 0.365 ± 0.022 | 0.362 ± 0.027 | 0.356 ± 0.032 |  | -0.008 (0.275) | +0.003 (0.322) | +0.000 (0.695) | -0.006 (0.770) |
+| One-off accuracy | 0.806 ± 0.032 | 0.784 ± 0.021 | 0.804 ± 0.018 | 0.806 ± 0.026 | 0.806 ± 0.027 |  | -0.022 (0.131) | -0.002 (0.734) | -0.001 (0.770) | +0.000 (0.846) |
+| Macro-F1 | 0.334 ± 0.018 | 0.278 ± 0.018 | 0.331 ± 0.030 | 0.329 ± 0.028 | 0.325 ± 0.035 |  | -0.056 (0.002) | -0.004 (1.000) | -0.006 (0.770) | -0.010 (0.432) |
+| AMAE (macro MAE) | 0.933 ± 0.044 | 1.005 ± 0.042 | 0.944 ± 0.036 | 0.940 ± 0.048 | 0.945 ± 0.053 |  | +0.071 (0.004) | +0.010 (0.232) | +0.007 (0.492) | +0.011 (0.492) |
+| Recall class 1 | 0.568 ± 0.091 | 0.531 ± 0.111 | 0.557 ± 0.118 | 0.528 ± 0.145 | 0.531 ± 0.096 |  | -0.037 (0.275) | -0.011 (0.734) | -0.040 (0.375) | -0.036 (0.322) |
+| Recall class 5 | 0.215 ± 0.119 | 0.015 ± 0.022 | 0.171 ± 0.143 | 0.208 ± 0.132 | 0.199 ± 0.164 |  | -0.200 (0.004) | -0.044 (0.203) | -0.007 (0.922) | -0.016 (0.375) |
+
+**Continuous score vs mean rating**
+
+| Metric | street_vgg16_ordinal | aerial_vgg16_ordinal | avg_vgg16_ordinal | late_vgg16_ordinal | dual_vgg16_ordinal | Human (rater vs rater) | Δ aerial_vgg16_ordinal − street_vgg16_ordinal (p) | Δ avg_vgg16_ordinal − street_vgg16_ordinal (p) | Δ late_vgg16_ordinal − street_vgg16_ordinal (p) | Δ dual_vgg16_ordinal − street_vgg16_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Spearman rho | 0.598 ± 0.056 | 0.476 ± 0.056 | 0.593 ± 0.051 | 0.594 ± 0.058 | 0.591 ± 0.055 |  | -0.122 (0.002) | -0.005 (0.375) | -0.004 (0.695) | -0.006 (0.037) |
+| Kendall tau-b | 0.453 ± 0.049 | 0.349 ± 0.045 | 0.449 ± 0.045 | 0.450 ± 0.049 | 0.447 ± 0.048 |  | -0.104 (0.002) | -0.005 (0.375) | -0.003 (0.557) | -0.006 (0.014) |
+| Pearson r | 0.623 ± 0.052 | 0.533 ± 0.049 | 0.618 ± 0.047 | 0.619 ± 0.056 | 0.621 ± 0.051 |  | -0.090 (0.002) | -0.005 (0.557) | -0.004 (0.625) | -0.002 (0.557) |
+| R2 | 0.380 ± 0.067 | 0.276 ± 0.053 | 0.375 ± 0.052 | 0.371 ± 0.077 | 0.376 ± 0.068 |  | -0.104 (0.002) | -0.004 (0.557) | -0.008 (0.846) | -0.004 (0.193) |
+| MAE | 0.615 ± 0.032 | 0.678 ± 0.034 | 0.629 ± 0.027 | 0.616 ± 0.036 | 0.618 ± 0.033 |  | +0.063 (0.002) | +0.014 (0.049) | +0.001 (0.922) | +0.003 (0.432) |
+| RMSE | 0.769 ± 0.038 | 0.832 ± 0.037 | 0.772 ± 0.033 | 0.774 ± 0.044 | 0.771 ± 0.039 |  | +0.063 (0.002) | +0.003 (0.557) | +0.005 (0.846) | +0.003 (0.193) |
+
+**Probabilities vs soft targets**
+
+| Metric | street_vgg16_ordinal | aerial_vgg16_ordinal | avg_vgg16_ordinal | late_vgg16_ordinal | dual_vgg16_ordinal | Human (rater vs rater) | Δ aerial_vgg16_ordinal − street_vgg16_ordinal (p) | Δ avg_vgg16_ordinal − street_vgg16_ordinal (p) | Δ late_vgg16_ordinal − street_vgg16_ordinal (p) | Δ dual_vgg16_ordinal − street_vgg16_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Cumulative BCE | 0.434 ± 0.013 | 0.457 ± 0.012 | 0.434 ± 0.010 | 0.441 ± 0.018 | 0.434 ± 0.013 |  | +0.023 (0.002) | +0.001 (0.625) | +0.007 (0.002) | +0.001 (0.770) |
+| Brier P(Y>1) | 0.048 ± 0.008 | 0.051 ± 0.006 | 0.047 ± 0.007 | 0.049 ± 0.008 | 0.047 ± 0.007 |  | +0.003 (0.010) | -0.001 (0.322) | +0.001 (0.232) | -0.001 (0.064) |
+| Brier P(Y>2) | 0.097 ± 0.014 | 0.108 ± 0.014 | 0.097 ± 0.013 | 0.099 ± 0.016 | 0.097 ± 0.015 |  | +0.011 (0.002) | +0.000 (1.000) | +0.002 (0.432) | -0.000 (1.000) |
+| Brier P(Y>3) | 0.106 ± 0.008 | 0.121 ± 0.010 | 0.107 ± 0.007 | 0.107 ± 0.009 | 0.107 ± 0.008 |  | +0.015 (0.002) | +0.001 (0.432) | +0.001 (0.375) | +0.001 (0.084) |
+| Brier P(Y>4) | 0.048 ± 0.007 | 0.053 ± 0.010 | 0.049 ± 0.009 | 0.049 ± 0.008 | 0.049 ± 0.008 |  | +0.005 (0.004) | +0.001 (0.322) | +0.001 (0.193) | +0.001 (0.064) |
+| AUC P(Y>1), unanimous points | 0.941 ± 0.031 | 0.923 ± 0.030 | 0.942 ± 0.026 | 0.940 ± 0.027 | 0.941 ± 0.030 |  | -0.017 (0.020) | +0.002 (1.000) | -0.001 (0.695) | +0.000 (1.000) |
+| AUC P(Y>2), unanimous points | 0.900 ± 0.034 | 0.854 ± 0.048 | 0.898 ± 0.037 | 0.896 ± 0.042 | 0.899 ± 0.037 |  | -0.046 (0.002) | -0.002 (0.492) | -0.004 (0.770) | -0.001 (0.695) |
+| AUC P(Y>3), unanimous points | 0.854 ± 0.047 | 0.772 ± 0.047 | 0.852 ± 0.046 | 0.853 ± 0.044 | 0.849 ± 0.046 |  | -0.082 (0.002) | -0.002 (0.922) | -0.001 (0.922) | -0.005 (0.037) |
+| AUC P(Y>4), unanimous points | 0.825 ± 0.048 | 0.659 ± 0.070 | 0.798 ± 0.054 | 0.795 ± 0.054 | 0.803 ± 0.054 |  | -0.167 (0.002) | -0.027 (0.010) | -0.030 (0.014) | -0.022 (0.020) |
+| Predicted spread vs rater disagreement (rho) | 0.042 ± 0.053 | 0.031 ± 0.045 | 0.045 ± 0.037 | 0.052 ± 0.049 | 0.053 ± 0.040 |  | -0.011 (0.770) | +0.003 (0.846) | +0.010 (0.625) | +0.011 (0.375) |
+| Monotonicity violations (%) | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 |  | +0.000 (nan) | +0.000 (nan) | +0.000 (nan) | +0.000 (nan) |
+
+Folds: 10 paired. Human column = one rater scored against the other on the same test points. Correlation ceiling for the continuous score, sqrt(ICC(1,2)): 0.714 ± 0.023. p = paired Wilcoxon signed-rank over folds.
+QWK-tuned thresholds on P(Y>k) were tuned on: street_vgg16_ordinal: validation fold; aerial_vgg16_ordinal: validation fold; avg_vgg16_ordinal: validation fold; late_vgg16_ordinal: validation fold; dual_vgg16_ordinal: validation fold
+
+-> results/report/07_backbone_view_grid/by_backbone/vgg16/comparison.md
+results/grid/street_googlenet_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/aerial_googlenet_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/avg_googlenet_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/late_googlenet_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/dual_googlenet_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+**Discrete class vs raters**
+
+| Metric | street_googlenet_ordinal | aerial_googlenet_ordinal | avg_googlenet_ordinal | late_googlenet_ordinal | dual_googlenet_ordinal | Human (rater vs rater) | Δ aerial_googlenet_ordinal − street_googlenet_ordinal (p) | Δ avg_googlenet_ordinal − street_googlenet_ordinal (p) | Δ late_googlenet_ordinal − street_googlenet_ordinal (p) | Δ dual_googlenet_ordinal − street_googlenet_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Accuracy (exact) | 0.362 ± 0.023 | 0.340 ± 0.016 | 0.360 ± 0.021 | 0.357 ± 0.022 | 0.366 ± 0.021 | 0.306 ± 0.017 | -0.022 (0.014) | -0.002 (0.695) | -0.005 (0.322) | +0.004 (0.432) |
+| One-off accuracy | 0.849 ± 0.014 | 0.822 ± 0.018 | 0.852 ± 0.014 | 0.842 ± 0.014 | 0.847 ± 0.014 | 0.742 ± 0.020 | -0.027 (0.004) | +0.003 (0.432) | -0.008 (0.098) | -0.003 (0.432) |
+| Macro-F1 | 0.288 ± 0.026 | 0.263 ± 0.010 | 0.276 ± 0.016 | 0.279 ± 0.020 | 0.285 ± 0.016 | 0.293 ± 0.017 | -0.025 (0.027) | -0.013 (0.037) | -0.009 (0.084) | -0.003 (0.625) |
+| MAE | 0.809 ± 0.035 | 0.859 ± 0.033 | 0.806 ± 0.035 | 0.824 ± 0.034 | 0.807 ± 0.032 | 1.030 ± 0.035 | +0.050 (0.004) | -0.003 (0.492) | +0.015 (0.084) | -0.002 (0.652) |
+| AMAE (macro MAE) | 0.939 ± 0.046 | 1.006 ± 0.030 | 0.948 ± 0.043 | 0.958 ± 0.049 | 0.944 ± 0.043 | 1.108 ± 0.038 | +0.067 (0.002) | +0.010 (0.105) | +0.020 (0.010) | +0.006 (0.492) |
+| MMAE (worst-class MAE) | 1.554 ± 0.157 | 1.682 ± 0.125 | 1.588 ± 0.166 | 1.617 ± 0.248 | 1.588 ± 0.184 | 1.514 ± 0.164 | +0.128 (0.004) | +0.034 (0.023) | +0.063 (0.275) | +0.034 (0.203) |
+| Quadratic weighted kappa | 0.437 ± 0.046 | 0.368 ± 0.036 | 0.425 ± 0.041 | 0.418 ± 0.046 | 0.429 ± 0.044 | 0.342 ± 0.029 | -0.069 (0.002) | -0.012 (0.064) | -0.019 (0.049) | -0.008 (0.232) |
+| Krippendorff alpha (ordinal) | 0.438 ± 0.043 | 0.361 ± 0.044 | 0.430 ± 0.039 | 0.421 ± 0.043 | 0.431 ± 0.042 | 0.336 ± 0.031 | -0.077 (0.002) | -0.009 (0.084) | -0.018 (0.105) | -0.007 (0.275) |
+| Krippendorff alpha (interval) | 0.437 ± 0.046 | 0.367 ± 0.036 | 0.424 ± 0.041 | 0.414 ± 0.052 | 0.428 ± 0.045 | 0.343 ± 0.029 | -0.069 (0.002) | -0.012 (0.084) | -0.022 (0.049) | -0.008 (0.131) |
+| Recall class 1 | 0.194 ± 0.083 | 0.171 ± 0.065 | 0.154 ± 0.053 | 0.157 ± 0.056 | 0.180 ± 0.057 | 0.357 ± 0.020 | -0.023 (0.322) | -0.040 (0.100) | -0.036 (0.275) | -0.014 (0.523) |
+| Recall class 5 | 0.011 ± 0.018 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.007 ± 0.022 | 0.000 ± 0.000 | 0.182 ± 0.070 | -0.011 (0.062) | -0.011 (0.062) | -0.004 (0.438) | -0.011 (0.062) |
+
+**Discrete class, QWK-tuned thresholds**
+
+| Metric | street_googlenet_ordinal | aerial_googlenet_ordinal | avg_googlenet_ordinal | late_googlenet_ordinal | dual_googlenet_ordinal | Human (rater vs rater) | Δ aerial_googlenet_ordinal − street_googlenet_ordinal (p) | Δ avg_googlenet_ordinal − street_googlenet_ordinal (p) | Δ late_googlenet_ordinal − street_googlenet_ordinal (p) | Δ dual_googlenet_ordinal − street_googlenet_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Quadratic weighted kappa | 0.473 ± 0.046 | 0.395 ± 0.039 | 0.466 ± 0.043 | 0.463 ± 0.028 | 0.472 ± 0.034 |  | -0.078 (0.002) | -0.007 (0.375) | -0.011 (0.232) | -0.002 (1.000) |
+| MAE | 0.898 ± 0.059 | 0.938 ± 0.039 | 0.870 ± 0.036 | 0.892 ± 0.063 | 0.885 ± 0.041 |  | +0.041 (0.131) | -0.027 (0.131) | -0.005 (0.846) | -0.012 (0.322) |
+| Accuracy (exact) | 0.357 ± 0.020 | 0.338 ± 0.017 | 0.363 ± 0.018 | 0.358 ± 0.021 | 0.356 ± 0.021 |  | -0.019 (0.037) | +0.006 (0.275) | +0.001 (0.770) | -0.001 (1.000) |
+| One-off accuracy | 0.797 ± 0.032 | 0.781 ± 0.021 | 0.811 ± 0.015 | 0.799 ± 0.032 | 0.805 ± 0.017 |  | -0.016 (0.232) | +0.014 (0.160) | +0.002 (0.846) | +0.008 (0.275) |
+| Macro-F1 | 0.327 ± 0.026 | 0.268 ± 0.024 | 0.333 ± 0.022 | 0.313 ± 0.023 | 0.318 ± 0.024 |  | -0.058 (0.004) | +0.006 (0.432) | -0.014 (0.084) | -0.009 (0.275) |
+| AMAE (macro MAE) | 0.947 ± 0.048 | 1.034 ± 0.042 | 0.943 ± 0.043 | 0.960 ± 0.037 | 0.951 ± 0.041 |  | +0.087 (0.002) | -0.004 (0.322) | +0.013 (0.432) | +0.004 (0.846) |
+| Recall class 1 | 0.569 ± 0.089 | 0.489 ± 0.132 | 0.512 ± 0.119 | 0.519 ± 0.137 | 0.561 ± 0.125 |  | -0.081 (0.203) | -0.058 (0.203) | -0.050 (0.275) | -0.009 (0.846) |
+| Recall class 5 | 0.217 ± 0.144 | 0.026 ± 0.047 | 0.164 ± 0.113 | 0.181 ± 0.163 | 0.146 ± 0.106 |  | -0.191 (0.004) | -0.053 (0.055) | -0.036 (0.557) | -0.071 (0.039) |
+
+**Continuous score vs mean rating**
+
+| Metric | street_googlenet_ordinal | aerial_googlenet_ordinal | avg_googlenet_ordinal | late_googlenet_ordinal | dual_googlenet_ordinal | Human (rater vs rater) | Δ aerial_googlenet_ordinal − street_googlenet_ordinal (p) | Δ avg_googlenet_ordinal − street_googlenet_ordinal (p) | Δ late_googlenet_ordinal − street_googlenet_ordinal (p) | Δ dual_googlenet_ordinal − street_googlenet_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Spearman rho | 0.580 ± 0.053 | 0.470 ± 0.053 | 0.572 ± 0.050 | 0.570 ± 0.044 | 0.568 ± 0.053 |  | -0.110 (0.002) | -0.008 (0.375) | -0.010 (0.375) | -0.012 (0.232) |
+| Kendall tau-b | 0.436 ± 0.046 | 0.344 ± 0.043 | 0.429 ± 0.045 | 0.428 ± 0.039 | 0.426 ± 0.047 |  | -0.092 (0.002) | -0.007 (0.432) | -0.009 (0.322) | -0.010 (0.232) |
+| Pearson r | 0.608 ± 0.049 | 0.524 ± 0.047 | 0.603 ± 0.044 | 0.597 ± 0.043 | 0.601 ± 0.049 |  | -0.085 (0.002) | -0.006 (0.625) | -0.012 (0.160) | -0.008 (0.492) |
+| R2 | 0.366 ± 0.062 | 0.269 ± 0.050 | 0.360 ± 0.051 | 0.338 ± 0.063 | 0.356 ± 0.063 |  | -0.097 (0.002) | -0.006 (0.695) | -0.028 (0.037) | -0.010 (0.432) |
+| MAE | 0.628 ± 0.029 | 0.681 ± 0.031 | 0.637 ± 0.026 | 0.639 ± 0.030 | 0.635 ± 0.034 |  | +0.053 (0.002) | +0.010 (0.131) | +0.011 (0.049) | +0.007 (0.275) |
+| RMSE | 0.778 ± 0.034 | 0.836 ± 0.035 | 0.782 ± 0.031 | 0.795 ± 0.036 | 0.784 ± 0.038 |  | +0.058 (0.002) | +0.004 (0.557) | +0.017 (0.027) | +0.006 (0.432) |
+
+**Probabilities vs soft targets**
+
+| Metric | street_googlenet_ordinal | aerial_googlenet_ordinal | avg_googlenet_ordinal | late_googlenet_ordinal | dual_googlenet_ordinal | Human (rater vs rater) | Δ aerial_googlenet_ordinal − street_googlenet_ordinal (p) | Δ avg_googlenet_ordinal − street_googlenet_ordinal (p) | Δ late_googlenet_ordinal − street_googlenet_ordinal (p) | Δ dual_googlenet_ordinal − street_googlenet_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Cumulative BCE | 0.436 ± 0.012 | 0.458 ± 0.012 | 0.437 ± 0.009 | 0.448 ± 0.013 | 0.438 ± 0.011 |  | +0.022 (0.002) | +0.001 (0.695) | +0.012 (0.002) | +0.002 (0.770) |
+| Brier P(Y>1) | 0.049 ± 0.007 | 0.052 ± 0.008 | 0.048 ± 0.007 | 0.050 ± 0.009 | 0.049 ± 0.007 |  | +0.003 (0.010) | -0.001 (0.322) | +0.001 (0.131) | -0.000 (0.232) |
+| Brier P(Y>2) | 0.099 ± 0.013 | 0.109 ± 0.012 | 0.098 ± 0.012 | 0.104 ± 0.015 | 0.099 ± 0.013 |  | +0.010 (0.002) | -0.000 (0.625) | +0.005 (0.002) | -0.000 (0.275) |
+| Brier P(Y>3) | 0.109 ± 0.008 | 0.123 ± 0.013 | 0.110 ± 0.009 | 0.113 ± 0.011 | 0.110 ± 0.010 |  | +0.014 (0.002) | +0.001 (0.695) | +0.004 (0.105) | +0.002 (0.432) |
+| Brier P(Y>4) | 0.048 ± 0.008 | 0.053 ± 0.012 | 0.049 ± 0.009 | 0.050 ± 0.010 | 0.049 ± 0.009 |  | +0.005 (0.004) | +0.001 (0.105) | +0.002 (0.010) | +0.002 (0.020) |
+| AUC P(Y>1), unanimous points | 0.936 ± 0.028 | 0.913 ± 0.043 | 0.933 ± 0.034 | 0.931 ± 0.037 | 0.934 ± 0.034 |  | -0.023 (0.027) | -0.003 (0.492) | -0.005 (0.770) | -0.002 (0.557) |
+| AUC P(Y>2), unanimous points | 0.894 ± 0.032 | 0.854 ± 0.039 | 0.893 ± 0.032 | 0.893 ± 0.028 | 0.896 ± 0.029 |  | -0.040 (0.002) | -0.001 (0.652) | -0.001 (0.695) | +0.002 (0.625) |
+| AUC P(Y>3), unanimous points | 0.840 ± 0.047 | 0.768 ± 0.047 | 0.835 ± 0.045 | 0.833 ± 0.043 | 0.830 ± 0.048 |  | -0.072 (0.002) | -0.005 (0.625) | -0.007 (0.322) | -0.010 (0.275) |
+| AUC P(Y>4), unanimous points | 0.813 ± 0.079 | 0.666 ± 0.085 | 0.794 ± 0.074 | 0.790 ± 0.086 | 0.790 ± 0.075 |  | -0.147 (0.004) | -0.019 (0.375) | -0.023 (0.160) | -0.023 (0.232) |
+| Predicted spread vs rater disagreement (rho) | 0.046 ± 0.053 | 0.044 ± 0.044 | 0.049 ± 0.045 | 0.071 ± 0.054 | 0.066 ± 0.056 |  | -0.002 (1.000) | +0.004 (0.922) | +0.025 (0.375) | +0.020 (0.275) |
+| Monotonicity violations (%) | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 |  | +0.000 (nan) | +0.000 (nan) | +0.000 (nan) | +0.000 (nan) |
+
+Folds: 10 paired. Human column = one rater scored against the other on the same test points. Correlation ceiling for the continuous score, sqrt(ICC(1,2)): 0.714 ± 0.023. p = paired Wilcoxon signed-rank over folds.
+QWK-tuned thresholds on P(Y>k) were tuned on: street_googlenet_ordinal: validation fold; aerial_googlenet_ordinal: validation fold; avg_googlenet_ordinal: validation fold; late_googlenet_ordinal: validation fold; dual_googlenet_ordinal: validation fold
+
+-> results/report/07_backbone_view_grid/by_backbone/googlenet/comparison.md
+results/grid/street_alexnet_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/aerial_alexnet_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/avg_alexnet_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/late_alexnet_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+results/grid/dual_alexnet_ordinal: 10 folds -> metrics_by_fold.csv, summary_full.csv
+**Discrete class vs raters**
+
+| Metric | street_alexnet_ordinal | aerial_alexnet_ordinal | avg_alexnet_ordinal | late_alexnet_ordinal | dual_alexnet_ordinal | Human (rater vs rater) | Δ aerial_alexnet_ordinal − street_alexnet_ordinal (p) | Δ avg_alexnet_ordinal − street_alexnet_ordinal (p) | Δ late_alexnet_ordinal − street_alexnet_ordinal (p) | Δ dual_alexnet_ordinal − street_alexnet_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Accuracy (exact) | 0.365 ± 0.020 | 0.336 ± 0.017 | 0.361 ± 0.023 | 0.358 ± 0.025 | 0.371 ± 0.014 | 0.306 ± 0.017 | -0.030 (0.002) | -0.005 (0.770) | -0.008 (0.322) | +0.005 (0.098) |
+| One-off accuracy | 0.841 ± 0.019 | 0.812 ± 0.014 | 0.845 ± 0.016 | 0.834 ± 0.023 | 0.843 ± 0.013 | 0.742 ± 0.020 | -0.028 (0.004) | +0.004 (0.232) | -0.007 (0.375) | +0.003 (0.098) |
+| Macro-F1 | 0.294 ± 0.022 | 0.256 ± 0.025 | 0.275 ± 0.024 | 0.281 ± 0.024 | 0.295 ± 0.014 | 0.293 ± 0.017 | -0.038 (0.002) | -0.019 (0.006) | -0.013 (0.160) | +0.001 (0.922) |
+| MAE | 0.817 ± 0.039 | 0.876 ± 0.021 | 0.813 ± 0.035 | 0.835 ± 0.047 | 0.809 ± 0.022 | 1.030 ± 0.035 | +0.059 (0.002) | -0.003 (0.641) | +0.018 (0.193) | -0.007 (0.203) |
+| AMAE (macro MAE) | 0.948 ± 0.042 | 1.029 ± 0.027 | 0.958 ± 0.041 | 0.964 ± 0.046 | 0.945 ± 0.032 | 1.108 ± 0.038 | +0.081 (0.002) | +0.010 (0.322) | +0.016 (0.375) | -0.003 (0.846) |
+| MMAE (worst-class MAE) | 1.539 ± 0.175 | 1.720 ± 0.093 | 1.592 ± 0.171 | 1.582 ± 0.189 | 1.563 ± 0.173 | 1.514 ± 0.164 | +0.181 (0.006) | +0.054 (0.049) | +0.043 (0.652) | +0.024 (0.557) |
+| Quadratic weighted kappa | 0.431 ± 0.045 | 0.339 ± 0.038 | 0.415 ± 0.040 | 0.416 ± 0.043 | 0.432 ± 0.027 | 0.342 ± 0.029 | -0.092 (0.002) | -0.016 (0.105) | -0.015 (0.375) | +0.002 (0.846) |
+| Krippendorff alpha (ordinal) | 0.425 ± 0.043 | 0.328 ± 0.029 | 0.414 ± 0.039 | 0.414 ± 0.046 | 0.428 ± 0.026 | 0.336 ± 0.031 | -0.097 (0.002) | -0.011 (0.232) | -0.012 (0.432) | +0.003 (0.846) |
+| Krippendorff alpha (interval) | 0.430 ± 0.045 | 0.337 ± 0.038 | 0.414 ± 0.040 | 0.414 ± 0.044 | 0.432 ± 0.027 | 0.343 ± 0.029 | -0.093 (0.002) | -0.015 (0.105) | -0.015 (0.492) | +0.002 (0.922) |
+| Recall class 1 | 0.218 ± 0.096 | 0.166 ± 0.075 | 0.170 ± 0.075 | 0.190 ± 0.132 | 0.221 ± 0.064 | 0.357 ± 0.020 | -0.052 (0.055) | -0.048 (0.004) | -0.028 (0.432) | +0.003 (0.846) |
+| Recall class 5 | 0.023 ± 0.025 | 0.001 ± 0.002 | 0.000 ± 0.000 | 0.011 ± 0.022 | 0.001 ± 0.003 | 0.182 ± 0.070 | -0.022 (0.031) | -0.023 (0.031) | -0.012 (0.125) | -0.022 (0.031) |
+
+**Discrete class, QWK-tuned thresholds**
+
+| Metric | street_alexnet_ordinal | aerial_alexnet_ordinal | avg_alexnet_ordinal | late_alexnet_ordinal | dual_alexnet_ordinal | Human (rater vs rater) | Δ aerial_alexnet_ordinal − street_alexnet_ordinal (p) | Δ avg_alexnet_ordinal − street_alexnet_ordinal (p) | Δ late_alexnet_ordinal − street_alexnet_ordinal (p) | Δ dual_alexnet_ordinal − street_alexnet_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Quadratic weighted kappa | 0.459 ± 0.042 | 0.386 ± 0.037 | 0.454 ± 0.045 | 0.436 ± 0.060 | 0.456 ± 0.041 |  | -0.073 (0.002) | -0.005 (0.770) | -0.023 (0.232) | -0.003 (0.922) |
+| MAE | 0.889 ± 0.050 | 0.954 ± 0.062 | 0.894 ± 0.063 | 0.898 ± 0.063 | 0.899 ± 0.047 |  | +0.066 (0.004) | +0.005 (0.695) | +0.010 (0.322) | +0.010 (0.432) |
+| Accuracy (exact) | 0.356 ± 0.021 | 0.339 ± 0.026 | 0.360 ± 0.029 | 0.361 ± 0.027 | 0.359 ± 0.023 |  | -0.017 (0.074) | +0.004 (0.432) | +0.005 (0.426) | +0.003 (0.695) |
+| One-off accuracy | 0.803 ± 0.026 | 0.767 ± 0.031 | 0.796 ± 0.029 | 0.793 ± 0.031 | 0.797 ± 0.023 |  | -0.036 (0.008) | -0.007 (0.322) | -0.010 (0.105) | -0.006 (0.375) |
+| Macro-F1 | 0.321 ± 0.022 | 0.272 ± 0.015 | 0.315 ± 0.026 | 0.313 ± 0.022 | 0.321 ± 0.024 |  | -0.049 (0.004) | -0.005 (0.492) | -0.007 (0.625) | +0.000 (0.922) |
+| AMAE (macro MAE) | 0.958 ± 0.045 | 1.049 ± 0.042 | 0.966 ± 0.052 | 0.980 ± 0.065 | 0.965 ± 0.048 |  | +0.091 (0.002) | +0.009 (0.625) | +0.023 (0.232) | +0.008 (0.432) |
+| Recall class 1 | 0.505 ± 0.150 | 0.533 ± 0.075 | 0.532 ± 0.091 | 0.512 ± 0.104 | 0.516 ± 0.168 |  | +0.028 (0.359) | +0.027 (0.312) | +0.007 (0.910) | +0.011 (0.652) |
+| Recall class 5 | 0.176 ± 0.145 | 0.031 ± 0.054 | 0.124 ± 0.089 | 0.112 ± 0.112 | 0.179 ± 0.147 |  | -0.145 (0.006) | -0.052 (0.105) | -0.064 (0.232) | +0.003 (0.652) |
+
+**Continuous score vs mean rating**
+
+| Metric | street_alexnet_ordinal | aerial_alexnet_ordinal | avg_alexnet_ordinal | late_alexnet_ordinal | dual_alexnet_ordinal | Human (rater vs rater) | Δ aerial_alexnet_ordinal − street_alexnet_ordinal (p) | Δ avg_alexnet_ordinal − street_alexnet_ordinal (p) | Δ late_alexnet_ordinal − street_alexnet_ordinal (p) | Δ dual_alexnet_ordinal − street_alexnet_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Spearman rho | 0.569 ± 0.051 | 0.452 ± 0.046 | 0.563 ± 0.049 | 0.548 ± 0.069 | 0.567 ± 0.055 |  | -0.117 (0.002) | -0.006 (0.322) | -0.020 (0.625) | -0.002 (0.846) |
+| Kendall tau-b | 0.427 ± 0.044 | 0.331 ± 0.036 | 0.422 ± 0.042 | 0.410 ± 0.058 | 0.425 ± 0.048 |  | -0.096 (0.002) | -0.005 (0.322) | -0.016 (0.625) | -0.001 (0.770) |
+| Pearson r | 0.599 ± 0.050 | 0.512 ± 0.050 | 0.595 ± 0.045 | 0.577 ± 0.062 | 0.599 ± 0.049 |  | -0.088 (0.002) | -0.004 (0.375) | -0.022 (0.695) | -0.000 (0.922) |
+| R2 | 0.348 ± 0.069 | 0.248 ± 0.060 | 0.348 ± 0.051 | 0.309 ± 0.091 | 0.353 ± 0.058 |  | -0.100 (0.002) | -0.000 (1.000) | -0.039 (0.322) | +0.005 (0.770) |
+| MAE | 0.632 ± 0.032 | 0.690 ± 0.034 | 0.640 ± 0.027 | 0.650 ± 0.036 | 0.633 ± 0.026 |  | +0.058 (0.002) | +0.008 (0.232) | +0.018 (0.275) | +0.001 (0.432) |
+| RMSE | 0.788 ± 0.039 | 0.848 ± 0.037 | 0.789 ± 0.031 | 0.811 ± 0.044 | 0.786 ± 0.031 |  | +0.059 (0.002) | +0.001 (0.922) | +0.022 (0.322) | -0.003 (0.695) |
+
+**Probabilities vs soft targets**
+
+| Metric | street_alexnet_ordinal | aerial_alexnet_ordinal | avg_alexnet_ordinal | late_alexnet_ordinal | dual_alexnet_ordinal | Human (rater vs rater) | Δ aerial_alexnet_ordinal − street_alexnet_ordinal (p) | Δ avg_alexnet_ordinal − street_alexnet_ordinal (p) | Δ late_alexnet_ordinal − street_alexnet_ordinal (p) | Δ dual_alexnet_ordinal − street_alexnet_ordinal (p) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Cumulative BCE | 0.443 ± 0.014 | 0.466 ± 0.013 | 0.441 ± 0.010 | 0.455 ± 0.021 | 0.440 ± 0.011 |  | +0.023 (0.002) | -0.002 (0.770) | +0.012 (0.105) | -0.003 (0.105) |
+| Brier P(Y>1) | 0.049 ± 0.007 | 0.052 ± 0.007 | 0.048 ± 0.007 | 0.052 ± 0.008 | 0.048 ± 0.007 |  | +0.003 (0.002) | -0.001 (0.010) | +0.002 (0.004) | -0.001 (0.006) |
+| Brier P(Y>2) | 0.101 ± 0.014 | 0.112 ± 0.015 | 0.100 ± 0.013 | 0.103 ± 0.015 | 0.099 ± 0.013 |  | +0.011 (0.002) | -0.001 (0.695) | +0.003 (0.770) | -0.002 (0.064) |
+| Brier P(Y>3) | 0.112 ± 0.010 | 0.128 ± 0.007 | 0.113 ± 0.006 | 0.120 ± 0.011 | 0.111 ± 0.009 |  | +0.015 (0.006) | +0.000 (0.557) | +0.007 (0.131) | -0.001 (0.625) |
+| Brier P(Y>4) | 0.050 ± 0.007 | 0.054 ± 0.011 | 0.050 ± 0.008 | 0.051 ± 0.007 | 0.050 ± 0.008 |  | +0.004 (0.010) | +0.000 (0.846) | +0.002 (0.084) | +0.000 (1.000) |
+| AUC P(Y>1), unanimous points | 0.928 ± 0.036 | 0.915 ± 0.039 | 0.935 ± 0.032 | 0.926 ± 0.032 | 0.934 ± 0.030 |  | -0.013 (0.160) | +0.007 (0.084) | -0.002 (1.000) | +0.006 (0.275) |
+| AUC P(Y>2), unanimous points | 0.886 ± 0.036 | 0.841 ± 0.050 | 0.888 ± 0.035 | 0.885 ± 0.036 | 0.890 ± 0.034 |  | -0.044 (0.002) | +0.002 (0.557) | -0.001 (1.000) | +0.004 (0.131) |
+| AUC P(Y>3), unanimous points | 0.830 ± 0.047 | 0.754 ± 0.032 | 0.828 ± 0.044 | 0.810 ± 0.060 | 0.832 ± 0.050 |  | -0.077 (0.002) | -0.003 (0.770) | -0.020 (0.275) | +0.002 (0.432) |
+| AUC P(Y>4), unanimous points | 0.789 ± 0.107 | 0.627 ± 0.075 | 0.763 ± 0.090 | 0.771 ± 0.088 | 0.778 ± 0.085 |  | -0.161 (0.014) | -0.026 (0.084) | -0.017 (0.432) | -0.011 (0.557) |
+| Predicted spread vs rater disagreement (rho) | 0.056 ± 0.059 | 0.015 ± 0.045 | 0.045 ± 0.047 | 0.042 ± 0.064 | 0.056 ± 0.052 |  | -0.040 (0.064) | -0.011 (0.275) | -0.014 (0.625) | -0.000 (1.000) |
+| Monotonicity violations (%) | 0.122 ± 0.324 | 0.300 ± 0.399 | 0.000 ± 0.000 | 0.209 ± 0.499 | 0.000 ± 0.000 |  | +0.178 (0.031) | -0.122 (0.500) | +0.088 (0.500) | -0.122 (0.500) |
+
+Folds: 10 paired. Human column = one rater scored against the other on the same test points. Correlation ceiling for the continuous score, sqrt(ICC(1,2)): 0.714 ± 0.023. p = paired Wilcoxon signed-rank over folds.
+QWK-tuned thresholds on P(Y>k) were tuned on: street_alexnet_ordinal: validation fold; aerial_alexnet_ordinal: validation fold; avg_alexnet_ordinal: validation fold; late_alexnet_ordinal: validation fold; dual_alexnet_ordinal: validation fold
+
+-> results/report/07_backbone_view_grid/by_backbone/alexnet/comparison.md
+Backbone x view overview (mean ± SD over 10 spatial folds; avg = average of street-only and aerial-only probabilities)
+
+QWK, 0.5 rule
+                      street          aerial             avg            late            dual
+  swin_base    0.450 ± 0.040   0.359 ± 0.032   0.437 ± 0.035   0.445 ± 0.036   0.450 ± 0.040
+  vit_base     0.433 ± 0.044   0.357 ± 0.041   0.418 ± 0.045   0.427 ± 0.061   0.420 ± 0.042
+  deit_base    0.436 ± 0.039   0.370 ± 0.034   0.421 ± 0.037   0.433 ± 0.042   0.443 ± 0.042
+  vgg16        0.449 ± 0.038   0.367 ± 0.043   0.434 ± 0.043   0.448 ± 0.043   0.452 ± 0.042
+  googlenet    0.437 ± 0.046   0.368 ± 0.036   0.425 ± 0.041   0.418 ± 0.046   0.429 ± 0.044
+  alexnet      0.431 ± 0.045   0.339 ± 0.038   0.415 ± 0.040   0.416 ± 0.043   0.432 ± 0.027
+
+QWK, tuned thresholds
+                      street          aerial             avg            late            dual
+  swin_base    0.484 ± 0.044   0.403 ± 0.045   0.479 ± 0.034   0.473 ± 0.048   0.489 ± 0.047
+  vit_base     0.463 ± 0.048   0.411 ± 0.047   0.475 ± 0.041   0.456 ± 0.060   0.451 ± 0.048
+  deit_base    0.478 ± 0.047   0.411 ± 0.040   0.471 ± 0.039   0.469 ± 0.046   0.483 ± 0.047
+  vgg16        0.485 ± 0.042   0.412 ± 0.042   0.473 ± 0.039   0.477 ± 0.047   0.473 ± 0.046
+  googlenet    0.473 ± 0.046   0.395 ± 0.039   0.466 ± 0.043   0.463 ± 0.028   0.472 ± 0.034
+  alexnet      0.459 ± 0.042   0.386 ± 0.037   0.454 ± 0.045   0.436 ± 0.060   0.456 ± 0.041
+
+MAE, 0.5 rule
+                      street          aerial             avg            late            dual
+  swin_base    0.820 ± 0.055   0.864 ± 0.028   0.808 ± 0.034   0.808 ± 0.041   0.802 ± 0.048
+  vit_base     0.828 ± 0.050   0.874 ± 0.039   0.825 ± 0.051   0.816 ± 0.034   0.830 ± 0.046
+  deit_base    0.827 ± 0.047   0.867 ± 0.039   0.823 ± 0.042   0.814 ± 0.035   0.822 ± 0.042
+  vgg16        0.796 ± 0.037   0.859 ± 0.032   0.797 ± 0.038   0.798 ± 0.039   0.799 ± 0.034
+  googlenet    0.809 ± 0.035   0.859 ± 0.033   0.806 ± 0.035   0.824 ± 0.034   0.807 ± 0.032
+  alexnet      0.817 ± 0.039   0.876 ± 0.021   0.813 ± 0.035   0.835 ± 0.047   0.809 ± 0.022
+
+Within-one accuracy, 0.5 rule
+                      street          aerial             avg            late            dual
+  swin_base    0.840 ± 0.023   0.819 ± 0.018   0.848 ± 0.019   0.851 ± 0.023   0.849 ± 0.022
+  vit_base     0.833 ± 0.023   0.814 ± 0.022   0.839 ± 0.023   0.841 ± 0.017   0.837 ± 0.023
+  deit_base    0.839 ± 0.021   0.819 ± 0.027   0.843 ± 0.021   0.844 ± 0.018   0.839 ± 0.020
+  vgg16        0.853 ± 0.017   0.820 ± 0.018   0.855 ± 0.018   0.850 ± 0.015   0.851 ± 0.013
+  googlenet    0.849 ± 0.014   0.822 ± 0.018   0.852 ± 0.014   0.842 ± 0.014   0.847 ± 0.014
+  alexnet      0.841 ± 0.019   0.812 ± 0.014   0.845 ± 0.016   0.834 ± 0.023   0.843 ± 0.013
+
+Spearman, continuous score
+                      street          aerial             avg            late            dual
+  swin_base    0.603 ± 0.054   0.491 ± 0.050   0.593 ± 0.049   0.596 ± 0.050   0.604 ± 0.053
+  vit_base     0.571 ± 0.057   0.484 ± 0.054   0.571 ± 0.054   0.573 ± 0.064   0.565 ± 0.054
+  deit_base    0.592 ± 0.059   0.489 ± 0.047   0.586 ± 0.048   0.583 ± 0.055   0.594 ± 0.059
+  vgg16        0.598 ± 0.056   0.476 ± 0.056   0.593 ± 0.051   0.594 ± 0.058   0.591 ± 0.055
+  googlenet    0.580 ± 0.053   0.470 ± 0.053   0.572 ± 0.050   0.570 ± 0.044   0.568 ± 0.053
+  alexnet      0.569 ± 0.051   0.452 ± 0.046   0.563 ± 0.049   0.548 ± 0.069   0.567 ± 0.055
+
+Cumulative BCE
+                      street          aerial             avg            late            dual
+  swin_base    0.441 ± 0.020   0.460 ± 0.013   0.436 ± 0.011   0.445 ± 0.017   0.439 ± 0.015
+  vit_base     0.448 ± 0.013   0.461 ± 0.014   0.442 ± 0.011   0.446 ± 0.013   0.444 ± 0.012
+  deit_base    0.446 ± 0.016   0.460 ± 0.016   0.441 ± 0.012   0.458 ± 0.026   0.442 ± 0.013
+  vgg16        0.434 ± 0.013   0.457 ± 0.012   0.434 ± 0.010   0.441 ± 0.018   0.434 ± 0.013
+  googlenet    0.436 ± 0.012   0.458 ± 0.012   0.437 ± 0.009   0.448 ± 0.013   0.438 ± 0.011
+  alexnet      0.443 ± 0.014   0.466 ± 0.013   0.441 ± 0.010   0.455 ± 0.021   0.440 ± 0.011
+
+2026-10-14 10:59:37  report written: results/report/README.md

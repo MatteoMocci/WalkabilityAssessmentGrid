@@ -153,7 +153,7 @@ def _class_probs(cum: np.ndarray) -> np.ndarray:
 def _metrics_from_confusion(cm: np.ndarray) -> Dict[str, float]:
     """
     Discrete metrics from a (possibly fractional) confusion matrix, rows = rating, cols = prediction:
-    accuracy, macro-F1, MAE, one-off, macro-averaged MAE (AMAE), maximum per-class MAE (MMAE)
+    accuracy, macro-F1, MAE (micro), one-off, macro-averaged MAE (key amae, MAE^M), maximum per-class MAE (MMAE)
     and quadratic weighted kappa (QWK).
     """
     k = cm.shape[0]
@@ -170,6 +170,7 @@ def _metrics_from_confusion(cm: np.ndarray) -> Dict[str, float]:
     recall = np.divide(tp, rows, out=np.full(k, np.nan), where=rows > 0)
     return {
         **{f"recall_{c + 1}": float(recall[c]) for c in range(k)},
+        "recall": float(recall[present].mean()),  # macro-averaged recall over present classes
         "accuracy": float(tp.sum() / total),
         "f1": float(f1.mean()),
         "mean_absolute_error": float((cm * dist).sum() / total),
@@ -178,6 +179,22 @@ def _metrics_from_confusion(cm: np.ndarray) -> Dict[str, float]:
         "mmae": float(mae_per_class.max()),
         "qwk": float(1.0 - (w * cm).sum() / (w * expected).sum()),
     }
+
+
+def classification_metrics(pred: np.ndarray, labels: np.ndarray, num_classes: int) -> Dict[str, float]:
+    """
+    Discrete metrics of predicted classes (1..K) against one hard label per point (1..K):
+    accuracy, macro-F1, MAE (micro), within-one, MAE^M (key amae), MMAE, QWK and per-class recall, plus the
+    accuracy of always predicting the most frequent label of these points (reference).
+    """
+    pred = np.asarray(pred, dtype=np.int64)
+    labels = np.asarray(labels, dtype=np.int64)
+    cm = np.zeros((num_classes, num_classes))
+    np.add.at(cm, (labels - 1, pred - 1), 1.0)
+    out = _metrics_from_confusion(cm)
+    out["majority_accuracy"] = float(np.bincount(labels - 1, minlength=num_classes).max() / len(labels))
+    out["n"] = int(len(labels))
+    return out
 
 
 def discrete_metrics_vs_raters(pred: np.ndarray, rater_lo: np.ndarray,

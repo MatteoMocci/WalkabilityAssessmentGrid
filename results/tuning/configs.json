@@ -1,0 +1,162 @@
+{
+  "baseline": {
+    "lr": "5e-5",
+    "weight_decay": "0.01",
+    "label_smoothing": "0",
+    "finetune": "full",
+    "schedule": "constant",
+    "aug_copies": "1",
+    "class_weights": "none",
+    "monitor": "loss"
+  },
+  "t01": {
+    "lr": "1e-5",
+    "weight_decay": "0.05",
+    "label_smoothing": "0.2",
+    "finetune": "full",
+    "schedule": "constant",
+    "aug_copies": "2",
+    "class_weights": "balanced",
+    "monitor": "f1"
+  },
+  "t02": {
+    "lr": "2e-5",
+    "weight_decay": "0.01",
+    "label_smoothing": "0.2",
+    "finetune": "full",
+    "schedule": "constant",
+    "aug_copies": "2",
+    "class_weights": "none",
+    "monitor": "f1"
+  },
+  "t03": {
+    "lr": "1e-5",
+    "weight_decay": "0.1",
+    "label_smoothing": "0.1",
+    "finetune": "lpft",
+    "schedule": "constant",
+    "aug_copies": "2",
+    "class_weights": "balanced",
+    "monitor": "f1"
+  },
+  "t04": {
+    "lr": "5e-5",
+    "weight_decay": "0.05",
+    "label_smoothing": "0.2",
+    "finetune": "full",
+    "schedule": "cosine",
+    "aug_copies": "1",
+    "class_weights": "balanced",
+    "monitor": "f1"
+  },
+  "t05": {
+    "lr": "1e-4",
+    "weight_decay": "0.01",
+    "label_smoothing": "0.2",
+    "finetune": "lpft",
+    "schedule": "constant",
+    "aug_copies": "2",
+    "class_weights": "balanced",
+    "monitor": "f1"
+  },
+  "t06": {
+    "lr": "1e-4",
+    "weight_decay": "0.01",
+    "label_smoothing": "0.1",
+    "finetune": "lpft",
+    "schedule": "constant",
+    "aug_copies": "2",
+    "class_weights": "balanced",
+    "monitor": "f1"
+  },
+  "t07": {
+    "lr": "5e-5",
+    "weight_decay": "0.05",
+    "label_smoothing": "0.2",
+    "finetune": "lpft",
+    "schedule": "constant",
+    "aug_copies": "1",
+    "class_weights": "none",
+    "monitor": "loss"
+  },
+  "t08": {
+    "lr": "1e-5",
+    "weight_decay": "0.1",
+    "label_smoothing": "0.2",
+    "finetune": "lpft",
+    "schedule": "constant",
+    "aug_copies": "1",
+    "class_weights": "balanced",
+    "monitor": "loss"
+  },
+  "t09": {
+    "lr": "1e-5",
+    "weight_decay": "0.1",
+    "label_smoothing": "0.2",
+    "finetune": "lpft",
+    "schedule": "constant",
+    "aug_copies": "2",
+    "class_weights": "balanced",
+    "monitor": "f1"
+  },
+  "t10": {
+    "lr": "1e-4",
+    "weight_decay": "0.05",
+    "label_smoothing": "0.1",
+    "finetune": "full",
+    "schedule": "cosine",
+    "aug_copies": "2",
+    "class_weights": "none",
+    "monitor": "loss"
+  },
+  "t11": {
+    "lr": "2e-5",
+    "weight_decay": "0.1",
+    "label_smoothing": "0.2",
+    "finetune": "lpft",
+    "schedule": "constant",
+    "aug_copies": "2",
+    "class_weights": "none",
+    "monitor": "f1"
+  },
+  "t12": {
+    "lr": "1e-4",
+    "weight_decay": "0.05",
+    "label_smoothing": "0.2",
+    "finetune": "lpft",
+    "schedule": "constant",
+    "aug_copies": "1",
+    "class_weights": "balanced",
+    "monitor": "f1"
+  },
+  "t13": {
+    "lr": "1e-4",
+    "weight_decay": "0.01",
+    "label_smoothing": "0.1",
+    "finetune": "lpft",
+    "schedule": "constant",
+    "aug_copies": "1",
+    "class_weights": "balanced",
+    "monitor": "f1"
+  },
+  "t14": {
+    "lr": "1e-5",
+    "weight_decay": "0.1",
+    "label_smoothing": "0.1",
+    "finetune": "lpft",
+    "schedule": "constant",
+    "aug_copies": "1",
+    "class_weights": "none",
+    "monitor": "f1"
+  },
+  "t15": {
+    "lr": "2e-5",
+    "weight_decay": "0.05",
+    "label_smoothing": "0",
+    "finetune": "full",
+    "schedule": "constant",
+    "aug_copies": "2",
+    "class_weights": "none",
+    "monitor": "loss"
+  }
+}

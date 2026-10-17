@@ -1,0 +1,35 @@
+2026-10-15 04:02:42  INFO   street_swin_base_cls3_t10  run=street_swin_base_cls3_t10 view=street device=cuda points=4410 with images=4410
+2026-10-15 04:02:42  INFO   street_swin_base_cls3_t10  [fold 0] train=3375 val=503 (fold 1) test=532
+2026-10-15 04:02:43  INFO   street_swin_base_cls3_t10  [fold 0] view=street backbone=swin_base weights=timm/swin_base_patch4_window7_224.ms_in22k_ft_in1k
+2026-10-15 04:02:44  INFO   street_swin_base_cls3_t10  [fold 0] phase=full trainable params=87,771,299 lr=7.89889e-08
+2026-10-15 04:04:05  INFO   street_swin_base_cls3_t10  [fold 0] full epoch 1/20 train_loss=0.9180 val_loss=0.8803 val_qwk=0.5992 val_f1=0.6353 lr=5.01e-05 * (81s)
+2026-10-15 04:05:12  INFO   street_swin_base_cls3_t10  [fold 0] full epoch 2/20 train_loss=0.8063 val_loss=0.9908 val_qwk=0.4530 val_f1=0.5362 lr=1.00e-04 (67s)
+2026-10-15 04:06:19  INFO   street_swin_base_cls3_t10  [fold 0] full epoch 3/20 train_loss=0.6284 val_loss=1.1607 val_qwk=0.5260 val_f1=0.5685 lr=9.92e-05 (67s)
+2026-10-15 04:07:26  INFO   street_swin_base_cls3_t10  [fold 0] full epoch 4/20 train_loss=0.4227 val_loss=1.1116 val_qwk=0.5274 val_f1=0.5805 lr=9.70e-05 (67s)
+2026-10-15 04:08:32  INFO   street_swin_base_cls3_t10  [fold 0] full epoch 5/20 train_loss=0.3481 val_loss=1.0635 val_qwk=0.5099 val_f1=0.5911 lr=9.33e-05 (67s)
+2026-10-15 04:09:40  INFO   street_swin_base_cls3_t10  [fold 0] full epoch 6/20 train_loss=0.3353 val_loss=1.1115 val_qwk=0.5289 val_f1=0.5760 lr=8.83e-05 (67s)
+2026-10-15 04:09:40  INFO   street_swin_base_cls3_t10  [fold 0] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.8803 val_qwk=0.5992
+2026-10-15 04:09:47  INFO   street_swin_base_cls3_t10  [fold 0] test accuracy=0.5827 f1=0.5596 qwk=0.4880 mean_absolute_error=0.4361 one_off_accuracy=0.9812 majority_accuracy=0.4868
+2026-10-15 04:09:47  INFO   street_swin_base_cls3_t10  [fold 3] train=3489 val=437 (fold 4) test=484
+2026-10-15 04:09:48  INFO   street_swin_base_cls3_t10  [fold 3] view=street backbone=swin_base weights=timm/swin_base_patch4_window7_224.ms_in22k_ft_in1k
+2026-10-15 04:09:48  INFO   street_swin_base_cls3_t10  [fold 3] phase=full trainable params=87,771,299 lr=7.63359e-08
+2026-10-15 04:11:02  INFO   street_swin_base_cls3_t10  [fold 3] full epoch 1/20 train_loss=0.9190 val_loss=0.8793 val_qwk=0.5825 val_f1=0.6335 lr=5.01e-05 * (74s)
+2026-10-15 04:12:11  INFO   street_swin_base_cls3_t10  [fold 3] full epoch 2/20 train_loss=0.7857 val_loss=0.9949 val_qwk=0.5492 val_f1=0.5923 lr=1.00e-04 (69s)
+2026-10-15 04:13:20  INFO   street_swin_base_cls3_t10  [fold 3] full epoch 3/20 train_loss=0.5998 val_loss=1.1200 val_qwk=0.5177 val_f1=0.5763 lr=9.92e-05 (69s)
+2026-10-15 04:14:28  INFO   street_swin_base_cls3_t10  [fold 3] full epoch 4/20 train_loss=0.4119 val_loss=1.1726 val_qwk=0.5618 val_f1=0.6030 lr=9.70e-05 (69s)
+2026-10-15 04:15:37  INFO   street_swin_base_cls3_t10  [fold 3] full epoch 5/20 train_loss=0.3545 val_loss=1.1832 val_qwk=0.4716 val_f1=0.5549 lr=9.33e-05 (69s)
+2026-10-15 04:16:46  INFO   street_swin_base_cls3_t10  [fold 3] full epoch 6/20 train_loss=0.3395 val_loss=1.0924 val_qwk=0.5175 val_f1=0.5682 lr=8.83e-05 (69s)
+2026-10-15 04:16:46  INFO   street_swin_base_cls3_t10  [fold 3] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.8793 val_qwk=0.5825
+2026-10-15 04:16:53  INFO   street_swin_base_cls3_t10  [fold 3] test accuracy=0.6157 f1=0.4994 qwk=0.4217 mean_absolute_error=0.3967 one_off_accuracy=0.9876 majority_accuracy=0.5310
+2026-10-15 04:16:53  INFO   street_swin_base_cls3_t10  [fold 6] train=3659 val=389 (fold 7) test=362
+2026-10-15 04:16:54  INFO   street_swin_base_cls3_t10  [fold 6] view=street backbone=swin_base weights=timm/swin_base_patch4_window7_224.ms_in22k_ft_in1k
+2026-10-15 04:16:54  INFO   street_swin_base_cls3_t10  [fold 6] phase=full trainable params=87,771,299 lr=7.27802e-08
+2026-10-15 04:18:10  INFO   street_swin_base_cls3_t10  [fold 6] full epoch 1/20 train_loss=0.8995 val_loss=0.9729 val_qwk=0.4255 val_f1=0.5319 lr=5.01e-05 * (76s)
+2026-10-15 04:19:22  INFO   street_swin_base_cls3_t10  [fold 6] full epoch 2/20 train_loss=0.7950 val_loss=1.0504 val_qwk=0.4154 val_f1=0.5001 lr=1.00e-04 (72s)
+2026-10-15 04:20:34  INFO   street_swin_base_cls3_t10  [fold 6] full epoch 3/20 train_loss=0.6482 val_loss=1.2188 val_qwk=0.4254 val_f1=0.5390 lr=9.92e-05 (72s)
+2026-10-15 04:21:46  INFO   street_swin_base_cls3_t10  [fold 6] full epoch 4/20 train_loss=0.4591 val_loss=1.2948 val_qwk=0.4300 val_f1=0.5118 lr=9.70e-05 (72s)
+2026-10-15 04:22:57  INFO   street_swin_base_cls3_t10  [fold 6] full epoch 5/20 train_loss=0.3664 val_loss=1.1819 val_qwk=0.3901 val_f1=0.5049 lr=9.33e-05 (72s)
+2026-10-15 04:24:09  INFO   street_swin_base_cls3_t10  [fold 6] full epoch 6/20 train_loss=0.3374 val_loss=1.2799 val_qwk=0.3801 val_f1=0.4905 lr=8.83e-05 (72s)
+2026-10-15 04:24:09  INFO   street_swin_base_cls3_t10  [fold 6] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.9729 val_qwk=0.4255
+2026-10-15 04:24:15  INFO   street_swin_base_cls3_t10  [fold 6] test accuracy=0.5470 f1=0.4751 qwk=0.3335 mean_absolute_error=0.4779 one_off_accuracy=0.9751 majority_accuracy=0.5276
+2026-10-15 04:24:15  INFO   street_swin_base_cls3_t10  [summary] 3 folds -> results/tuning/search/street_swin_base_cls3_t10/summary.csv

@@ -1,0 +1,37 @@
+2026-10-15 00:02:35  tuning start: 15 configurations + baseline, tuning folds [0, 3, 6], report folds [1, 2, 4, 5, 7, 8, 9], extra args: 
+2026-10-15 00:02:35  [t01 search] start
+2026-10-15 00:39:25  [t01 search] done in 36 min
+2026-10-15 00:39:25  [t02 search] start
+2026-10-15 01:01:01  [t02 search] done in 21 min
+2026-10-15 01:01:01  [t03 search] start
+2026-10-15 01:37:18  [t03 search] done in 36 min
+2026-10-15 01:37:18  [t04 search] start
+2026-10-15 02:00:02  [t04 search] done in 22 min
+2026-10-15 02:00:02  [t05 search] start
+2026-10-15 02:27:25  [t05 search] done in 27 min
+2026-10-15 02:27:25  [t06 search] start
+2026-10-15 02:55:28  [t06 search] done in 28 min
+2026-10-15 02:55:28  [t07 search] start
+2026-10-15 03:14:44  [t07 search] done in 19 min
+2026-10-15 03:14:44  [t08 search] start
+2026-10-15 03:35:18  [t08 search] done in 20 min
+2026-10-15 03:35:18  [t09 search] start
+2026-10-15 04:02:40  [t09 search] done in 27 min
+2026-10-15 04:02:40  [t10 search] start
+2026-10-15 04:24:17  [t10 search] done in 21 min
+2026-10-15 04:24:17  [t11 search] start
+2026-10-15 04:53:00  [t11 search] done in 28 min
+2026-10-15 04:53:00  [t12 search] start
+2026-10-15 05:15:36  [t12 search] done in 22 min
+2026-10-15 05:15:36  [t13 search] start
+2026-10-15 05:40:28  [t13 search] done in 24 min
+2026-10-15 05:40:28  [t14 search] start
+2026-10-15 05:59:16  [t14 search] done in 18 min
+2026-10-15 05:59:16  [t15 search] start
+2026-10-15 06:20:51  [t15 search] done in 21 min
+2026-10-15 06:20:52  ranking written: results/tuning/ranking.md
+2026-10-15 06:20:52  [t15 final] start
+2026-10-15 07:11:00  [t15 final] done in 50 min
+2026-10-15 07:11:00  [t02 final] start
+2026-10-15 08:08:21  [t02 final] done in 57 min
+2026-10-15 08:08:21  tuning finished: results/tuning/ranking.md, results/tuning/comparison.md

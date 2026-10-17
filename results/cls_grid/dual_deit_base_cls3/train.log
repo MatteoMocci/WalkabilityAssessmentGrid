@@ -1,0 +1,112 @@
+2026-10-16 09:58:03  INFO   dual_deit_base_cls3  run=dual_deit_base_cls3 view=dual device=cuda points=4410 with images=4410
+2026-10-16 09:58:03  INFO   dual_deit_base_cls3  [fold 0] train=3375 val=503 (fold 1) test=532
+2026-10-16 09:58:05  INFO   dual_deit_base_cls3  [fold 0] view=dual backbone=deit_base weights=timm/deit_base_patch16_224.fb_in1k
+2026-10-16 09:58:06  INFO   dual_deit_base_cls3  [fold 0] phase=full trainable params=173,923,795 lr=2e-05
+2026-10-16 09:59:27  INFO   dual_deit_base_cls3  [fold 0] full epoch 1/20 train_loss=0.8447 val_loss=0.7983 val_qwk=0.5978 val_f1=0.6405 lr=2.00e-05 * (81s)
+2026-10-16 10:00:40  INFO   dual_deit_base_cls3  [fold 0] full epoch 2/20 train_loss=0.6217 val_loss=0.8963 val_qwk=0.5972 val_f1=0.6448 lr=2.00e-05 (73s)
+2026-10-16 10:01:53  INFO   dual_deit_base_cls3  [fold 0] full epoch 3/20 train_loss=0.2941 val_loss=1.2351 val_qwk=0.5510 val_f1=0.5995 lr=2.00e-05 (73s)
+2026-10-16 10:03:06  INFO   dual_deit_base_cls3  [fold 0] full epoch 4/20 train_loss=0.1461 val_loss=1.5233 val_qwk=0.5691 val_f1=0.6193 lr=2.00e-05 (73s)
+2026-10-16 10:04:19  INFO   dual_deit_base_cls3  [fold 0] full epoch 5/20 train_loss=0.0977 val_loss=1.6338 val_qwk=0.5623 val_f1=0.6244 lr=2.00e-05 (73s)
+2026-10-16 10:05:32  INFO   dual_deit_base_cls3  [fold 0] full epoch 6/20 train_loss=0.0701 val_loss=1.7617 val_qwk=0.5440 val_f1=0.5912 lr=2.00e-05 (73s)
+2026-10-16 10:05:32  INFO   dual_deit_base_cls3  [fold 0] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.7983 val_qwk=0.5978
+2026-10-16 10:05:41  INFO   dual_deit_base_cls3  [fold 0] test accuracy=0.5789 f1=0.5515 qwk=0.4769 mean_absolute_error=0.4323 one_off_accuracy=0.9887 majority_accuracy=0.4868
+2026-10-16 10:05:41  INFO   dual_deit_base_cls3  [fold 1] train=3443 val=464 (fold 2) test=503
+2026-10-16 10:05:42  INFO   dual_deit_base_cls3  [fold 1] view=dual backbone=deit_base weights=timm/deit_base_patch16_224.fb_in1k
+2026-10-16 10:05:42  INFO   dual_deit_base_cls3  [fold 1] phase=full trainable params=173,923,795 lr=2e-05
+2026-10-16 10:06:57  INFO   dual_deit_base_cls3  [fold 1] full epoch 1/20 train_loss=0.8374 val_loss=0.8106 val_qwk=0.4745 val_f1=0.5633 lr=2.00e-05 * (75s)
+2026-10-16 10:08:11  INFO   dual_deit_base_cls3  [fold 1] full epoch 2/20 train_loss=0.6160 val_loss=0.9527 val_qwk=0.4690 val_f1=0.5494 lr=2.00e-05 (74s)
+2026-10-16 10:09:25  INFO   dual_deit_base_cls3  [fold 1] full epoch 3/20 train_loss=0.2918 val_loss=1.2742 val_qwk=0.4585 val_f1=0.5575 lr=2.00e-05 (74s)
+2026-10-16 10:10:39  INFO   dual_deit_base_cls3  [fold 1] full epoch 4/20 train_loss=0.1484 val_loss=1.6168 val_qwk=0.3987 val_f1=0.5058 lr=2.00e-05 (74s)
+2026-10-16 10:11:54  INFO   dual_deit_base_cls3  [fold 1] full epoch 5/20 train_loss=0.0982 val_loss=2.0352 val_qwk=0.3817 val_f1=0.4799 lr=2.00e-05 (74s)
+2026-10-16 10:13:08  INFO   dual_deit_base_cls3  [fold 1] full epoch 6/20 train_loss=0.0711 val_loss=1.7513 val_qwk=0.4258 val_f1=0.5292 lr=2.00e-05 (74s)
+2026-10-16 10:13:08  INFO   dual_deit_base_cls3  [fold 1] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.8106 val_qwk=0.4745
+2026-10-16 10:13:16  INFO   dual_deit_base_cls3  [fold 1] test accuracy=0.6342 f1=0.6331 qwk=0.5976 mean_absolute_error=0.3817 one_off_accuracy=0.9841 majority_accuracy=0.4672
+2026-10-16 10:13:16  INFO   dual_deit_base_cls3  [fold 2] train=3462 val=484 (fold 3) test=464
+2026-10-16 10:13:17  INFO   dual_deit_base_cls3  [fold 2] view=dual backbone=deit_base weights=timm/deit_base_patch16_224.fb_in1k
+2026-10-16 10:13:17  INFO   dual_deit_base_cls3  [fold 2] phase=full trainable params=173,923,795 lr=2e-05
+2026-10-16 10:14:35  INFO   dual_deit_base_cls3  [fold 2] full epoch 1/20 train_loss=0.8355 val_loss=0.8863 val_qwk=0.4839 val_f1=0.5679 lr=2.00e-05 * (78s)
+2026-10-16 10:15:50  INFO   dual_deit_base_cls3  [fold 2] full epoch 2/20 train_loss=0.6140 val_loss=1.0637 val_qwk=0.4047 val_f1=0.5296 lr=2.00e-05 (75s)
+2026-10-16 10:17:05  INFO   dual_deit_base_cls3  [fold 2] full epoch 3/20 train_loss=0.3121 val_loss=1.4161 val_qwk=0.3634 val_f1=0.4899 lr=2.00e-05 (75s)
+2026-10-16 10:18:20  INFO   dual_deit_base_cls3  [fold 2] full epoch 4/20 train_loss=0.1507 val_loss=2.1127 val_qwk=0.3683 val_f1=0.4650 lr=2.00e-05 (75s)
+2026-10-16 10:19:35  INFO   dual_deit_base_cls3  [fold 2] full epoch 5/20 train_loss=0.1113 val_loss=2.2522 val_qwk=0.3665 val_f1=0.4924 lr=2.00e-05 (75s)
+2026-10-16 10:20:50  INFO   dual_deit_base_cls3  [fold 2] full epoch 6/20 train_loss=0.0793 val_loss=2.2392 val_qwk=0.4149 val_f1=0.5483 lr=2.00e-05 (75s)
+2026-10-16 10:20:50  INFO   dual_deit_base_cls3  [fold 2] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.8863 val_qwk=0.4839
+2026-10-16 10:20:57  INFO   dual_deit_base_cls3  [fold 2] test accuracy=0.6164 f1=0.6085 qwk=0.5330 mean_absolute_error=0.4052 one_off_accuracy=0.9784 majority_accuracy=0.5431
+2026-10-16 10:20:58  INFO   dual_deit_base_cls3  [fold 3] train=3489 val=437 (fold 4) test=484
+2026-10-16 10:20:59  INFO   dual_deit_base_cls3  [fold 3] view=dual backbone=deit_base weights=timm/deit_base_patch16_224.fb_in1k
+2026-10-16 10:20:59  INFO   dual_deit_base_cls3  [fold 3] phase=full trainable params=173,923,795 lr=2e-05
+2026-10-16 10:22:15  INFO   dual_deit_base_cls3  [fold 3] full epoch 1/20 train_loss=0.8313 val_loss=0.7988 val_qwk=0.5442 val_f1=0.6034 lr=2.00e-05 * (76s)
+2026-10-16 10:23:30  INFO   dual_deit_base_cls3  [fold 3] full epoch 2/20 train_loss=0.5997 val_loss=0.9308 val_qwk=0.5754 val_f1=0.6185 lr=2.00e-05 (75s)
+2026-10-16 10:24:45  INFO   dual_deit_base_cls3  [fold 3] full epoch 3/20 train_loss=0.2905 val_loss=1.3236 val_qwk=0.5141 val_f1=0.5718 lr=2.00e-05 (75s)
+2026-10-16 10:26:00  INFO   dual_deit_base_cls3  [fold 3] full epoch 4/20 train_loss=0.1433 val_loss=1.6820 val_qwk=0.5031 val_f1=0.5644 lr=2.00e-05 (75s)
+2026-10-16 10:27:15  INFO   dual_deit_base_cls3  [fold 3] full epoch 5/20 train_loss=0.0996 val_loss=1.8896 val_qwk=0.5104 val_f1=0.5747 lr=2.00e-05 (75s)
+2026-10-16 10:28:30  INFO   dual_deit_base_cls3  [fold 3] full epoch 6/20 train_loss=0.0738 val_loss=1.8644 val_qwk=0.5255 val_f1=0.5928 lr=2.00e-05 (75s)
+2026-10-16 10:28:30  INFO   dual_deit_base_cls3  [fold 3] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.7988 val_qwk=0.5442
+2026-10-16 10:28:37  INFO   dual_deit_base_cls3  [fold 3] test accuracy=0.6178 f1=0.5341 qwk=0.4353 mean_absolute_error=0.3946 one_off_accuracy=0.9876 majority_accuracy=0.5310
+2026-10-16 10:28:37  INFO   dual_deit_base_cls3  [fold 4] train=3545 val=428 (fold 5) test=437
+2026-10-16 10:28:38  INFO   dual_deit_base_cls3  [fold 4] view=dual backbone=deit_base weights=timm/deit_base_patch16_224.fb_in1k
+2026-10-16 10:28:38  INFO   dual_deit_base_cls3  [fold 4] phase=full trainable params=173,923,795 lr=2e-05
+2026-10-16 10:29:56  INFO   dual_deit_base_cls3  [fold 4] full epoch 1/20 train_loss=0.8409 val_loss=0.8183 val_qwk=0.5551 val_f1=0.5870 lr=2.00e-05 * (77s)
+2026-10-16 10:31:12  INFO   dual_deit_base_cls3  [fold 4] full epoch 2/20 train_loss=0.6235 val_loss=0.9440 val_qwk=0.5298 val_f1=0.5775 lr=2.00e-05 (76s)
+2026-10-16 10:32:28  INFO   dual_deit_base_cls3  [fold 4] full epoch 3/20 train_loss=0.2791 val_loss=1.4143 val_qwk=0.5011 val_f1=0.5460 lr=2.00e-05 (76s)
+2026-10-16 10:33:44  INFO   dual_deit_base_cls3  [fold 4] full epoch 4/20 train_loss=0.1412 val_loss=1.6500 val_qwk=0.4978 val_f1=0.5539 lr=2.00e-05 (76s)
+2026-10-16 10:35:00  INFO   dual_deit_base_cls3  [fold 4] full epoch 5/20 train_loss=0.0925 val_loss=1.9124 val_qwk=0.4879 val_f1=0.5223 lr=2.00e-05 (76s)
+2026-10-16 10:36:16  INFO   dual_deit_base_cls3  [fold 4] full epoch 6/20 train_loss=0.0657 val_loss=2.2594 val_qwk=0.4534 val_f1=0.5311 lr=2.00e-05 (76s)
+2026-10-16 10:36:16  INFO   dual_deit_base_cls3  [fold 4] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.8183 val_qwk=0.5551
+2026-10-16 10:36:23  INFO   dual_deit_base_cls3  [fold 4] test accuracy=0.6430 f1=0.6322 qwk=0.5858 mean_absolute_error=0.3684 one_off_accuracy=0.9886 majority_accuracy=0.5011
+2026-10-16 10:36:24  INFO   dual_deit_base_cls3  [fold 5] train=3620 val=362 (fold 6) test=428
+2026-10-16 10:36:25  INFO   dual_deit_base_cls3  [fold 5] view=dual backbone=deit_base weights=timm/deit_base_patch16_224.fb_in1k
+2026-10-16 10:36:25  INFO   dual_deit_base_cls3  [fold 5] phase=full trainable params=173,923,795 lr=2e-05
+2026-10-16 10:37:43  INFO   dual_deit_base_cls3  [fold 5] full epoch 1/20 train_loss=0.8293 val_loss=0.9248 val_qwk=0.2935 val_f1=0.4187 lr=2.00e-05 * (78s)
+2026-10-16 10:39:01  INFO   dual_deit_base_cls3  [fold 5] full epoch 2/20 train_loss=0.5924 val_loss=1.0924 val_qwk=0.3734 val_f1=0.5012 lr=2.00e-05 (78s)
+2026-10-16 10:40:18  INFO   dual_deit_base_cls3  [fold 5] full epoch 3/20 train_loss=0.2797 val_loss=1.5326 val_qwk=0.3200 val_f1=0.4701 lr=2.00e-05 (77s)
+2026-10-16 10:41:35  INFO   dual_deit_base_cls3  [fold 5] full epoch 4/20 train_loss=0.1451 val_loss=1.7514 val_qwk=0.3182 val_f1=0.4670 lr=2.00e-05 (77s)
+2026-10-16 10:42:52  INFO   dual_deit_base_cls3  [fold 5] full epoch 5/20 train_loss=0.0986 val_loss=2.3385 val_qwk=0.2488 val_f1=0.4286 lr=2.00e-05 (77s)
+2026-10-16 10:44:10  INFO   dual_deit_base_cls3  [fold 5] full epoch 6/20 train_loss=0.0803 val_loss=2.6857 val_qwk=0.2881 val_f1=0.4520 lr=2.00e-05 (77s)
+2026-10-16 10:44:10  INFO   dual_deit_base_cls3  [fold 5] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.9248 val_qwk=0.2935
+2026-10-16 10:44:16  INFO   dual_deit_base_cls3  [fold 5] test accuracy=0.5888 f1=0.5532 qwk=0.4926 mean_absolute_error=0.4136 one_off_accuracy=0.9977 majority_accuracy=0.5164
+2026-10-16 10:44:16  INFO   dual_deit_base_cls3  [fold 6] train=3659 val=389 (fold 7) test=362
+2026-10-16 10:44:18  INFO   dual_deit_base_cls3  [fold 6] view=dual backbone=deit_base weights=timm/deit_base_patch16_224.fb_in1k
+2026-10-16 10:44:18  INFO   dual_deit_base_cls3  [fold 6] phase=full trainable params=173,923,795 lr=2e-05
+2026-10-16 10:45:39  INFO   dual_deit_base_cls3  [fold 6] full epoch 1/20 train_loss=0.8218 val_loss=0.8925 val_qwk=0.4901 val_f1=0.5597 lr=2.00e-05 * (81s)
+2026-10-16 10:46:57  INFO   dual_deit_base_cls3  [fold 6] full epoch 2/20 train_loss=0.6000 val_loss=1.0847 val_qwk=0.4831 val_f1=0.5549 lr=2.00e-05 (78s)
+2026-10-16 10:48:15  INFO   dual_deit_base_cls3  [fold 6] full epoch 3/20 train_loss=0.2887 val_loss=1.7395 val_qwk=0.3871 val_f1=0.4912 lr=2.00e-05 (78s)
+2026-10-16 10:49:33  INFO   dual_deit_base_cls3  [fold 6] full epoch 4/20 train_loss=0.1455 val_loss=1.7561 val_qwk=0.4444 val_f1=0.5318 lr=2.00e-05 (78s)
+2026-10-16 10:50:51  INFO   dual_deit_base_cls3  [fold 6] full epoch 5/20 train_loss=0.1022 val_loss=1.9903 val_qwk=0.4038 val_f1=0.4996 lr=2.00e-05 (78s)
+2026-10-16 10:52:09  INFO   dual_deit_base_cls3  [fold 6] full epoch 6/20 train_loss=0.0715 val_loss=2.1849 val_qwk=0.4679 val_f1=0.5576 lr=2.00e-05 (78s)
+2026-10-16 10:52:09  INFO   dual_deit_base_cls3  [fold 6] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.8925 val_qwk=0.4901
+2026-10-16 10:52:15  INFO   dual_deit_base_cls3  [fold 6] test accuracy=0.5829 f1=0.4673 qwk=0.3351 mean_absolute_error=0.4309 one_off_accuracy=0.9862 majority_accuracy=0.5276
+2026-10-16 10:52:15  INFO   dual_deit_base_cls3  [fold 7] train=3635 val=386 (fold 8) test=389
+2026-10-16 10:52:17  INFO   dual_deit_base_cls3  [fold 7] view=dual backbone=deit_base weights=timm/deit_base_patch16_224.fb_in1k
+2026-10-16 10:52:17  INFO   dual_deit_base_cls3  [fold 7] phase=full trainable params=173,923,795 lr=2e-05
+2026-10-16 10:53:36  INFO   dual_deit_base_cls3  [fold 7] full epoch 1/20 train_loss=0.8328 val_loss=0.8865 val_qwk=0.4906 val_f1=0.5682 lr=2.00e-05 * (79s)
+2026-10-16 10:54:54  INFO   dual_deit_base_cls3  [fold 7] full epoch 2/20 train_loss=0.6140 val_loss=1.0241 val_qwk=0.4178 val_f1=0.5182 lr=2.00e-05 (78s)
+2026-10-16 10:56:12  INFO   dual_deit_base_cls3  [fold 7] full epoch 3/20 train_loss=0.2890 val_loss=1.3979 val_qwk=0.4753 val_f1=0.5609 lr=2.00e-05 (78s)
+2026-10-16 10:57:29  INFO   dual_deit_base_cls3  [fold 7] full epoch 4/20 train_loss=0.1426 val_loss=1.6941 val_qwk=0.4587 val_f1=0.5477 lr=2.00e-05 (78s)
+2026-10-16 10:58:47  INFO   dual_deit_base_cls3  [fold 7] full epoch 5/20 train_loss=0.0929 val_loss=1.7878 val_qwk=0.4740 val_f1=0.5532 lr=2.00e-05 (77s)
+2026-10-16 11:00:04  INFO   dual_deit_base_cls3  [fold 7] full epoch 6/20 train_loss=0.0656 val_loss=2.1524 val_qwk=0.3872 val_f1=0.4909 lr=2.00e-05 (78s)
+2026-10-16 11:00:04  INFO   dual_deit_base_cls3  [fold 7] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.8865 val_qwk=0.4906
+2026-10-16 11:00:11  INFO   dual_deit_base_cls3  [fold 7] test accuracy=0.5321 f1=0.5070 qwk=0.4197 mean_absolute_error=0.4884 one_off_accuracy=0.9794 majority_accuracy=0.5141
+2026-10-16 11:00:11  INFO   dual_deit_base_cls3  [fold 8] train=3599 val=425 (fold 9) test=386
+2026-10-16 11:00:12  INFO   dual_deit_base_cls3  [fold 8] view=dual backbone=deit_base weights=timm/deit_base_patch16_224.fb_in1k
+2026-10-16 11:00:12  INFO   dual_deit_base_cls3  [fold 8] phase=full trainable params=173,923,795 lr=2e-05
+2026-10-16 11:01:31  INFO   dual_deit_base_cls3  [fold 8] full epoch 1/20 train_loss=0.8214 val_loss=0.9508 val_qwk=0.4937 val_f1=0.5322 lr=2.00e-05 * (79s)
+2026-10-16 11:02:48  INFO   dual_deit_base_cls3  [fold 8] full epoch 2/20 train_loss=0.6043 val_loss=1.2249 val_qwk=0.3607 val_f1=0.4596 lr=2.00e-05 (77s)
+2026-10-16 11:04:06  INFO   dual_deit_base_cls3  [fold 8] full epoch 3/20 train_loss=0.2938 val_loss=1.7762 val_qwk=0.2981 val_f1=0.4388 lr=2.00e-05 (78s)
+2026-10-16 11:05:23  INFO   dual_deit_base_cls3  [fold 8] full epoch 4/20 train_loss=0.1468 val_loss=2.0575 val_qwk=0.3528 val_f1=0.4833 lr=2.00e-05 (77s)
+2026-10-16 11:06:40  INFO   dual_deit_base_cls3  [fold 8] full epoch 5/20 train_loss=0.1020 val_loss=2.3688 val_qwk=0.3347 val_f1=0.4671 lr=2.00e-05 (77s)
+2026-10-16 11:07:57  INFO   dual_deit_base_cls3  [fold 8] full epoch 6/20 train_loss=0.0727 val_loss=2.4311 val_qwk=0.3075 val_f1=0.4439 lr=2.00e-05 (77s)
+2026-10-16 11:07:57  INFO   dual_deit_base_cls3  [fold 8] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.9508 val_qwk=0.4937
+2026-10-16 11:08:04  INFO   dual_deit_base_cls3  [fold 8] test accuracy=0.5544 f1=0.5465 qwk=0.4851 mean_absolute_error=0.4715 one_off_accuracy=0.9741 majority_accuracy=0.5337
+2026-10-16 11:08:04  INFO   dual_deit_base_cls3  [fold 9] train=3453 val=532 (fold 0) test=425
+2026-10-16 11:08:05  INFO   dual_deit_base_cls3  [fold 9] view=dual backbone=deit_base weights=timm/deit_base_patch16_224.fb_in1k
+2026-10-16 11:08:05  INFO   dual_deit_base_cls3  [fold 9] phase=full trainable params=173,923,795 lr=2e-05
+2026-10-16 11:09:22  INFO   dual_deit_base_cls3  [fold 9] full epoch 1/20 train_loss=0.8289 val_loss=0.8547 val_qwk=0.5523 val_f1=0.5774 lr=2.00e-05 * (76s)
+2026-10-16 11:10:37  INFO   dual_deit_base_cls3  [fold 9] full epoch 2/20 train_loss=0.6071 val_loss=1.0739 val_qwk=0.4238 val_f1=0.5094 lr=2.00e-05 (75s)
+2026-10-16 11:11:52  INFO   dual_deit_base_cls3  [fold 9] full epoch 3/20 train_loss=0.2920 val_loss=1.6411 val_qwk=0.4391 val_f1=0.5113 lr=2.00e-05 (75s)
+2026-10-16 11:13:07  INFO   dual_deit_base_cls3  [fold 9] full epoch 4/20 train_loss=0.1530 val_loss=1.7349 val_qwk=0.4279 val_f1=0.5111 lr=2.00e-05 (75s)
+2026-10-16 11:14:22  INFO   dual_deit_base_cls3  [fold 9] full epoch 5/20 train_loss=0.1007 val_loss=1.9406 val_qwk=0.4817 val_f1=0.5408 lr=2.00e-05 (75s)
+2026-10-16 11:15:37  INFO   dual_deit_base_cls3  [fold 9] full epoch 6/20 train_loss=0.0828 val_loss=2.0743 val_qwk=0.4647 val_f1=0.5263 lr=2.00e-05 (75s)
+2026-10-16 11:15:37  INFO   dual_deit_base_cls3  [fold 9] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.8547 val_qwk=0.5523
+2026-10-16 11:15:45  INFO   dual_deit_base_cls3  [fold 9] test accuracy=0.5576 f1=0.5376 qwk=0.4456 mean_absolute_error=0.4753 one_off_accuracy=0.9671 majority_accuracy=0.5012
+2026-10-16 11:15:45  INFO   dual_deit_base_cls3  [summary] 10 folds -> results/cls_grid/dual_deit_base_cls3/summary.csv

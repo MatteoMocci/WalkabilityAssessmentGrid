@@ -1,0 +1,120 @@
+2026-10-16 02:01:24  INFO   aerial_alexnet_cls3  run=aerial_alexnet_cls3 view=aerial device=cuda points=4410 with images=4410
+2026-10-16 02:01:24  INFO   aerial_alexnet_cls3  [fold 0] train=3375 val=503 (fold 1) test=532
+2026-10-16 02:01:24  INFO   aerial_alexnet_cls3  [fold 0] view=aerial backbone=alexnet weights=torchvision IMAGENET1K
+2026-10-16 02:01:24  INFO   aerial_alexnet_cls3  [fold 0] phase=full trainable params=61,113,131 lr=0.001
+2026-10-16 02:01:32  INFO   aerial_alexnet_cls3  [fold 0] full epoch 1/20 train_loss=0.9387 val_loss=0.9368 val_qwk=0.3525 val_f1=0.4274 lr=1.00e-03 * (8s)
+2026-10-16 02:01:40  INFO   aerial_alexnet_cls3  [fold 0] full epoch 2/20 train_loss=0.8716 val_loss=0.9596 val_qwk=0.3675 val_f1=0.4685 lr=1.00e-03 (7s)
+2026-10-16 02:01:47  INFO   aerial_alexnet_cls3  [fold 0] full epoch 3/20 train_loss=0.8224 val_loss=0.9616 val_qwk=0.2830 val_f1=0.4283 lr=1.00e-03 (7s)
+2026-10-16 02:01:54  INFO   aerial_alexnet_cls3  [fold 0] full epoch 4/20 train_loss=0.7572 val_loss=1.0683 val_qwk=0.3425 val_f1=0.4404 lr=1.00e-03 (7s)
+2026-10-16 02:02:01  INFO   aerial_alexnet_cls3  [fold 0] full epoch 5/20 train_loss=0.6943 val_loss=1.1444 val_qwk=0.3156 val_f1=0.4473 lr=1.00e-03 (7s)
+2026-10-16 02:02:09  INFO   aerial_alexnet_cls3  [fold 0] full epoch 6/20 train_loss=0.6137 val_loss=1.0753 val_qwk=0.3905 val_f1=0.4967 lr=1.00e-03 (7s)
+2026-10-16 02:02:09  INFO   aerial_alexnet_cls3  [fold 0] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.9368 val_qwk=0.3525
+2026-10-16 02:02:10  INFO   aerial_alexnet_cls3  [fold 0] test accuracy=0.5150 f1=0.3853 qwk=0.2785 mean_absolute_error=0.4962 one_off_accuracy=0.9887 majority_accuracy=0.4868
+2026-10-16 02:02:10  INFO   aerial_alexnet_cls3  [fold 1] train=3443 val=464 (fold 2) test=503
+2026-10-16 02:02:10  INFO   aerial_alexnet_cls3  [fold 1] view=aerial backbone=alexnet weights=torchvision IMAGENET1K
+2026-10-16 02:02:10  INFO   aerial_alexnet_cls3  [fold 1] phase=full trainable params=61,113,131 lr=0.001
+2026-10-16 02:02:18  INFO   aerial_alexnet_cls3  [fold 1] full epoch 1/20 train_loss=0.9433 val_loss=0.9018 val_qwk=0.3541 val_f1=0.4736 lr=1.00e-03 * (8s)
+2026-10-16 02:02:26  INFO   aerial_alexnet_cls3  [fold 1] full epoch 2/20 train_loss=0.8786 val_loss=0.9392 val_qwk=0.3502 val_f1=0.4844 lr=1.00e-03 (8s)
+2026-10-16 02:02:33  INFO   aerial_alexnet_cls3  [fold 1] full epoch 3/20 train_loss=0.8251 val_loss=0.9510 val_qwk=0.3626 val_f1=0.5045 lr=1.00e-03 (7s)
+2026-10-16 02:02:41  INFO   aerial_alexnet_cls3  [fold 1] full epoch 4/20 train_loss=0.7665 val_loss=0.9703 val_qwk=0.3343 val_f1=0.4625 lr=1.00e-03 (7s)
+2026-10-16 02:02:48  INFO   aerial_alexnet_cls3  [fold 1] full epoch 5/20 train_loss=0.6935 val_loss=1.0881 val_qwk=0.3357 val_f1=0.4580 lr=1.00e-03 (7s)
+2026-10-16 02:02:56  INFO   aerial_alexnet_cls3  [fold 1] full epoch 6/20 train_loss=0.6103 val_loss=1.1251 val_qwk=0.3220 val_f1=0.4750 lr=1.00e-03 (7s)
+2026-10-16 02:02:56  INFO   aerial_alexnet_cls3  [fold 1] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.9018 val_qwk=0.3541
+2026-10-16 02:02:57  INFO   aerial_alexnet_cls3  [fold 1] test accuracy=0.5109 f1=0.4371 qwk=0.3421 mean_absolute_error=0.5010 one_off_accuracy=0.9881 majority_accuracy=0.4672
+2026-10-16 02:02:57  INFO   aerial_alexnet_cls3  [fold 2] train=3462 val=484 (fold 3) test=464
+2026-10-16 02:02:57  INFO   aerial_alexnet_cls3  [fold 2] view=aerial backbone=alexnet weights=torchvision IMAGENET1K
+2026-10-16 02:02:57  INFO   aerial_alexnet_cls3  [fold 2] phase=full trainable params=61,113,131 lr=0.001
+2026-10-16 02:03:05  INFO   aerial_alexnet_cls3  [fold 2] full epoch 1/20 train_loss=0.9434 val_loss=0.9556 val_qwk=0.3596 val_f1=0.5083 lr=1.00e-03 * (8s)
+2026-10-16 02:03:13  INFO   aerial_alexnet_cls3  [fold 2] full epoch 2/20 train_loss=0.8795 val_loss=0.9194 val_qwk=0.4197 val_f1=0.4826 lr=1.00e-03 * (8s)
+2026-10-16 02:03:20  INFO   aerial_alexnet_cls3  [fold 2] full epoch 3/20 train_loss=0.8249 val_loss=0.9353 val_qwk=0.3429 val_f1=0.4791 lr=1.00e-03 (7s)
+2026-10-16 02:03:28  INFO   aerial_alexnet_cls3  [fold 2] full epoch 4/20 train_loss=0.7725 val_loss=0.9395 val_qwk=0.3398 val_f1=0.4989 lr=1.00e-03 (8s)
+2026-10-16 02:03:35  INFO   aerial_alexnet_cls3  [fold 2] full epoch 5/20 train_loss=0.6985 val_loss=0.9607 val_qwk=0.3745 val_f1=0.4873 lr=1.00e-03 (7s)
+2026-10-16 02:03:43  INFO   aerial_alexnet_cls3  [fold 2] full epoch 6/20 train_loss=0.6324 val_loss=1.0573 val_qwk=0.2992 val_f1=0.4797 lr=1.00e-03 (7s)
+2026-10-16 02:03:50  INFO   aerial_alexnet_cls3  [fold 2] full epoch 7/20 train_loss=0.5614 val_loss=1.1267 val_qwk=0.3530 val_f1=0.4934 lr=1.00e-03 (7s)
+2026-10-16 02:03:50  INFO   aerial_alexnet_cls3  [fold 2] full: early stop after 7 epochs, best so far epoch 2 (full) val_loss=0.9194 val_qwk=0.4197
+2026-10-16 02:03:51  INFO   aerial_alexnet_cls3  [fold 2] test accuracy=0.5711 f1=0.4769 qwk=0.3657 mean_absolute_error=0.4547 one_off_accuracy=0.9741 majority_accuracy=0.5431
+2026-10-16 02:03:52  INFO   aerial_alexnet_cls3  [fold 3] train=3489 val=437 (fold 4) test=484
+2026-10-16 02:03:52  INFO   aerial_alexnet_cls3  [fold 3] view=aerial backbone=alexnet weights=torchvision IMAGENET1K
+2026-10-16 02:03:52  INFO   aerial_alexnet_cls3  [fold 3] phase=full trainable params=61,113,131 lr=0.001
+2026-10-16 02:04:00  INFO   aerial_alexnet_cls3  [fold 3] full epoch 1/20 train_loss=0.9394 val_loss=0.9314 val_qwk=0.2702 val_f1=0.4153 lr=1.00e-03 * (8s)
+2026-10-16 02:04:08  INFO   aerial_alexnet_cls3  [fold 3] full epoch 2/20 train_loss=0.8703 val_loss=0.9177 val_qwk=0.4455 val_f1=0.5429 lr=1.00e-03 * (8s)
+2026-10-16 02:04:15  INFO   aerial_alexnet_cls3  [fold 3] full epoch 3/20 train_loss=0.8192 val_loss=0.9859 val_qwk=0.3393 val_f1=0.4791 lr=1.00e-03 (8s)
+2026-10-16 02:04:23  INFO   aerial_alexnet_cls3  [fold 3] full epoch 4/20 train_loss=0.7591 val_loss=0.9568 val_qwk=0.3797 val_f1=0.5066 lr=1.00e-03 (8s)
+2026-10-16 02:04:30  INFO   aerial_alexnet_cls3  [fold 3] full epoch 5/20 train_loss=0.6844 val_loss=1.0949 val_qwk=0.3533 val_f1=0.4820 lr=1.00e-03 (7s)
+2026-10-16 02:04:38  INFO   aerial_alexnet_cls3  [fold 3] full epoch 6/20 train_loss=0.6049 val_loss=1.1245 val_qwk=0.3874 val_f1=0.4861 lr=1.00e-03 (8s)
+2026-10-16 02:04:45  INFO   aerial_alexnet_cls3  [fold 3] full epoch 7/20 train_loss=0.5364 val_loss=1.3227 val_qwk=0.2994 val_f1=0.4548 lr=1.00e-03 (7s)
+2026-10-16 02:04:45  INFO   aerial_alexnet_cls3  [fold 3] full: early stop after 7 epochs, best so far epoch 2 (full) val_loss=0.9177 val_qwk=0.4455
+2026-10-16 02:04:46  INFO   aerial_alexnet_cls3  [fold 3] test accuracy=0.5372 f1=0.4711 qwk=0.3255 mean_absolute_error=0.4855 one_off_accuracy=0.9773 majority_accuracy=0.5310
+2026-10-16 02:04:46  INFO   aerial_alexnet_cls3  [fold 4] train=3545 val=428 (fold 5) test=437
+2026-10-16 02:04:47  INFO   aerial_alexnet_cls3  [fold 4] view=aerial backbone=alexnet weights=torchvision IMAGENET1K
+2026-10-16 02:04:47  INFO   aerial_alexnet_cls3  [fold 4] phase=full trainable params=61,113,131 lr=0.001
+2026-10-16 02:04:55  INFO   aerial_alexnet_cls3  [fold 4] full epoch 1/20 train_loss=0.9413 val_loss=0.9107 val_qwk=0.4238 val_f1=0.5149 lr=1.00e-03 * (9s)
+2026-10-16 02:05:03  INFO   aerial_alexnet_cls3  [fold 4] full epoch 2/20 train_loss=0.8718 val_loss=0.9224 val_qwk=0.4512 val_f1=0.4948 lr=1.00e-03 (8s)
+2026-10-16 02:05:11  INFO   aerial_alexnet_cls3  [fold 4] full epoch 3/20 train_loss=0.8250 val_loss=0.9306 val_qwk=0.3748 val_f1=0.4900 lr=1.00e-03 (8s)
+2026-10-16 02:05:19  INFO   aerial_alexnet_cls3  [fold 4] full epoch 4/20 train_loss=0.7630 val_loss=1.0264 val_qwk=0.3800 val_f1=0.4705 lr=1.00e-03 (8s)
+2026-10-16 02:05:26  INFO   aerial_alexnet_cls3  [fold 4] full epoch 5/20 train_loss=0.6950 val_loss=1.0591 val_qwk=0.4126 val_f1=0.4831 lr=1.00e-03 (8s)
+2026-10-16 02:05:34  INFO   aerial_alexnet_cls3  [fold 4] full epoch 6/20 train_loss=0.6151 val_loss=1.1210 val_qwk=0.3200 val_f1=0.4541 lr=1.00e-03 (8s)
+2026-10-16 02:05:34  INFO   aerial_alexnet_cls3  [fold 4] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.9107 val_qwk=0.4238
+2026-10-16 02:05:35  INFO   aerial_alexnet_cls3  [fold 4] test accuracy=0.5378 f1=0.4892 qwk=0.3586 mean_absolute_error=0.4874 one_off_accuracy=0.9748 majority_accuracy=0.5011
+2026-10-16 02:05:35  INFO   aerial_alexnet_cls3  [fold 5] train=3620 val=362 (fold 6) test=428
+2026-10-16 02:05:35  INFO   aerial_alexnet_cls3  [fold 5] view=aerial backbone=alexnet weights=torchvision IMAGENET1K
+2026-10-16 02:05:35  INFO   aerial_alexnet_cls3  [fold 5] phase=full trainable params=61,113,131 lr=0.001
+2026-10-16 02:05:44  INFO   aerial_alexnet_cls3  [fold 5] full epoch 1/20 train_loss=0.9356 val_loss=0.9749 val_qwk=0.2250 val_f1=0.3780 lr=1.00e-03 * (8s)
+2026-10-16 02:05:52  INFO   aerial_alexnet_cls3  [fold 5] full epoch 2/20 train_loss=0.8660 val_loss=0.9650 val_qwk=0.2936 val_f1=0.4504 lr=1.00e-03 * (8s)
+2026-10-16 02:05:59  INFO   aerial_alexnet_cls3  [fold 5] full epoch 3/20 train_loss=0.8078 val_loss=0.9834 val_qwk=0.2419 val_f1=0.4218 lr=1.00e-03 (8s)
+2026-10-16 02:06:07  INFO   aerial_alexnet_cls3  [fold 5] full epoch 4/20 train_loss=0.7479 val_loss=1.0289 val_qwk=0.2660 val_f1=0.4396 lr=1.00e-03 (8s)
+2026-10-16 02:06:15  INFO   aerial_alexnet_cls3  [fold 5] full epoch 5/20 train_loss=0.6697 val_loss=1.1001 val_qwk=0.2829 val_f1=0.4136 lr=1.00e-03 (8s)
+2026-10-16 02:06:23  INFO   aerial_alexnet_cls3  [fold 5] full epoch 6/20 train_loss=0.6003 val_loss=1.2162 val_qwk=0.2665 val_f1=0.4196 lr=1.00e-03 (8s)
+2026-10-16 02:06:31  INFO   aerial_alexnet_cls3  [fold 5] full epoch 7/20 train_loss=0.5234 val_loss=1.2429 val_qwk=0.2173 val_f1=0.4110 lr=1.00e-03 (8s)
+2026-10-16 02:06:31  INFO   aerial_alexnet_cls3  [fold 5] full: early stop after 7 epochs, best so far epoch 2 (full) val_loss=0.9650 val_qwk=0.2936
+2026-10-16 02:06:32  INFO   aerial_alexnet_cls3  [fold 5] test accuracy=0.5397 f1=0.4965 qwk=0.3901 mean_absolute_error=0.4766 one_off_accuracy=0.9836 majority_accuracy=0.5164
+2026-10-16 02:06:32  INFO   aerial_alexnet_cls3  [fold 6] train=3659 val=389 (fold 7) test=362
+2026-10-16 02:06:32  INFO   aerial_alexnet_cls3  [fold 6] view=aerial backbone=alexnet weights=torchvision IMAGENET1K
+2026-10-16 02:06:32  INFO   aerial_alexnet_cls3  [fold 6] phase=full trainable params=61,113,131 lr=0.001
+2026-10-16 02:06:41  INFO   aerial_alexnet_cls3  [fold 6] full epoch 1/20 train_loss=0.9323 val_loss=0.9902 val_qwk=0.3182 val_f1=0.4529 lr=1.00e-03 * (9s)
+2026-10-16 02:06:49  INFO   aerial_alexnet_cls3  [fold 6] full epoch 2/20 train_loss=0.8618 val_loss=0.9808 val_qwk=0.3183 val_f1=0.4060 lr=1.00e-03 * (8s)
+2026-10-16 02:06:57  INFO   aerial_alexnet_cls3  [fold 6] full epoch 3/20 train_loss=0.8168 val_loss=0.9923 val_qwk=0.3694 val_f1=0.4723 lr=1.00e-03 (8s)
+2026-10-16 02:07:05  INFO   aerial_alexnet_cls3  [fold 6] full epoch 4/20 train_loss=0.7528 val_loss=0.9731 val_qwk=0.3261 val_f1=0.4582 lr=1.00e-03 * (8s)
+2026-10-16 02:07:13  INFO   aerial_alexnet_cls3  [fold 6] full epoch 5/20 train_loss=0.6852 val_loss=1.0960 val_qwk=0.3773 val_f1=0.4815 lr=1.00e-03 (8s)
+2026-10-16 02:07:21  INFO   aerial_alexnet_cls3  [fold 6] full epoch 6/20 train_loss=0.6053 val_loss=1.1896 val_qwk=0.3433 val_f1=0.4674 lr=1.00e-03 (8s)
+2026-10-16 02:07:29  INFO   aerial_alexnet_cls3  [fold 6] full epoch 7/20 train_loss=0.5368 val_loss=1.3593 val_qwk=0.3010 val_f1=0.4132 lr=1.00e-03 (8s)
+2026-10-16 02:07:36  INFO   aerial_alexnet_cls3  [fold 6] full epoch 8/20 train_loss=0.4515 val_loss=1.3667 val_qwk=0.3942 val_f1=0.5197 lr=1.00e-03 (8s)
+2026-10-16 02:07:44  INFO   aerial_alexnet_cls3  [fold 6] full epoch 9/20 train_loss=0.4067 val_loss=1.4056 val_qwk=0.3204 val_f1=0.4653 lr=1.00e-03 (8s)
+2026-10-16 02:07:44  INFO   aerial_alexnet_cls3  [fold 6] full: early stop after 9 epochs, best so far epoch 4 (full) val_loss=0.9731 val_qwk=0.3261
+2026-10-16 02:07:45  INFO   aerial_alexnet_cls3  [fold 6] test accuracy=0.5387 f1=0.4014 qwk=0.1944 mean_absolute_error=0.4917 one_off_accuracy=0.9696 majority_accuracy=0.5276
+2026-10-16 02:07:46  INFO   aerial_alexnet_cls3  [fold 7] train=3635 val=386 (fold 8) test=389
+2026-10-16 02:07:46  INFO   aerial_alexnet_cls3  [fold 7] view=aerial backbone=alexnet weights=torchvision IMAGENET1K
+2026-10-16 02:07:46  INFO   aerial_alexnet_cls3  [fold 7] phase=full trainable params=61,113,131 lr=0.001
+2026-10-16 02:07:54  INFO   aerial_alexnet_cls3  [fold 7] full epoch 1/20 train_loss=0.9367 val_loss=0.9585 val_qwk=0.2524 val_f1=0.4104 lr=1.00e-03 * (9s)
+2026-10-16 02:08:02  INFO   aerial_alexnet_cls3  [fold 7] full epoch 2/20 train_loss=0.8654 val_loss=0.9236 val_qwk=0.3024 val_f1=0.4317 lr=1.00e-03 * (8s)
+2026-10-16 02:08:10  INFO   aerial_alexnet_cls3  [fold 7] full epoch 3/20 train_loss=0.8084 val_loss=0.9728 val_qwk=0.3191 val_f1=0.4551 lr=1.00e-03 (8s)
+2026-10-16 02:08:18  INFO   aerial_alexnet_cls3  [fold 7] full epoch 4/20 train_loss=0.7485 val_loss=1.0209 val_qwk=0.3301 val_f1=0.4711 lr=1.00e-03 (8s)
+2026-10-16 02:08:26  INFO   aerial_alexnet_cls3  [fold 7] full epoch 5/20 train_loss=0.6763 val_loss=1.1642 val_qwk=0.3590 val_f1=0.4981 lr=1.00e-03 (8s)
+2026-10-16 02:08:34  INFO   aerial_alexnet_cls3  [fold 7] full epoch 6/20 train_loss=0.6044 val_loss=1.1100 val_qwk=0.2980 val_f1=0.4443 lr=1.00e-03 (8s)
+2026-10-16 02:08:41  INFO   aerial_alexnet_cls3  [fold 7] full epoch 7/20 train_loss=0.5308 val_loss=1.1769 val_qwk=0.2557 val_f1=0.4361 lr=1.00e-03 (8s)
+2026-10-16 02:08:41  INFO   aerial_alexnet_cls3  [fold 7] full: early stop after 7 epochs, best so far epoch 2 (full) val_loss=0.9236 val_qwk=0.3024
+2026-10-16 02:08:43  INFO   aerial_alexnet_cls3  [fold 7] test accuracy=0.5604 f1=0.4148 qwk=0.3263 mean_absolute_error=0.4524 one_off_accuracy=0.9871 majority_accuracy=0.5141
+2026-10-16 02:08:43  INFO   aerial_alexnet_cls3  [fold 8] train=3599 val=425 (fold 9) test=386
+2026-10-16 02:08:43  INFO   aerial_alexnet_cls3  [fold 8] view=aerial backbone=alexnet weights=torchvision IMAGENET1K
+2026-10-16 02:08:43  INFO   aerial_alexnet_cls3  [fold 8] phase=full trainable params=61,113,131 lr=0.001
+2026-10-16 02:08:52  INFO   aerial_alexnet_cls3  [fold 8] full epoch 1/20 train_loss=0.9303 val_loss=1.0382 val_qwk=0.3071 val_f1=0.4367 lr=1.00e-03 * (9s)
+2026-10-16 02:08:59  INFO   aerial_alexnet_cls3  [fold 8] full epoch 2/20 train_loss=0.8598 val_loss=1.0045 val_qwk=0.3106 val_f1=0.4437 lr=1.00e-03 * (8s)
+2026-10-16 02:09:07  INFO   aerial_alexnet_cls3  [fold 8] full epoch 3/20 train_loss=0.8080 val_loss=1.0205 val_qwk=0.1898 val_f1=0.3798 lr=1.00e-03 (8s)
+2026-10-16 02:09:15  INFO   aerial_alexnet_cls3  [fold 8] full epoch 4/20 train_loss=0.7468 val_loss=1.0433 val_qwk=0.3475 val_f1=0.4736 lr=1.00e-03 (8s)
+2026-10-16 02:09:23  INFO   aerial_alexnet_cls3  [fold 8] full epoch 5/20 train_loss=0.6747 val_loss=1.1719 val_qwk=0.2899 val_f1=0.4319 lr=1.00e-03 (8s)
+2026-10-16 02:09:31  INFO   aerial_alexnet_cls3  [fold 8] full epoch 6/20 train_loss=0.6078 val_loss=1.2227 val_qwk=0.3419 val_f1=0.4745 lr=1.00e-03 (8s)
+2026-10-16 02:09:39  INFO   aerial_alexnet_cls3  [fold 8] full epoch 7/20 train_loss=0.5200 val_loss=1.3897 val_qwk=0.2866 val_f1=0.4322 lr=1.00e-03 (8s)
+2026-10-16 02:09:39  INFO   aerial_alexnet_cls3  [fold 8] full: early stop after 7 epochs, best so far epoch 2 (full) val_loss=1.0045 val_qwk=0.3106
+2026-10-16 02:09:40  INFO   aerial_alexnet_cls3  [fold 8] test accuracy=0.5751 f1=0.5012 qwk=0.3819 mean_absolute_error=0.4404 one_off_accuracy=0.9845 majority_accuracy=0.5337
+2026-10-16 02:09:40  INFO   aerial_alexnet_cls3  [fold 9] train=3453 val=532 (fold 0) test=425
+2026-10-16 02:09:40  INFO   aerial_alexnet_cls3  [fold 9] view=aerial backbone=alexnet weights=torchvision IMAGENET1K
+2026-10-16 02:09:40  INFO   aerial_alexnet_cls3  [fold 9] phase=full trainable params=61,113,131 lr=0.001
+2026-10-16 02:09:48  INFO   aerial_alexnet_cls3  [fold 9] full epoch 1/20 train_loss=0.9271 val_loss=0.9521 val_qwk=0.3274 val_f1=0.4366 lr=1.00e-03 * (8s)
+2026-10-16 02:09:56  INFO   aerial_alexnet_cls3  [fold 9] full epoch 2/20 train_loss=0.8586 val_loss=0.9883 val_qwk=0.3005 val_f1=0.4552 lr=1.00e-03 (8s)
+2026-10-16 02:10:03  INFO   aerial_alexnet_cls3  [fold 9] full epoch 3/20 train_loss=0.8032 val_loss=1.0622 val_qwk=0.2748 val_f1=0.4176 lr=1.00e-03 (8s)
+2026-10-16 02:10:11  INFO   aerial_alexnet_cls3  [fold 9] full epoch 4/20 train_loss=0.7400 val_loss=1.0768 val_qwk=0.4184 val_f1=0.4935 lr=1.00e-03 (8s)
+2026-10-16 02:10:18  INFO   aerial_alexnet_cls3  [fold 9] full epoch 5/20 train_loss=0.6764 val_loss=1.2032 val_qwk=0.3072 val_f1=0.4398 lr=1.00e-03 (7s)
+2026-10-16 02:10:26  INFO   aerial_alexnet_cls3  [fold 9] full epoch 6/20 train_loss=0.6048 val_loss=1.2032 val_qwk=0.2751 val_f1=0.4194 lr=1.00e-03 (7s)
+2026-10-16 02:10:26  INFO   aerial_alexnet_cls3  [fold 9] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.9521 val_qwk=0.3274
+2026-10-16 02:10:27  INFO   aerial_alexnet_cls3  [fold 9] test accuracy=0.5318 f1=0.4451 qwk=0.3347 mean_absolute_error=0.4965 one_off_accuracy=0.9718 majority_accuracy=0.5012
+2026-10-16 02:10:27  INFO   aerial_alexnet_cls3  [summary] 10 folds -> results/cls_grid/aerial_alexnet_cls3/summary.csv

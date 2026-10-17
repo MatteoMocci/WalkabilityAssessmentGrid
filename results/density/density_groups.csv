@@ -1,0 +1,4 @@
+group,coverage_min,coverage_max,n_points
+Low,0.0000,0.1320,1470
+Medium,0.1322,0.2780,1470
+High,0.2780,0.6978,1470

@@ -1,0 +1,132 @@
+2026-10-16 06:16:31  INFO   late_alexnet_cls3  run=late_alexnet_cls3 view=late device=cuda points=4410 with images=4410
+2026-10-16 06:16:31  INFO   late_alexnet_cls3  [fold 0] train=3375 val=503 (fold 1) test=532
+2026-10-16 06:16:31  INFO   late_alexnet_cls3  [fold 0] late fusion: street encoder from results/cls_grid/street_alexnet_cls3/fold_0_best.pt
+2026-10-16 06:16:31  INFO   late_alexnet_cls3  [fold 0] late fusion: aerial encoder from results/cls_grid/aerial_alexnet_cls3/fold_0_best.pt
+2026-10-16 06:16:32  INFO   late_alexnet_cls3  [fold 0] view=late backbone=alexnet weights=trained results/cls_grid/street_alexnet_cls3 + results/cls_grid/aerial_alexnet_cls3
+2026-10-16 06:16:32  INFO   late_alexnet_cls3  [fold 0] phase=fusion_head trainable params=4,196,355 lr=0.001
+2026-10-16 06:17:13  INFO   late_alexnet_cls3  [fold 0] fusion_head epoch 1/20 train_loss=0.8119 val_loss=0.8541 val_qwk=0.5493 val_f1=0.6131 lr=1.00e-03 * (42s)
+2026-10-16 06:17:54  INFO   late_alexnet_cls3  [fold 0] fusion_head epoch 2/20 train_loss=0.6885 val_loss=0.9306 val_qwk=0.5363 val_f1=0.6008 lr=1.00e-03 (41s)
+2026-10-16 06:18:35  INFO   late_alexnet_cls3  [fold 0] fusion_head epoch 3/20 train_loss=0.5655 val_loss=1.0795 val_qwk=0.4746 val_f1=0.5486 lr=1.00e-03 (41s)
+2026-10-16 06:19:16  INFO   late_alexnet_cls3  [fold 0] fusion_head epoch 4/20 train_loss=0.4490 val_loss=1.2218 val_qwk=0.5648 val_f1=0.6048 lr=1.00e-03 (41s)
+2026-10-16 06:19:57  INFO   late_alexnet_cls3  [fold 0] fusion_head epoch 5/20 train_loss=0.3668 val_loss=1.4571 val_qwk=0.5057 val_f1=0.5584 lr=1.00e-03 (41s)
+2026-10-16 06:20:38  INFO   late_alexnet_cls3  [fold 0] fusion_head epoch 6/20 train_loss=0.3213 val_loss=1.5291 val_qwk=0.5108 val_f1=0.5730 lr=1.00e-03 (41s)
+2026-10-16 06:20:38  INFO   late_alexnet_cls3  [fold 0] fusion_head: early stop after 6 epochs, best so far epoch 1 (fusion_head) val_loss=0.8541 val_qwk=0.5493
+2026-10-16 06:20:42  INFO   late_alexnet_cls3  [fold 0] test accuracy=0.4850 f1=0.4622 qwk=0.3631 mean_absolute_error=0.5395 one_off_accuracy=0.9756 majority_accuracy=0.4868
+2026-10-16 06:20:42  INFO   late_alexnet_cls3  [fold 1] train=3443 val=464 (fold 2) test=503
+2026-10-16 06:20:43  INFO   late_alexnet_cls3  [fold 1] late fusion: street encoder from results/cls_grid/street_alexnet_cls3/fold_1_best.pt
+2026-10-16 06:20:43  INFO   late_alexnet_cls3  [fold 1] late fusion: aerial encoder from results/cls_grid/aerial_alexnet_cls3/fold_1_best.pt
+2026-10-16 06:20:43  INFO   late_alexnet_cls3  [fold 1] view=late backbone=alexnet weights=trained results/cls_grid/street_alexnet_cls3 + results/cls_grid/aerial_alexnet_cls3
+2026-10-16 06:20:43  INFO   late_alexnet_cls3  [fold 1] phase=fusion_head trainable params=4,196,355 lr=0.001
+2026-10-16 06:21:26  INFO   late_alexnet_cls3  [fold 1] fusion_head epoch 1/20 train_loss=0.8098 val_loss=0.9099 val_qwk=0.4167 val_f1=0.5062 lr=1.00e-03 * (42s)
+2026-10-16 06:22:07  INFO   late_alexnet_cls3  [fold 1] fusion_head epoch 2/20 train_loss=0.6956 val_loss=0.9951 val_qwk=0.4060 val_f1=0.5112 lr=1.00e-03 (42s)
+2026-10-16 06:22:49  INFO   late_alexnet_cls3  [fold 1] fusion_head epoch 3/20 train_loss=0.5869 val_loss=1.1012 val_qwk=0.3179 val_f1=0.4830 lr=1.00e-03 (42s)
+2026-10-16 06:23:31  INFO   late_alexnet_cls3  [fold 1] fusion_head epoch 4/20 train_loss=0.4739 val_loss=1.1992 val_qwk=0.4113 val_f1=0.5222 lr=1.00e-03 (42s)
+2026-10-16 06:24:12  INFO   late_alexnet_cls3  [fold 1] fusion_head epoch 5/20 train_loss=0.3884 val_loss=1.2926 val_qwk=0.3819 val_f1=0.5216 lr=1.00e-03 (42s)
+2026-10-16 06:24:54  INFO   late_alexnet_cls3  [fold 1] fusion_head epoch 6/20 train_loss=0.3284 val_loss=1.5386 val_qwk=0.3623 val_f1=0.5019 lr=1.00e-03 (42s)
+2026-10-16 06:24:54  INFO   late_alexnet_cls3  [fold 1] fusion_head: early stop after 6 epochs, best so far epoch 1 (fusion_head) val_loss=0.9099 val_qwk=0.4167
+2026-10-16 06:24:58  INFO   late_alexnet_cls3  [fold 1] test accuracy=0.6441 f1=0.6382 qwk=0.5813 mean_absolute_error=0.3757 one_off_accuracy=0.9801 majority_accuracy=0.4672
+2026-10-16 06:24:58  INFO   late_alexnet_cls3  [fold 2] train=3462 val=484 (fold 3) test=464
+2026-10-16 06:24:59  INFO   late_alexnet_cls3  [fold 2] late fusion: street encoder from results/cls_grid/street_alexnet_cls3/fold_2_best.pt
+2026-10-16 06:24:59  INFO   late_alexnet_cls3  [fold 2] late fusion: aerial encoder from results/cls_grid/aerial_alexnet_cls3/fold_2_best.pt
+2026-10-16 06:24:59  INFO   late_alexnet_cls3  [fold 2] view=late backbone=alexnet weights=trained results/cls_grid/street_alexnet_cls3 + results/cls_grid/aerial_alexnet_cls3
+2026-10-16 06:24:59  INFO   late_alexnet_cls3  [fold 2] phase=fusion_head trainable params=4,196,355 lr=0.001
+2026-10-16 06:25:42  INFO   late_alexnet_cls3  [fold 2] fusion_head epoch 1/20 train_loss=0.7187 val_loss=1.0853 val_qwk=0.3918 val_f1=0.4871 lr=1.00e-03 * (43s)
+2026-10-16 06:26:24  INFO   late_alexnet_cls3  [fold 2] fusion_head epoch 2/20 train_loss=0.5451 val_loss=1.2721 val_qwk=0.3723 val_f1=0.4927 lr=1.00e-03 (42s)
+2026-10-16 06:27:06  INFO   late_alexnet_cls3  [fold 2] fusion_head epoch 3/20 train_loss=0.4111 val_loss=1.4251 val_qwk=0.3338 val_f1=0.4777 lr=1.00e-03 (42s)
+2026-10-16 06:27:48  INFO   late_alexnet_cls3  [fold 2] fusion_head epoch 4/20 train_loss=0.3172 val_loss=1.5198 val_qwk=0.3888 val_f1=0.5206 lr=1.00e-03 (42s)
+2026-10-16 06:28:30  INFO   late_alexnet_cls3  [fold 2] fusion_head epoch 5/20 train_loss=0.2641 val_loss=1.6441 val_qwk=0.3607 val_f1=0.4930 lr=1.00e-03 (42s)
+2026-10-16 06:29:12  INFO   late_alexnet_cls3  [fold 2] fusion_head epoch 6/20 train_loss=0.2231 val_loss=1.7646 val_qwk=0.4204 val_f1=0.5234 lr=1.00e-03 (42s)
+2026-10-16 06:29:12  INFO   late_alexnet_cls3  [fold 2] fusion_head: early stop after 6 epochs, best so far epoch 1 (fusion_head) val_loss=1.0853 val_qwk=0.3918
+2026-10-16 06:29:16  INFO   late_alexnet_cls3  [fold 2] test accuracy=0.5000 f1=0.4991 qwk=0.4157 mean_absolute_error=0.5345 one_off_accuracy=0.9655 majority_accuracy=0.5431
+2026-10-16 06:29:16  INFO   late_alexnet_cls3  [fold 3] train=3489 val=437 (fold 4) test=484
+2026-10-16 06:29:17  INFO   late_alexnet_cls3  [fold 3] late fusion: street encoder from results/cls_grid/street_alexnet_cls3/fold_3_best.pt
+2026-10-16 06:29:17  INFO   late_alexnet_cls3  [fold 3] late fusion: aerial encoder from results/cls_grid/aerial_alexnet_cls3/fold_3_best.pt
+2026-10-16 06:29:17  INFO   late_alexnet_cls3  [fold 3] view=late backbone=alexnet weights=trained results/cls_grid/street_alexnet_cls3 + results/cls_grid/aerial_alexnet_cls3
+2026-10-16 06:29:17  INFO   late_alexnet_cls3  [fold 3] phase=fusion_head trainable params=4,196,355 lr=0.001
+2026-10-16 06:30:00  INFO   late_alexnet_cls3  [fold 3] fusion_head epoch 1/20 train_loss=0.7750 val_loss=0.9059 val_qwk=0.4668 val_f1=0.5416 lr=1.00e-03 * (43s)
+2026-10-16 06:30:41  INFO   late_alexnet_cls3  [fold 3] fusion_head epoch 2/20 train_loss=0.6383 val_loss=0.9807 val_qwk=0.5036 val_f1=0.5601 lr=1.00e-03 (42s)
+2026-10-16 06:31:23  INFO   late_alexnet_cls3  [fold 3] fusion_head epoch 3/20 train_loss=0.5073 val_loss=1.1187 val_qwk=0.4800 val_f1=0.5507 lr=1.00e-03 (42s)
+2026-10-16 06:32:05  INFO   late_alexnet_cls3  [fold 3] fusion_head epoch 4/20 train_loss=0.3951 val_loss=1.3471 val_qwk=0.4901 val_f1=0.5627 lr=1.00e-03 (42s)
+2026-10-16 06:32:47  INFO   late_alexnet_cls3  [fold 3] fusion_head epoch 5/20 train_loss=0.3293 val_loss=1.5498 val_qwk=0.4412 val_f1=0.5139 lr=1.00e-03 (42s)
+2026-10-16 06:33:29  INFO   late_alexnet_cls3  [fold 3] fusion_head epoch 6/20 train_loss=0.2856 val_loss=1.4969 val_qwk=0.4680 val_f1=0.5448 lr=1.00e-03 (42s)
+2026-10-16 06:33:29  INFO   late_alexnet_cls3  [fold 3] fusion_head: early stop after 6 epochs, best so far epoch 1 (fusion_head) val_loss=0.9059 val_qwk=0.4668
+2026-10-16 06:33:33  INFO   late_alexnet_cls3  [fold 3] test accuracy=0.5682 f1=0.5311 qwk=0.4086 mean_absolute_error=0.4566 one_off_accuracy=0.9752 majority_accuracy=0.5310
+2026-10-16 06:33:33  INFO   late_alexnet_cls3  [fold 4] train=3545 val=428 (fold 5) test=437
+2026-10-16 06:33:34  INFO   late_alexnet_cls3  [fold 4] late fusion: street encoder from results/cls_grid/street_alexnet_cls3/fold_4_best.pt
+2026-10-16 06:33:34  INFO   late_alexnet_cls3  [fold 4] late fusion: aerial encoder from results/cls_grid/aerial_alexnet_cls3/fold_4_best.pt
+2026-10-16 06:33:34  INFO   late_alexnet_cls3  [fold 4] view=late backbone=alexnet weights=trained results/cls_grid/street_alexnet_cls3 + results/cls_grid/aerial_alexnet_cls3
+2026-10-16 06:33:34  INFO   late_alexnet_cls3  [fold 4] phase=fusion_head trainable params=4,196,355 lr=0.001
+2026-10-16 06:34:18  INFO   late_alexnet_cls3  [fold 4] fusion_head epoch 1/20 train_loss=0.8140 val_loss=0.9083 val_qwk=0.4845 val_f1=0.5406 lr=1.00e-03 * (44s)
+2026-10-16 06:35:00  INFO   late_alexnet_cls3  [fold 4] fusion_head epoch 2/20 train_loss=0.7015 val_loss=0.9778 val_qwk=0.4616 val_f1=0.5363 lr=1.00e-03 (43s)
+2026-10-16 06:35:43  INFO   late_alexnet_cls3  [fold 4] fusion_head epoch 3/20 train_loss=0.5821 val_loss=1.0892 val_qwk=0.4856 val_f1=0.5338 lr=1.00e-03 (43s)
+2026-10-16 06:36:26  INFO   late_alexnet_cls3  [fold 4] fusion_head epoch 4/20 train_loss=0.4704 val_loss=1.2776 val_qwk=0.4217 val_f1=0.5146 lr=1.00e-03 (43s)
+2026-10-16 06:37:09  INFO   late_alexnet_cls3  [fold 4] fusion_head epoch 5/20 train_loss=0.3829 val_loss=1.4272 val_qwk=0.4841 val_f1=0.5260 lr=1.00e-03 (43s)
+2026-10-16 06:37:51  INFO   late_alexnet_cls3  [fold 4] fusion_head epoch 6/20 train_loss=0.3252 val_loss=1.5983 val_qwk=0.4078 val_f1=0.4866 lr=1.00e-03 (43s)
+2026-10-16 06:37:51  INFO   late_alexnet_cls3  [fold 4] fusion_head: early stop after 6 epochs, best so far epoch 1 (fusion_head) val_loss=0.9083 val_qwk=0.4845
+2026-10-16 06:37:55  INFO   late_alexnet_cls3  [fold 4] test accuracy=0.5789 f1=0.5649 qwk=0.4825 mean_absolute_error=0.4485 one_off_accuracy=0.9725 majority_accuracy=0.5011
+2026-10-16 06:37:56  INFO   late_alexnet_cls3  [fold 5] train=3620 val=362 (fold 6) test=428
+2026-10-16 06:37:56  INFO   late_alexnet_cls3  [fold 5] late fusion: street encoder from results/cls_grid/street_alexnet_cls3/fold_5_best.pt
+2026-10-16 06:37:56  INFO   late_alexnet_cls3  [fold 5] late fusion: aerial encoder from results/cls_grid/aerial_alexnet_cls3/fold_5_best.pt
+2026-10-16 06:37:57  INFO   late_alexnet_cls3  [fold 5] view=late backbone=alexnet weights=trained results/cls_grid/street_alexnet_cls3 + results/cls_grid/aerial_alexnet_cls3
+2026-10-16 06:37:57  INFO   late_alexnet_cls3  [fold 5] phase=fusion_head trainable params=4,196,355 lr=0.001
+2026-10-16 06:38:41  INFO   late_alexnet_cls3  [fold 5] fusion_head epoch 1/20 train_loss=0.7682 val_loss=0.9741 val_qwk=0.3494 val_f1=0.4327 lr=1.00e-03 * (44s)
+2026-10-16 06:39:24  INFO   late_alexnet_cls3  [fold 5] fusion_head epoch 2/20 train_loss=0.6032 val_loss=1.1262 val_qwk=0.3693 val_f1=0.4634 lr=1.00e-03 (43s)
+2026-10-16 06:40:08  INFO   late_alexnet_cls3  [fold 5] fusion_head epoch 3/20 train_loss=0.4597 val_loss=1.4709 val_qwk=0.2744 val_f1=0.4003 lr=1.00e-03 (44s)
+2026-10-16 06:40:51  INFO   late_alexnet_cls3  [fold 5] fusion_head epoch 4/20 train_loss=0.3713 val_loss=1.5956 val_qwk=0.3183 val_f1=0.4461 lr=1.00e-03 (43s)
+2026-10-16 06:41:35  INFO   late_alexnet_cls3  [fold 5] fusion_head epoch 5/20 train_loss=0.2942 val_loss=1.7034 val_qwk=0.3160 val_f1=0.4529 lr=1.00e-03 (44s)
+2026-10-16 06:42:19  INFO   late_alexnet_cls3  [fold 5] fusion_head epoch 6/20 train_loss=0.2433 val_loss=1.8420 val_qwk=0.3028 val_f1=0.4276 lr=1.00e-03 (44s)
+2026-10-16 06:42:19  INFO   late_alexnet_cls3  [fold 5] fusion_head: early stop after 6 epochs, best so far epoch 1 (fusion_head) val_loss=0.9741 val_qwk=0.3494
+2026-10-16 06:42:22  INFO   late_alexnet_cls3  [fold 5] test accuracy=0.5701 f1=0.5119 qwk=0.4043 mean_absolute_error=0.4416 one_off_accuracy=0.9883 majority_accuracy=0.5164
+2026-10-16 06:42:23  INFO   late_alexnet_cls3  [fold 6] train=3659 val=389 (fold 7) test=362
+2026-10-16 06:42:23  INFO   late_alexnet_cls3  [fold 6] late fusion: street encoder from results/cls_grid/street_alexnet_cls3/fold_6_best.pt
+2026-10-16 06:42:23  INFO   late_alexnet_cls3  [fold 6] late fusion: aerial encoder from results/cls_grid/aerial_alexnet_cls3/fold_6_best.pt
+2026-10-16 06:42:23  INFO   late_alexnet_cls3  [fold 6] view=late backbone=alexnet weights=trained results/cls_grid/street_alexnet_cls3 + results/cls_grid/aerial_alexnet_cls3
+2026-10-16 06:42:23  INFO   late_alexnet_cls3  [fold 6] phase=fusion_head trainable params=4,196,355 lr=0.001
+2026-10-16 06:43:08  INFO   late_alexnet_cls3  [fold 6] fusion_head epoch 1/20 train_loss=0.6637 val_loss=1.1567 val_qwk=0.4432 val_f1=0.5375 lr=1.00e-03 * (45s)
+2026-10-16 06:43:52  INFO   late_alexnet_cls3  [fold 6] fusion_head epoch 2/20 train_loss=0.4784 val_loss=1.3490 val_qwk=0.3721 val_f1=0.4959 lr=1.00e-03 (44s)
+2026-10-16 06:44:37  INFO   late_alexnet_cls3  [fold 6] fusion_head epoch 3/20 train_loss=0.3831 val_loss=1.8029 val_qwk=0.3655 val_f1=0.4766 lr=1.00e-03 (44s)
+2026-10-16 06:45:20  INFO   late_alexnet_cls3  [fold 6] fusion_head epoch 4/20 train_loss=0.3176 val_loss=1.8334 val_qwk=0.4138 val_f1=0.5064 lr=1.00e-03 (44s)
+2026-10-16 06:46:05  INFO   late_alexnet_cls3  [fold 6] fusion_head epoch 5/20 train_loss=0.2774 val_loss=1.9581 val_qwk=0.4192 val_f1=0.5323 lr=1.00e-03 (44s)
+2026-10-16 06:46:49  INFO   late_alexnet_cls3  [fold 6] fusion_head epoch 6/20 train_loss=0.2427 val_loss=1.8572 val_qwk=0.4085 val_f1=0.5238 lr=1.00e-03 (44s)
+2026-10-16 06:46:49  INFO   late_alexnet_cls3  [fold 6] fusion_head: early stop after 6 epochs, best so far epoch 1 (fusion_head) val_loss=1.1567 val_qwk=0.4432
+2026-10-16 06:46:52  INFO   late_alexnet_cls3  [fold 6] test accuracy=0.5138 f1=0.4381 qwk=0.2833 mean_absolute_error=0.5166 one_off_accuracy=0.9696 majority_accuracy=0.5276
+2026-10-16 06:46:52  INFO   late_alexnet_cls3  [fold 7] train=3635 val=386 (fold 8) test=389
+2026-10-16 06:46:53  INFO   late_alexnet_cls3  [fold 7] late fusion: street encoder from results/cls_grid/street_alexnet_cls3/fold_7_best.pt
+2026-10-16 06:46:53  INFO   late_alexnet_cls3  [fold 7] late fusion: aerial encoder from results/cls_grid/aerial_alexnet_cls3/fold_7_best.pt
+2026-10-16 06:46:53  INFO   late_alexnet_cls3  [fold 7] view=late backbone=alexnet weights=trained results/cls_grid/street_alexnet_cls3 + results/cls_grid/aerial_alexnet_cls3
+2026-10-16 06:46:53  INFO   late_alexnet_cls3  [fold 7] phase=fusion_head trainable params=4,196,355 lr=0.001
+2026-10-16 06:47:38  INFO   late_alexnet_cls3  [fold 7] fusion_head epoch 1/20 train_loss=0.7333 val_loss=1.0439 val_qwk=0.3828 val_f1=0.4851 lr=1.00e-03 * (45s)
+2026-10-16 06:48:22  INFO   late_alexnet_cls3  [fold 7] fusion_head epoch 2/20 train_loss=0.5787 val_loss=1.1864 val_qwk=0.3224 val_f1=0.4614 lr=1.00e-03 (44s)
+2026-10-16 06:49:05  INFO   late_alexnet_cls3  [fold 7] fusion_head epoch 3/20 train_loss=0.4626 val_loss=1.3491 val_qwk=0.3534 val_f1=0.4659 lr=1.00e-03 (44s)
+2026-10-16 06:49:49  INFO   late_alexnet_cls3  [fold 7] fusion_head epoch 4/20 train_loss=0.3631 val_loss=1.6959 val_qwk=0.3501 val_f1=0.4502 lr=1.00e-03 (44s)
+2026-10-16 06:50:33  INFO   late_alexnet_cls3  [fold 7] fusion_head epoch 5/20 train_loss=0.2956 val_loss=1.9011 val_qwk=0.3539 val_f1=0.4650 lr=1.00e-03 (44s)
+2026-10-16 06:51:16  INFO   late_alexnet_cls3  [fold 7] fusion_head epoch 6/20 train_loss=0.2531 val_loss=1.9057 val_qwk=0.3379 val_f1=0.4709 lr=1.00e-03 (43s)
+2026-10-16 06:51:16  INFO   late_alexnet_cls3  [fold 7] fusion_head: early stop after 6 epochs, best so far epoch 1 (fusion_head) val_loss=1.0439 val_qwk=0.3828
+2026-10-16 06:51:20  INFO   late_alexnet_cls3  [fold 7] test accuracy=0.5810 f1=0.5475 qwk=0.4460 mean_absolute_error=0.4422 one_off_accuracy=0.9769 majority_accuracy=0.5141
+2026-10-16 06:51:20  INFO   late_alexnet_cls3  [fold 8] train=3599 val=425 (fold 9) test=386
+2026-10-16 06:51:21  INFO   late_alexnet_cls3  [fold 8] late fusion: street encoder from results/cls_grid/street_alexnet_cls3/fold_8_best.pt
+2026-10-16 06:51:21  INFO   late_alexnet_cls3  [fold 8] late fusion: aerial encoder from results/cls_grid/aerial_alexnet_cls3/fold_8_best.pt
+2026-10-16 06:51:21  INFO   late_alexnet_cls3  [fold 8] view=late backbone=alexnet weights=trained results/cls_grid/street_alexnet_cls3 + results/cls_grid/aerial_alexnet_cls3
+2026-10-16 06:51:21  INFO   late_alexnet_cls3  [fold 8] phase=fusion_head trainable params=4,196,355 lr=0.001
+2026-10-16 06:52:05  INFO   late_alexnet_cls3  [fold 8] fusion_head epoch 1/20 train_loss=0.7537 val_loss=1.0986 val_qwk=0.4259 val_f1=0.5191 lr=1.00e-03 * (44s)
+2026-10-16 06:52:48  INFO   late_alexnet_cls3  [fold 8] fusion_head epoch 2/20 train_loss=0.6139 val_loss=1.2938 val_qwk=0.3226 val_f1=0.4491 lr=1.00e-03 (43s)
+2026-10-16 06:53:32  INFO   late_alexnet_cls3  [fold 8] fusion_head epoch 3/20 train_loss=0.4796 val_loss=1.5872 val_qwk=0.2689 val_f1=0.4259 lr=1.00e-03 (43s)
+2026-10-16 06:54:15  INFO   late_alexnet_cls3  [fold 8] fusion_head epoch 4/20 train_loss=0.3886 val_loss=1.6091 val_qwk=0.3074 val_f1=0.4572 lr=1.00e-03 (43s)
+2026-10-16 06:54:58  INFO   late_alexnet_cls3  [fold 8] fusion_head epoch 5/20 train_loss=0.3152 val_loss=1.8174 val_qwk=0.3346 val_f1=0.4619 lr=1.00e-03 (43s)
+2026-10-16 06:55:42  INFO   late_alexnet_cls3  [fold 8] fusion_head epoch 6/20 train_loss=0.2679 val_loss=1.8271 val_qwk=0.3455 val_f1=0.4556 lr=1.00e-03 (43s)
+2026-10-16 06:55:42  INFO   late_alexnet_cls3  [fold 8] fusion_head: early stop after 6 epochs, best so far epoch 1 (fusion_head) val_loss=1.0986 val_qwk=0.4259
+2026-10-16 06:55:46  INFO   late_alexnet_cls3  [fold 8] test accuracy=0.5207 f1=0.5105 qwk=0.4364 mean_absolute_error=0.5207 one_off_accuracy=0.9585 majority_accuracy=0.5337
+2026-10-16 06:55:46  INFO   late_alexnet_cls3  [fold 9] train=3453 val=532 (fold 0) test=425
+2026-10-16 06:55:46  INFO   late_alexnet_cls3  [fold 9] late fusion: street encoder from results/cls_grid/street_alexnet_cls3/fold_9_best.pt
+2026-10-16 06:55:46  INFO   late_alexnet_cls3  [fold 9] late fusion: aerial encoder from results/cls_grid/aerial_alexnet_cls3/fold_9_best.pt
+2026-10-16 06:55:47  INFO   late_alexnet_cls3  [fold 9] view=late backbone=alexnet weights=trained results/cls_grid/street_alexnet_cls3 + results/cls_grid/aerial_alexnet_cls3
+2026-10-16 06:55:47  INFO   late_alexnet_cls3  [fold 9] phase=fusion_head trainable params=4,196,355 lr=0.001
+2026-10-16 06:56:29  INFO   late_alexnet_cls3  [fold 9] fusion_head epoch 1/20 train_loss=0.7844 val_loss=0.9710 val_qwk=0.4011 val_f1=0.4856 lr=1.00e-03 * (43s)
+2026-10-16 06:57:12  INFO   late_alexnet_cls3  [fold 9] fusion_head epoch 2/20 train_loss=0.6487 val_loss=1.1017 val_qwk=0.3167 val_f1=0.4423 lr=1.00e-03 (42s)
+2026-10-16 06:57:53  INFO   late_alexnet_cls3  [fold 9] fusion_head epoch 3/20 train_loss=0.5299 val_loss=1.3085 val_qwk=0.3780 val_f1=0.4679 lr=1.00e-03 (42s)
+2026-10-16 06:58:35  INFO   late_alexnet_cls3  [fold 9] fusion_head epoch 4/20 train_loss=0.4155 val_loss=1.4325 val_qwk=0.4335 val_f1=0.5009 lr=1.00e-03 (42s)
+2026-10-16 06:59:17  INFO   late_alexnet_cls3  [fold 9] fusion_head epoch 5/20 train_loss=0.3405 val_loss=1.6436 val_qwk=0.3807 val_f1=0.4778 lr=1.00e-03 (42s)
+2026-10-16 07:00:00  INFO   late_alexnet_cls3  [fold 9] fusion_head epoch 6/20 train_loss=0.2900 val_loss=1.6823 val_qwk=0.3632 val_f1=0.4644 lr=1.00e-03 (42s)
+2026-10-16 07:00:00  INFO   late_alexnet_cls3  [fold 9] fusion_head: early stop after 6 epochs, best so far epoch 1 (fusion_head) val_loss=0.9710 val_qwk=0.4011
+2026-10-16 07:00:04  INFO   late_alexnet_cls3  [fold 9] test accuracy=0.5388 f1=0.4852 qwk=0.3844 mean_absolute_error=0.4824 one_off_accuracy=0.9788 majority_accuracy=0.5012
+2026-10-16 07:00:04  INFO   late_alexnet_cls3  [summary] 10 folds -> results/cls_grid/late_alexnet_cls3/summary.csv

@@ -71,6 +71,10 @@ Durations on an RTX 4090: about 1 hour per backbone and view; the full grid abou
 
 ## 4) Outputs
 
+**All results in one place:** `python study.py report` regenerates, from the saved predictions (no
+training, about a minute), one comparison per experiment in `results/report/`, with an index
+`results/report/README.md` that summarises every experiment.
+
 Each run writes a folder in `results/` with, per fold, the test and validation predictions
 (`fold_<k>_preds.csv`, `fold_<k>_val_preds.csv`), the metrics (`fold_<k>_metrics.json`) and `train.log`.
 Summaries and comparisons:

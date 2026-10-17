@@ -1,0 +1,77 @@
+levels,modality,metric,mean,sd,n_folds
+3,Street View,Accuracy,0.5931,0.0350,10
+3,Street View,Macro-F1,0.5502,0.0658,10
+3,Street View,QWK,0.4770,0.1038,10
+3,Street View,MAE^M,0.4722,0.0692,10
+3,Street View,Within-1,0.9842,0.0091,10
+3,Street View,Recall 1,0.5566,0.0994,10
+3,Street View,Recall 2,0.6919,0.1057,10
+3,Street View,Recall 3,0.4033,0.2183,10
+3,Street View,Majority,0.5122,0.0234,10
+3,Aerial,Accuracy,0.5525,0.0302,10
+3,Aerial,Macro-F1,0.4631,0.0631,10
+3,Aerial,QWK,0.3637,0.0834,10
+3,Aerial,MAE^M,0.5410,0.0458,10
+3,Aerial,Within-1,0.9901,0.0082,10
+3,Aerial,Recall 1,0.4375,0.0914,10
+3,Aerial,Recall 2,0.7776,0.1338,10
+3,Aerial,Recall 3,0.2039,0.1987,10
+3,Aerial,Majority,0.5122,0.0234,10
+3,Late fusion,Accuracy,0.5735,0.0430,10
+3,Late fusion,Macro-F1,0.5418,0.0475,10
+3,Late fusion,QWK,0.4679,0.0752,10
+3,Late fusion,MAE^M,0.4863,0.0536,10
+3,Late fusion,Within-1,0.9817,0.0110,10
+3,Late fusion,Recall 1,0.4885,0.1199,10
+3,Late fusion,Recall 2,0.6497,0.1379,10
+3,Late fusion,Recall 3,0.4795,0.1713,10
+3,Late fusion,Majority,0.5122,0.0234,10
+3,Dual encoder,Accuracy,0.5972,0.0300,10
+3,Dual encoder,Macro-F1,0.5652,0.0501,10
+3,Dual encoder,QWK,0.4971,0.0777,10
+3,Dual encoder,MAE^M,0.4583,0.0536,10
+3,Dual encoder,Within-1,0.9867,0.0050,10
+3,Dual encoder,Recall 1,0.5238,0.0892,10
+3,Dual encoder,Recall 2,0.6922,0.1050,10
+3,Dual encoder,Recall 3,0.4662,0.1830,10
+3,Dual encoder,Majority,0.5122,0.0234,10
+4,Street View,Accuracy,0.4525,0.0431,10
+4,Street View,Macro-F1,0.4312,0.0354,10
+4,Street View,QWK,0.5385,0.0561,10
+4,Street View,MAE^M,0.6727,0.0565,10
+4,Street View,Within-1,0.9094,0.0317,10
+4,Street View,Recall 1,0.4231,0.1630,10
+4,Street View,Recall 2,0.3582,0.1417,10
+4,Street View,Recall 3,0.4638,0.2032,10
+4,Street View,Recall 4,0.5220,0.2283,10
+4,Street View,Majority,0.3715,0.0151,10
+4,Aerial,Accuracy,0.4137,0.0346,10
+4,Aerial,Macro-F1,0.3868,0.0395,10
+4,Aerial,QWK,0.4583,0.0514,10
+4,Aerial,MAE^M,0.7498,0.0658,10
+4,Aerial,Within-1,0.8861,0.0370,10
+4,Aerial,Recall 1,0.4351,0.1421,10
+4,Aerial,Recall 2,0.2875,0.1784,10
+4,Aerial,Recall 3,0.4965,0.1962,10
+4,Aerial,Recall 4,0.3894,0.2157,10
+4,Aerial,Majority,0.3715,0.0151,10
+4,Late fusion,Accuracy,0.4612,0.0325,10
+4,Late fusion,Macro-F1,0.4443,0.0324,10
+4,Late fusion,QWK,0.5325,0.0595,10
+4,Late fusion,MAE^M,0.6604,0.0518,10
+4,Late fusion,Within-1,0.9133,0.0221,10
+4,Late fusion,Recall 1,0.4512,0.1587,10
+4,Late fusion,Recall 2,0.3869,0.1166,10
+4,Late fusion,Recall 3,0.5165,0.1362,10
+4,Late fusion,Recall 4,0.4362,0.1604,10
+4,Late fusion,Majority,0.3715,0.0151,10
+4,Dual encoder,Accuracy,0.4649,0.0318,10
+4,Dual encoder,Macro-F1,0.4394,0.0316,10
+4,Dual encoder,QWK,0.5474,0.0511,10
+4,Dual encoder,MAE^M,0.6630,0.0511,10
+4,Dual encoder,Within-1,0.9083,0.0360,10
+4,Dual encoder,Recall 1,0.4636,0.1660,10
+4,Dual encoder,Recall 2,0.3144,0.1236,10
+4,Dual encoder,Recall 3,0.5117,0.1663,10
+4,Dual encoder,Recall 4,0.5279,0.2542,10
+4,Dual encoder,Majority,0.3715,0.0151,10

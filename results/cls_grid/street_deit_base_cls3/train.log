@@ -1,0 +1,112 @@
+2026-10-15 21:02:45  INFO   street_deit_base_cls3  run=street_deit_base_cls3 view=street device=cuda points=4410 with images=4410
+2026-10-15 21:02:45  INFO   street_deit_base_cls3  [fold 0] train=3375 val=503 (fold 1) test=532
+2026-10-15 21:02:46  INFO   street_deit_base_cls3  [fold 0] view=street backbone=deit_base weights=timm/deit_base_patch16_224.fb_in1k
+2026-10-15 21:02:46  INFO   street_deit_base_cls3  [fold 0] phase=full trainable params=86,569,963 lr=2e-05
+2026-10-15 21:03:45  INFO   street_deit_base_cls3  [fold 0] full epoch 1/20 train_loss=0.8389 val_loss=0.7893 val_qwk=0.6243 val_f1=0.6651 lr=2.00e-05 * (59s)
+2026-10-15 21:04:40  INFO   street_deit_base_cls3  [fold 0] full epoch 2/20 train_loss=0.6100 val_loss=0.9228 val_qwk=0.5511 val_f1=0.6174 lr=2.00e-05 (54s)
+2026-10-15 21:05:34  INFO   street_deit_base_cls3  [fold 0] full epoch 3/20 train_loss=0.3178 val_loss=1.1301 val_qwk=0.5543 val_f1=0.6219 lr=2.00e-05 (55s)
+2026-10-15 21:06:29  INFO   street_deit_base_cls3  [fold 0] full epoch 4/20 train_loss=0.1551 val_loss=1.4597 val_qwk=0.5568 val_f1=0.6258 lr=2.00e-05 (54s)
+2026-10-15 21:07:23  INFO   street_deit_base_cls3  [fold 0] full epoch 5/20 train_loss=0.0919 val_loss=1.5806 val_qwk=0.5628 val_f1=0.6255 lr=2.00e-05 (54s)
+2026-10-15 21:08:18  INFO   street_deit_base_cls3  [fold 0] full epoch 6/20 train_loss=0.0721 val_loss=1.7940 val_qwk=0.5901 val_f1=0.6405 lr=2.00e-05 (55s)
+2026-10-15 21:08:18  INFO   street_deit_base_cls3  [fold 0] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.7893 val_qwk=0.6243
+2026-10-15 21:08:25  INFO   street_deit_base_cls3  [fold 0] test accuracy=0.5752 f1=0.5641 qwk=0.5006 mean_absolute_error=0.4455 one_off_accuracy=0.9793 majority_accuracy=0.4868
+2026-10-15 21:08:25  INFO   street_deit_base_cls3  [fold 1] train=3443 val=464 (fold 2) test=503
+2026-10-15 21:08:26  INFO   street_deit_base_cls3  [fold 1] view=street backbone=deit_base weights=timm/deit_base_patch16_224.fb_in1k
+2026-10-15 21:08:26  INFO   street_deit_base_cls3  [fold 1] phase=full trainable params=86,569,963 lr=2e-05
+2026-10-15 21:09:22  INFO   street_deit_base_cls3  [fold 1] full epoch 1/20 train_loss=0.8249 val_loss=0.8305 val_qwk=0.4754 val_f1=0.5624 lr=2.00e-05 * (56s)
+2026-10-15 21:10:18  INFO   street_deit_base_cls3  [fold 1] full epoch 2/20 train_loss=0.5956 val_loss=0.9084 val_qwk=0.4769 val_f1=0.5739 lr=2.00e-05 (55s)
+2026-10-15 21:11:13  INFO   street_deit_base_cls3  [fold 1] full epoch 3/20 train_loss=0.3236 val_loss=1.2137 val_qwk=0.3880 val_f1=0.5042 lr=2.00e-05 (55s)
+2026-10-15 21:12:09  INFO   street_deit_base_cls3  [fold 1] full epoch 4/20 train_loss=0.1636 val_loss=1.4526 val_qwk=0.3783 val_f1=0.5145 lr=2.00e-05 (55s)
+2026-10-15 21:13:04  INFO   street_deit_base_cls3  [fold 1] full epoch 5/20 train_loss=0.1110 val_loss=1.4534 val_qwk=0.4417 val_f1=0.5599 lr=2.00e-05 (55s)
+2026-10-15 21:13:59  INFO   street_deit_base_cls3  [fold 1] full epoch 6/20 train_loss=0.0770 val_loss=1.6934 val_qwk=0.3718 val_f1=0.5041 lr=2.00e-05 (56s)
+2026-10-15 21:13:59  INFO   street_deit_base_cls3  [fold 1] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.8305 val_qwk=0.4754
+2026-10-15 21:14:06  INFO   street_deit_base_cls3  [fold 1] test accuracy=0.6481 f1=0.6476 qwk=0.6139 mean_absolute_error=0.3658 one_off_accuracy=0.9861 majority_accuracy=0.4672
+2026-10-15 21:14:06  INFO   street_deit_base_cls3  [fold 2] train=3462 val=484 (fold 3) test=464
+2026-10-15 21:14:07  INFO   street_deit_base_cls3  [fold 2] view=street backbone=deit_base weights=timm/deit_base_patch16_224.fb_in1k
+2026-10-15 21:14:07  INFO   street_deit_base_cls3  [fold 2] phase=full trainable params=86,569,963 lr=2e-05
+2026-10-15 21:15:05  INFO   street_deit_base_cls3  [fold 2] full epoch 1/20 train_loss=0.8207 val_loss=0.9265 val_qwk=0.4597 val_f1=0.5606 lr=2.00e-05 * (58s)
+2026-10-15 21:16:01  INFO   street_deit_base_cls3  [fold 2] full epoch 2/20 train_loss=0.5957 val_loss=1.0161 val_qwk=0.4307 val_f1=0.5450 lr=2.00e-05 (56s)
+2026-10-15 21:16:56  INFO   street_deit_base_cls3  [fold 2] full epoch 3/20 train_loss=0.3123 val_loss=1.3379 val_qwk=0.4101 val_f1=0.5169 lr=2.00e-05 (56s)
+2026-10-15 21:17:52  INFO   street_deit_base_cls3  [fold 2] full epoch 4/20 train_loss=0.1593 val_loss=1.5813 val_qwk=0.3910 val_f1=0.5192 lr=2.00e-05 (56s)
+2026-10-15 21:18:48  INFO   street_deit_base_cls3  [fold 2] full epoch 5/20 train_loss=0.1042 val_loss=1.8323 val_qwk=0.3777 val_f1=0.4885 lr=2.00e-05 (56s)
+2026-10-15 21:19:44  INFO   street_deit_base_cls3  [fold 2] full epoch 6/20 train_loss=0.0824 val_loss=1.9145 val_qwk=0.4051 val_f1=0.5272 lr=2.00e-05 (56s)
+2026-10-15 21:19:44  INFO   street_deit_base_cls3  [fold 2] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.9265 val_qwk=0.4597
+2026-10-15 21:19:50  INFO   street_deit_base_cls3  [fold 2] test accuracy=0.5474 f1=0.5575 qwk=0.5032 mean_absolute_error=0.4806 one_off_accuracy=0.9720 majority_accuracy=0.5431
+2026-10-15 21:19:50  INFO   street_deit_base_cls3  [fold 3] train=3489 val=437 (fold 4) test=484
+2026-10-15 21:19:51  INFO   street_deit_base_cls3  [fold 3] view=street backbone=deit_base weights=timm/deit_base_patch16_224.fb_in1k
+2026-10-15 21:19:51  INFO   street_deit_base_cls3  [fold 3] phase=full trainable params=86,569,963 lr=2e-05
+2026-10-15 21:20:47  INFO   street_deit_base_cls3  [fold 3] full epoch 1/20 train_loss=0.8225 val_loss=0.7917 val_qwk=0.5610 val_f1=0.6067 lr=2.00e-05 * (57s)
+2026-10-15 21:21:43  INFO   street_deit_base_cls3  [fold 3] full epoch 2/20 train_loss=0.5972 val_loss=0.8820 val_qwk=0.5660 val_f1=0.5984 lr=2.00e-05 (56s)
+2026-10-15 21:22:39  INFO   street_deit_base_cls3  [fold 3] full epoch 3/20 train_loss=0.3112 val_loss=1.2255 val_qwk=0.5511 val_f1=0.5774 lr=2.00e-05 (56s)
+2026-10-15 21:23:35  INFO   street_deit_base_cls3  [fold 3] full epoch 4/20 train_loss=0.1574 val_loss=1.5241 val_qwk=0.5425 val_f1=0.5827 lr=2.00e-05 (56s)
+2026-10-15 21:24:31  INFO   street_deit_base_cls3  [fold 3] full epoch 5/20 train_loss=0.1083 val_loss=1.7768 val_qwk=0.4571 val_f1=0.5313 lr=2.00e-05 (56s)
+2026-10-15 21:25:28  INFO   street_deit_base_cls3  [fold 3] full epoch 6/20 train_loss=0.0766 val_loss=2.0685 val_qwk=0.4592 val_f1=0.5034 lr=2.00e-05 (56s)
+2026-10-15 21:25:28  INFO   street_deit_base_cls3  [fold 3] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.7917 val_qwk=0.5610
+2026-10-15 21:25:34  INFO   street_deit_base_cls3  [fold 3] test accuracy=0.6198 f1=0.5532 qwk=0.4430 mean_absolute_error=0.3946 one_off_accuracy=0.9855 majority_accuracy=0.5310
+2026-10-15 21:25:34  INFO   street_deit_base_cls3  [fold 4] train=3545 val=428 (fold 5) test=437
+2026-10-15 21:25:35  INFO   street_deit_base_cls3  [fold 4] view=street backbone=deit_base weights=timm/deit_base_patch16_224.fb_in1k
+2026-10-15 21:25:35  INFO   street_deit_base_cls3  [fold 4] phase=full trainable params=86,569,963 lr=2e-05
+2026-10-15 21:26:33  INFO   street_deit_base_cls3  [fold 4] full epoch 1/20 train_loss=0.8373 val_loss=0.8510 val_qwk=0.5253 val_f1=0.5776 lr=2.00e-05 * (58s)
+2026-10-15 21:27:29  INFO   street_deit_base_cls3  [fold 4] full epoch 2/20 train_loss=0.6158 val_loss=0.9535 val_qwk=0.5244 val_f1=0.5718 lr=2.00e-05 (57s)
+2026-10-15 21:28:26  INFO   street_deit_base_cls3  [fold 4] full epoch 3/20 train_loss=0.3308 val_loss=1.3393 val_qwk=0.4656 val_f1=0.5249 lr=2.00e-05 (57s)
+2026-10-15 21:29:23  INFO   street_deit_base_cls3  [fold 4] full epoch 4/20 train_loss=0.1646 val_loss=1.9979 val_qwk=0.3651 val_f1=0.4623 lr=2.00e-05 (57s)
+2026-10-15 21:30:19  INFO   street_deit_base_cls3  [fold 4] full epoch 5/20 train_loss=0.1085 val_loss=1.8621 val_qwk=0.5089 val_f1=0.5361 lr=2.00e-05 (57s)
+2026-10-15 21:31:16  INFO   street_deit_base_cls3  [fold 4] full epoch 6/20 train_loss=0.0799 val_loss=2.0017 val_qwk=0.4984 val_f1=0.5421 lr=2.00e-05 (57s)
+2026-10-15 21:31:16  INFO   street_deit_base_cls3  [fold 4] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.8510 val_qwk=0.5253
+2026-10-15 21:31:22  INFO   street_deit_base_cls3  [fold 4] test accuracy=0.6201 f1=0.6026 qwk=0.5479 mean_absolute_error=0.3913 one_off_accuracy=0.9886 majority_accuracy=0.5011
+2026-10-15 21:31:22  INFO   street_deit_base_cls3  [fold 5] train=3620 val=362 (fold 6) test=428
+2026-10-15 21:31:23  INFO   street_deit_base_cls3  [fold 5] view=street backbone=deit_base weights=timm/deit_base_patch16_224.fb_in1k
+2026-10-15 21:31:23  INFO   street_deit_base_cls3  [fold 5] phase=full trainable params=86,569,963 lr=2e-05
+2026-10-15 21:32:22  INFO   street_deit_base_cls3  [fold 5] full epoch 1/20 train_loss=0.8182 val_loss=0.9329 val_qwk=0.2980 val_f1=0.4286 lr=2.00e-05 * (59s)
+2026-10-15 21:33:19  INFO   street_deit_base_cls3  [fold 5] full epoch 2/20 train_loss=0.5832 val_loss=1.0574 val_qwk=0.3507 val_f1=0.4863 lr=2.00e-05 (58s)
+2026-10-15 21:34:17  INFO   street_deit_base_cls3  [fold 5] full epoch 3/20 train_loss=0.3056 val_loss=1.4506 val_qwk=0.2634 val_f1=0.4546 lr=2.00e-05 (58s)
+2026-10-15 21:35:15  INFO   street_deit_base_cls3  [fold 5] full epoch 4/20 train_loss=0.1614 val_loss=1.8135 val_qwk=0.2836 val_f1=0.4288 lr=2.00e-05 (58s)
+2026-10-15 21:36:12  INFO   street_deit_base_cls3  [fold 5] full epoch 5/20 train_loss=0.1069 val_loss=1.9178 val_qwk=0.2870 val_f1=0.4592 lr=2.00e-05 (58s)
+2026-10-15 21:37:10  INFO   street_deit_base_cls3  [fold 5] full epoch 6/20 train_loss=0.0753 val_loss=2.1051 val_qwk=0.3153 val_f1=0.4757 lr=2.00e-05 (58s)
+2026-10-15 21:37:10  INFO   street_deit_base_cls3  [fold 5] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.9329 val_qwk=0.2980
+2026-10-15 21:37:16  INFO   street_deit_base_cls3  [fold 5] test accuracy=0.6168 f1=0.5844 qwk=0.5315 mean_absolute_error=0.3855 one_off_accuracy=0.9977 majority_accuracy=0.5164
+2026-10-15 21:37:16  INFO   street_deit_base_cls3  [fold 6] train=3659 val=389 (fold 7) test=362
+2026-10-15 21:37:17  INFO   street_deit_base_cls3  [fold 6] view=street backbone=deit_base weights=timm/deit_base_patch16_224.fb_in1k
+2026-10-15 21:37:17  INFO   street_deit_base_cls3  [fold 6] phase=full trainable params=86,569,963 lr=2e-05
+2026-10-15 21:38:17  INFO   street_deit_base_cls3  [fold 6] full epoch 1/20 train_loss=0.8122 val_loss=0.8998 val_qwk=0.4184 val_f1=0.5238 lr=2.00e-05 * (60s)
+2026-10-15 21:39:15  INFO   street_deit_base_cls3  [fold 6] full epoch 2/20 train_loss=0.5929 val_loss=1.0144 val_qwk=0.4117 val_f1=0.5233 lr=2.00e-05 (58s)
+2026-10-15 21:40:14  INFO   street_deit_base_cls3  [fold 6] full epoch 3/20 train_loss=0.3233 val_loss=1.5193 val_qwk=0.3687 val_f1=0.4984 lr=2.00e-05 (59s)
+2026-10-15 21:41:13  INFO   street_deit_base_cls3  [fold 6] full epoch 4/20 train_loss=0.1700 val_loss=1.5930 val_qwk=0.3926 val_f1=0.5283 lr=2.00e-05 (58s)
+2026-10-15 21:42:11  INFO   street_deit_base_cls3  [fold 6] full epoch 5/20 train_loss=0.1090 val_loss=1.7772 val_qwk=0.4206 val_f1=0.5334 lr=2.00e-05 (58s)
+2026-10-15 21:43:10  INFO   street_deit_base_cls3  [fold 6] full epoch 6/20 train_loss=0.0878 val_loss=1.9871 val_qwk=0.4338 val_f1=0.5134 lr=2.00e-05 (59s)
+2026-10-15 21:43:10  INFO   street_deit_base_cls3  [fold 6] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.8998 val_qwk=0.4184
+2026-10-15 21:43:15  INFO   street_deit_base_cls3  [fold 6] test accuracy=0.5967 f1=0.4969 qwk=0.3862 mean_absolute_error=0.4116 one_off_accuracy=0.9917 majority_accuracy=0.5276
+2026-10-15 21:43:15  INFO   street_deit_base_cls3  [fold 7] train=3635 val=386 (fold 8) test=389
+2026-10-15 21:43:16  INFO   street_deit_base_cls3  [fold 7] view=street backbone=deit_base weights=timm/deit_base_patch16_224.fb_in1k
+2026-10-15 21:43:16  INFO   street_deit_base_cls3  [fold 7] phase=full trainable params=86,569,963 lr=2e-05
+2026-10-15 21:44:15  INFO   street_deit_base_cls3  [fold 7] full epoch 1/20 train_loss=0.8267 val_loss=0.8983 val_qwk=0.4469 val_f1=0.5223 lr=2.00e-05 * (59s)
+2026-10-15 21:45:12  INFO   street_deit_base_cls3  [fold 7] full epoch 2/20 train_loss=0.6149 val_loss=0.9303 val_qwk=0.4264 val_f1=0.5179 lr=2.00e-05 (58s)
+2026-10-15 21:46:10  INFO   street_deit_base_cls3  [fold 7] full epoch 3/20 train_loss=0.3322 val_loss=1.2425 val_qwk=0.4550 val_f1=0.5379 lr=2.00e-05 (58s)
+2026-10-15 21:47:08  INFO   street_deit_base_cls3  [fold 7] full epoch 4/20 train_loss=0.1570 val_loss=1.4706 val_qwk=0.4170 val_f1=0.5208 lr=2.00e-05 (58s)
+2026-10-15 21:48:06  INFO   street_deit_base_cls3  [fold 7] full epoch 5/20 train_loss=0.1100 val_loss=1.7543 val_qwk=0.3622 val_f1=0.5015 lr=2.00e-05 (58s)
+2026-10-15 21:49:04  INFO   street_deit_base_cls3  [fold 7] full epoch 6/20 train_loss=0.0723 val_loss=1.8136 val_qwk=0.3953 val_f1=0.5219 lr=2.00e-05 (58s)
+2026-10-15 21:49:04  INFO   street_deit_base_cls3  [fold 7] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.8983 val_qwk=0.4469
+2026-10-15 21:49:10  INFO   street_deit_base_cls3  [fold 7] test accuracy=0.5810 f1=0.5483 qwk=0.4462 mean_absolute_error=0.4422 one_off_accuracy=0.9769 majority_accuracy=0.5141
+2026-10-15 21:49:10  INFO   street_deit_base_cls3  [fold 8] train=3599 val=425 (fold 9) test=386
+2026-10-15 21:49:11  INFO   street_deit_base_cls3  [fold 8] view=street backbone=deit_base weights=timm/deit_base_patch16_224.fb_in1k
+2026-10-15 21:49:11  INFO   street_deit_base_cls3  [fold 8] phase=full trainable params=86,569,963 lr=2e-05
+2026-10-15 21:50:09  INFO   street_deit_base_cls3  [fold 8] full epoch 1/20 train_loss=0.8141 val_loss=0.9713 val_qwk=0.4551 val_f1=0.5111 lr=2.00e-05 * (59s)
+2026-10-15 21:51:07  INFO   street_deit_base_cls3  [fold 8] full epoch 2/20 train_loss=0.6000 val_loss=1.1196 val_qwk=0.3993 val_f1=0.4858 lr=2.00e-05 (57s)
+2026-10-15 21:52:04  INFO   street_deit_base_cls3  [fold 8] full epoch 3/20 train_loss=0.3266 val_loss=1.6845 val_qwk=0.3116 val_f1=0.4329 lr=2.00e-05 (57s)
+2026-10-15 21:53:02  INFO   street_deit_base_cls3  [fold 8] full epoch 4/20 train_loss=0.1693 val_loss=2.0501 val_qwk=0.3517 val_f1=0.4591 lr=2.00e-05 (58s)
+2026-10-15 21:53:59  INFO   street_deit_base_cls3  [fold 8] full epoch 5/20 train_loss=0.1061 val_loss=2.0321 val_qwk=0.3468 val_f1=0.4625 lr=2.00e-05 (57s)
+2026-10-15 21:54:57  INFO   street_deit_base_cls3  [fold 8] full epoch 6/20 train_loss=0.0798 val_loss=2.1799 val_qwk=0.3745 val_f1=0.4887 lr=2.00e-05 (57s)
+2026-10-15 21:54:57  INFO   street_deit_base_cls3  [fold 8] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.9713 val_qwk=0.4551
+2026-10-15 21:55:02  INFO   street_deit_base_cls3  [fold 8] test accuracy=0.5674 f1=0.5562 qwk=0.4873 mean_absolute_error=0.4585 one_off_accuracy=0.9741 majority_accuracy=0.5337
+2026-10-15 21:55:03  INFO   street_deit_base_cls3  [fold 9] train=3453 val=532 (fold 0) test=425
+2026-10-15 21:55:03  INFO   street_deit_base_cls3  [fold 9] view=street backbone=deit_base weights=timm/deit_base_patch16_224.fb_in1k
+2026-10-15 21:55:03  INFO   street_deit_base_cls3  [fold 9] phase=full trainable params=86,569,963 lr=2e-05
+2026-10-15 21:56:00  INFO   street_deit_base_cls3  [fold 9] full epoch 1/20 train_loss=0.8116 val_loss=0.8540 val_qwk=0.5212 val_f1=0.5683 lr=2.00e-05 * (57s)
+2026-10-15 21:56:56  INFO   street_deit_base_cls3  [fold 9] full epoch 2/20 train_loss=0.5862 val_loss=0.9342 val_qwk=0.4603 val_f1=0.5315 lr=2.00e-05 (56s)
+2026-10-15 21:57:52  INFO   street_deit_base_cls3  [fold 9] full epoch 3/20 train_loss=0.3176 val_loss=1.2963 val_qwk=0.4196 val_f1=0.4947 lr=2.00e-05 (56s)
+2026-10-15 21:58:48  INFO   street_deit_base_cls3  [fold 9] full epoch 4/20 train_loss=0.1588 val_loss=1.4920 val_qwk=0.4733 val_f1=0.5403 lr=2.00e-05 (56s)
+2026-10-15 21:59:44  INFO   street_deit_base_cls3  [fold 9] full epoch 5/20 train_loss=0.1017 val_loss=1.7597 val_qwk=0.5359 val_f1=0.5383 lr=2.00e-05 (56s)
+2026-10-15 22:00:39  INFO   street_deit_base_cls3  [fold 9] full epoch 6/20 train_loss=0.0835 val_loss=1.9954 val_qwk=0.4385 val_f1=0.5097 lr=2.00e-05 (56s)
+2026-10-15 22:00:39  INFO   street_deit_base_cls3  [fold 9] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.8540 val_qwk=0.5212
+2026-10-15 22:00:46  INFO   street_deit_base_cls3  [fold 9] test accuracy=0.5647 f1=0.5317 qwk=0.4398 mean_absolute_error=0.4541 one_off_accuracy=0.9812 majority_accuracy=0.5012
+2026-10-15 22:00:46  INFO   street_deit_base_cls3  [summary] 10 folds -> results/cls_grid/street_deit_base_cls3/summary.csv

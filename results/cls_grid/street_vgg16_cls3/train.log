@@ -1,0 +1,114 @@
+2026-10-15 22:00:50  INFO   street_vgg16_cls3  run=street_vgg16_cls3 view=street device=cuda points=4410 with images=4410
+2026-10-15 22:00:50  INFO   street_vgg16_cls3  [fold 0] train=3375 val=503 (fold 1) test=532
+2026-10-15 22:00:51  INFO   street_vgg16_cls3  [fold 0] view=street backbone=vgg16 weights=torchvision IMAGENET1K
+2026-10-15 22:00:51  INFO   street_vgg16_cls3  [fold 0] phase=full trainable params=138,369,835 lr=0.001
+2026-10-15 22:01:45  INFO   street_vgg16_cls3  [fold 0] full epoch 1/20 train_loss=0.8647 val_loss=0.8068 val_qwk=0.6211 val_f1=0.6670 lr=1.00e-03 * (54s)
+2026-10-15 22:02:38  INFO   street_vgg16_cls3  [fold 0] full epoch 2/20 train_loss=0.7636 val_loss=0.8194 val_qwk=0.5661 val_f1=0.6205 lr=1.00e-03 (53s)
+2026-10-15 22:03:31  INFO   street_vgg16_cls3  [fold 0] full epoch 3/20 train_loss=0.6283 val_loss=1.0499 val_qwk=0.5168 val_f1=0.5508 lr=1.00e-03 (53s)
+2026-10-15 22:04:24  INFO   street_vgg16_cls3  [fold 0] full epoch 4/20 train_loss=0.4276 val_loss=1.2706 val_qwk=0.5330 val_f1=0.5984 lr=1.00e-03 (53s)
+2026-10-15 22:05:17  INFO   street_vgg16_cls3  [fold 0] full epoch 5/20 train_loss=0.2656 val_loss=1.7400 val_qwk=0.5174 val_f1=0.5326 lr=1.00e-03 (53s)
+2026-10-15 22:06:09  INFO   street_vgg16_cls3  [fold 0] full epoch 6/20 train_loss=0.1671 val_loss=1.7590 val_qwk=0.5504 val_f1=0.5757 lr=1.00e-03 (53s)
+2026-10-15 22:06:09  INFO   street_vgg16_cls3  [fold 0] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.8068 val_qwk=0.6211
+2026-10-15 22:06:15  INFO   street_vgg16_cls3  [fold 0] test accuracy=0.5733 f1=0.5545 qwk=0.5089 mean_absolute_error=0.4323 one_off_accuracy=0.9944 majority_accuracy=0.4868
+2026-10-15 22:06:15  INFO   street_vgg16_cls3  [fold 1] train=3443 val=464 (fold 2) test=503
+2026-10-15 22:06:16  INFO   street_vgg16_cls3  [fold 1] view=street backbone=vgg16 weights=torchvision IMAGENET1K
+2026-10-15 22:06:16  INFO   street_vgg16_cls3  [fold 1] phase=full trainable params=138,369,835 lr=0.001
+2026-10-15 22:07:11  INFO   street_vgg16_cls3  [fold 1] full epoch 1/20 train_loss=0.8583 val_loss=0.8238 val_qwk=0.5009 val_f1=0.5990 lr=1.00e-03 * (54s)
+2026-10-15 22:08:04  INFO   street_vgg16_cls3  [fold 1] full epoch 2/20 train_loss=0.7481 val_loss=0.8407 val_qwk=0.5031 val_f1=0.5987 lr=1.00e-03 (54s)
+2026-10-15 22:08:58  INFO   street_vgg16_cls3  [fold 1] full epoch 3/20 train_loss=0.6114 val_loss=1.1030 val_qwk=0.3921 val_f1=0.5077 lr=1.00e-03 (54s)
+2026-10-15 22:09:52  INFO   street_vgg16_cls3  [fold 1] full epoch 4/20 train_loss=0.4142 val_loss=1.1494 val_qwk=0.4347 val_f1=0.5419 lr=1.00e-03 (54s)
+2026-10-15 22:10:46  INFO   street_vgg16_cls3  [fold 1] full epoch 5/20 train_loss=0.2521 val_loss=1.4240 val_qwk=0.4037 val_f1=0.5326 lr=1.00e-03 (54s)
+2026-10-15 22:11:39  INFO   street_vgg16_cls3  [fold 1] full epoch 6/20 train_loss=0.1664 val_loss=1.8504 val_qwk=0.4436 val_f1=0.5525 lr=1.00e-03 (54s)
+2026-10-15 22:11:39  INFO   street_vgg16_cls3  [fold 1] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.8238 val_qwk=0.5009
+2026-10-15 22:11:45  INFO   street_vgg16_cls3  [fold 1] test accuracy=0.6561 f1=0.6548 qwk=0.6115 mean_absolute_error=0.3618 one_off_accuracy=0.9821 majority_accuracy=0.4672
+2026-10-15 22:11:45  INFO   street_vgg16_cls3  [fold 2] train=3462 val=484 (fold 3) test=464
+2026-10-15 22:11:46  INFO   street_vgg16_cls3  [fold 2] view=street backbone=vgg16 weights=torchvision IMAGENET1K
+2026-10-15 22:11:46  INFO   street_vgg16_cls3  [fold 2] phase=full trainable params=138,369,835 lr=0.001
+2026-10-15 22:12:41  INFO   street_vgg16_cls3  [fold 2] full epoch 1/20 train_loss=0.8524 val_loss=0.9142 val_qwk=0.4775 val_f1=0.5729 lr=1.00e-03 * (55s)
+2026-10-15 22:13:35  INFO   street_vgg16_cls3  [fold 2] full epoch 2/20 train_loss=0.7511 val_loss=0.9312 val_qwk=0.4260 val_f1=0.5443 lr=1.00e-03 (54s)
+2026-10-15 22:14:29  INFO   street_vgg16_cls3  [fold 2] full epoch 3/20 train_loss=0.6095 val_loss=1.1557 val_qwk=0.3217 val_f1=0.4462 lr=1.00e-03 (54s)
+2026-10-15 22:15:23  INFO   street_vgg16_cls3  [fold 2] full epoch 4/20 train_loss=0.4255 val_loss=1.3583 val_qwk=0.4088 val_f1=0.5347 lr=1.00e-03 (54s)
+2026-10-15 22:16:18  INFO   street_vgg16_cls3  [fold 2] full epoch 5/20 train_loss=0.2679 val_loss=1.4222 val_qwk=0.3934 val_f1=0.5128 lr=1.00e-03 (54s)
+2026-10-15 22:17:12  INFO   street_vgg16_cls3  [fold 2] full epoch 6/20 train_loss=0.1856 val_loss=1.9177 val_qwk=0.4004 val_f1=0.5450 lr=1.00e-03 (54s)
+2026-10-15 22:17:12  INFO   street_vgg16_cls3  [fold 2] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.9142 val_qwk=0.4775
+2026-10-15 22:17:17  INFO   street_vgg16_cls3  [fold 2] test accuracy=0.5905 f1=0.5841 qwk=0.5124 mean_absolute_error=0.4375 one_off_accuracy=0.9720 majority_accuracy=0.5431
+2026-10-15 22:17:17  INFO   street_vgg16_cls3  [fold 3] train=3489 val=437 (fold 4) test=484
+2026-10-15 22:17:18  INFO   street_vgg16_cls3  [fold 3] view=street backbone=vgg16 weights=torchvision IMAGENET1K
+2026-10-15 22:17:18  INFO   street_vgg16_cls3  [fold 3] phase=full trainable params=138,369,835 lr=0.001
+2026-10-15 22:18:13  INFO   street_vgg16_cls3  [fold 3] full epoch 1/20 train_loss=0.8572 val_loss=0.8238 val_qwk=0.5445 val_f1=0.5958 lr=1.00e-03 * (55s)
+2026-10-15 22:19:07  INFO   street_vgg16_cls3  [fold 3] full epoch 2/20 train_loss=0.7632 val_loss=0.8150 val_qwk=0.5583 val_f1=0.6036 lr=1.00e-03 * (54s)
+2026-10-15 22:20:02  INFO   street_vgg16_cls3  [fold 3] full epoch 3/20 train_loss=0.6161 val_loss=1.0335 val_qwk=0.5274 val_f1=0.5499 lr=1.00e-03 (54s)
+2026-10-15 22:20:56  INFO   street_vgg16_cls3  [fold 3] full epoch 4/20 train_loss=0.4354 val_loss=1.0271 val_qwk=0.5394 val_f1=0.6133 lr=1.00e-03 (54s)
+2026-10-15 22:21:50  INFO   street_vgg16_cls3  [fold 3] full epoch 5/20 train_loss=0.2623 val_loss=1.3940 val_qwk=0.4830 val_f1=0.5543 lr=1.00e-03 (54s)
+2026-10-15 22:22:45  INFO   street_vgg16_cls3  [fold 3] full epoch 6/20 train_loss=0.1904 val_loss=1.3864 val_qwk=0.4918 val_f1=0.5619 lr=1.00e-03 (54s)
+2026-10-15 22:23:39  INFO   street_vgg16_cls3  [fold 3] full epoch 7/20 train_loss=0.1337 val_loss=1.9349 val_qwk=0.4672 val_f1=0.5473 lr=1.00e-03 (54s)
+2026-10-15 22:23:39  INFO   street_vgg16_cls3  [fold 3] full: early stop after 7 epochs, best so far epoch 2 (full) val_loss=0.8150 val_qwk=0.5583
+2026-10-15 22:23:45  INFO   street_vgg16_cls3  [fold 3] test accuracy=0.5992 f1=0.5623 qwk=0.4378 mean_absolute_error=0.4277 one_off_accuracy=0.9731 majority_accuracy=0.5310
+2026-10-15 22:23:45  INFO   street_vgg16_cls3  [fold 4] train=3545 val=428 (fold 5) test=437
+2026-10-15 22:23:45  INFO   street_vgg16_cls3  [fold 4] view=street backbone=vgg16 weights=torchvision IMAGENET1K
+2026-10-15 22:23:45  INFO   street_vgg16_cls3  [fold 4] phase=full trainable params=138,369,835 lr=0.001
+2026-10-15 22:24:41  INFO   street_vgg16_cls3  [fold 4] full epoch 1/20 train_loss=0.8646 val_loss=0.8333 val_qwk=0.5659 val_f1=0.5981 lr=1.00e-03 * (56s)
+2026-10-15 22:25:36  INFO   street_vgg16_cls3  [fold 4] full epoch 2/20 train_loss=0.7555 val_loss=0.8485 val_qwk=0.5419 val_f1=0.5655 lr=1.00e-03 (55s)
+2026-10-15 22:26:32  INFO   street_vgg16_cls3  [fold 4] full epoch 3/20 train_loss=0.6106 val_loss=1.1128 val_qwk=0.5108 val_f1=0.5302 lr=1.00e-03 (55s)
+2026-10-15 22:27:26  INFO   street_vgg16_cls3  [fold 4] full epoch 4/20 train_loss=0.4065 val_loss=1.2941 val_qwk=0.4851 val_f1=0.5365 lr=1.00e-03 (55s)
+2026-10-15 22:28:22  INFO   street_vgg16_cls3  [fold 4] full epoch 5/20 train_loss=0.2494 val_loss=1.5627 val_qwk=0.4710 val_f1=0.5464 lr=1.00e-03 (55s)
+2026-10-15 22:29:17  INFO   street_vgg16_cls3  [fold 4] full epoch 6/20 train_loss=0.1607 val_loss=1.7278 val_qwk=0.5081 val_f1=0.5494 lr=1.00e-03 (55s)
+2026-10-15 22:29:17  INFO   street_vgg16_cls3  [fold 4] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.8333 val_qwk=0.5659
+2026-10-15 22:29:22  INFO   street_vgg16_cls3  [fold 4] test accuracy=0.6339 f1=0.6232 qwk=0.5681 mean_absolute_error=0.3799 one_off_accuracy=0.9863 majority_accuracy=0.5011
+2026-10-15 22:29:22  INFO   street_vgg16_cls3  [fold 5] train=3620 val=362 (fold 6) test=428
+2026-10-15 22:29:22  INFO   street_vgg16_cls3  [fold 5] view=street backbone=vgg16 weights=torchvision IMAGENET1K
+2026-10-15 22:29:22  INFO   street_vgg16_cls3  [fold 5] phase=full trainable params=138,369,835 lr=0.001
+2026-10-15 22:30:19  INFO   street_vgg16_cls3  [fold 5] full epoch 1/20 train_loss=0.8546 val_loss=0.8839 val_qwk=0.3130 val_f1=0.4429 lr=1.00e-03 * (57s)
+2026-10-15 22:31:15  INFO   street_vgg16_cls3  [fold 5] full epoch 2/20 train_loss=0.7508 val_loss=0.9280 val_qwk=0.3553 val_f1=0.4308 lr=1.00e-03 (56s)
+2026-10-15 22:32:11  INFO   street_vgg16_cls3  [fold 5] full epoch 3/20 train_loss=0.6048 val_loss=1.1689 val_qwk=0.3249 val_f1=0.4478 lr=1.00e-03 (56s)
+2026-10-15 22:33:07  INFO   street_vgg16_cls3  [fold 5] full epoch 4/20 train_loss=0.4225 val_loss=1.6659 val_qwk=0.2054 val_f1=0.3623 lr=1.00e-03 (56s)
+2026-10-15 22:34:03  INFO   street_vgg16_cls3  [fold 5] full epoch 5/20 train_loss=0.2455 val_loss=1.8102 val_qwk=0.3295 val_f1=0.4610 lr=1.00e-03 (56s)
+2026-10-15 22:34:59  INFO   street_vgg16_cls3  [fold 5] full epoch 6/20 train_loss=0.1642 val_loss=1.8747 val_qwk=0.3147 val_f1=0.4551 lr=1.00e-03 (56s)
+2026-10-15 22:34:59  INFO   street_vgg16_cls3  [fold 5] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.8839 val_qwk=0.3130
+2026-10-15 22:35:04  INFO   street_vgg16_cls3  [fold 5] test accuracy=0.6215 f1=0.5828 qwk=0.5162 mean_absolute_error=0.3832 one_off_accuracy=0.9953 majority_accuracy=0.5164
+2026-10-15 22:35:04  INFO   street_vgg16_cls3  [fold 6] train=3659 val=389 (fold 7) test=362
+2026-10-15 22:35:04  INFO   street_vgg16_cls3  [fold 6] view=street backbone=vgg16 weights=torchvision IMAGENET1K
+2026-10-15 22:35:04  INFO   street_vgg16_cls3  [fold 6] phase=full trainable params=138,369,835 lr=0.001
+2026-10-15 22:36:02  INFO   street_vgg16_cls3  [fold 6] full epoch 1/20 train_loss=0.8464 val_loss=0.9266 val_qwk=0.4257 val_f1=0.5254 lr=1.00e-03 * (57s)
+2026-10-15 22:36:59  INFO   street_vgg16_cls3  [fold 6] full epoch 2/20 train_loss=0.7441 val_loss=0.9119 val_qwk=0.4483 val_f1=0.5232 lr=1.00e-03 * (57s)
+2026-10-15 22:37:55  INFO   street_vgg16_cls3  [fold 6] full epoch 3/20 train_loss=0.6029 val_loss=1.1427 val_qwk=0.3976 val_f1=0.5082 lr=1.00e-03 (57s)
+2026-10-15 22:38:52  INFO   street_vgg16_cls3  [fold 6] full epoch 4/20 train_loss=0.4073 val_loss=1.4921 val_qwk=0.3989 val_f1=0.4830 lr=1.00e-03 (57s)
+2026-10-15 22:39:48  INFO   street_vgg16_cls3  [fold 6] full epoch 5/20 train_loss=0.2694 val_loss=1.9891 val_qwk=0.4206 val_f1=0.5016 lr=1.00e-03 (57s)
+2026-10-15 22:40:45  INFO   street_vgg16_cls3  [fold 6] full epoch 6/20 train_loss=0.1648 val_loss=3.1146 val_qwk=0.3825 val_f1=0.4349 lr=1.00e-03 (57s)
+2026-10-15 22:41:42  INFO   street_vgg16_cls3  [fold 6] full epoch 7/20 train_loss=0.1269 val_loss=1.9996 val_qwk=0.3450 val_f1=0.5040 lr=1.00e-03 (57s)
+2026-10-15 22:41:42  INFO   street_vgg16_cls3  [fold 6] full: early stop after 7 epochs, best so far epoch 2 (full) val_loss=0.9119 val_qwk=0.4483
+2026-10-15 22:41:46  INFO   street_vgg16_cls3  [fold 6] test accuracy=0.5994 f1=0.5361 qwk=0.4283 mean_absolute_error=0.4171 one_off_accuracy=0.9834 majority_accuracy=0.5276
+2026-10-15 22:41:46  INFO   street_vgg16_cls3  [fold 7] train=3635 val=386 (fold 8) test=389
+2026-10-15 22:41:47  INFO   street_vgg16_cls3  [fold 7] view=street backbone=vgg16 weights=torchvision IMAGENET1K
+2026-10-15 22:41:47  INFO   street_vgg16_cls3  [fold 7] phase=full trainable params=138,369,835 lr=0.001
+2026-10-15 22:42:44  INFO   street_vgg16_cls3  [fold 7] full epoch 1/20 train_loss=0.8564 val_loss=0.8865 val_qwk=0.4704 val_f1=0.5486 lr=1.00e-03 * (57s)
+2026-10-15 22:43:40  INFO   street_vgg16_cls3  [fold 7] full epoch 2/20 train_loss=0.7525 val_loss=0.8907 val_qwk=0.4843 val_f1=0.5423 lr=1.00e-03 (56s)
+2026-10-15 22:44:37  INFO   street_vgg16_cls3  [fold 7] full epoch 3/20 train_loss=0.6116 val_loss=0.9828 val_qwk=0.4003 val_f1=0.5051 lr=1.00e-03 (56s)
+2026-10-15 22:45:33  INFO   street_vgg16_cls3  [fold 7] full epoch 4/20 train_loss=0.4220 val_loss=1.1898 val_qwk=0.4197 val_f1=0.5110 lr=1.00e-03 (56s)
+2026-10-15 22:46:29  INFO   street_vgg16_cls3  [fold 7] full epoch 5/20 train_loss=0.2591 val_loss=1.9349 val_qwk=0.3888 val_f1=0.4899 lr=1.00e-03 (56s)
+2026-10-15 22:47:26  INFO   street_vgg16_cls3  [fold 7] full epoch 6/20 train_loss=0.1748 val_loss=1.7896 val_qwk=0.3705 val_f1=0.4759 lr=1.00e-03 (56s)
+2026-10-15 22:47:26  INFO   street_vgg16_cls3  [fold 7] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.8865 val_qwk=0.4704
+2026-10-15 22:47:30  INFO   street_vgg16_cls3  [fold 7] test accuracy=0.5861 f1=0.5629 qwk=0.4631 mean_absolute_error=0.4422 one_off_accuracy=0.9717 majority_accuracy=0.5141
+2026-10-15 22:47:30  INFO   street_vgg16_cls3  [fold 8] train=3599 val=425 (fold 9) test=386
+2026-10-15 22:47:31  INFO   street_vgg16_cls3  [fold 8] view=street backbone=vgg16 weights=torchvision IMAGENET1K
+2026-10-15 22:47:31  INFO   street_vgg16_cls3  [fold 8] phase=full trainable params=138,369,835 lr=0.001
+2026-10-15 22:48:28  INFO   street_vgg16_cls3  [fold 8] full epoch 1/20 train_loss=0.8450 val_loss=0.9821 val_qwk=0.4482 val_f1=0.5022 lr=1.00e-03 * (57s)
+2026-10-15 22:49:23  INFO   street_vgg16_cls3  [fold 8] full epoch 2/20 train_loss=0.7478 val_loss=1.0356 val_qwk=0.4127 val_f1=0.5019 lr=1.00e-03 (56s)
+2026-10-15 22:50:19  INFO   street_vgg16_cls3  [fold 8] full epoch 3/20 train_loss=0.6092 val_loss=1.1093 val_qwk=0.3300 val_f1=0.4495 lr=1.00e-03 (56s)
+2026-10-15 22:51:15  INFO   street_vgg16_cls3  [fold 8] full epoch 4/20 train_loss=0.4009 val_loss=1.4196 val_qwk=0.3992 val_f1=0.5034 lr=1.00e-03 (56s)
+2026-10-15 22:52:11  INFO   street_vgg16_cls3  [fold 8] full epoch 5/20 train_loss=0.2644 val_loss=1.8031 val_qwk=0.3218 val_f1=0.4462 lr=1.00e-03 (56s)
+2026-10-15 22:53:07  INFO   street_vgg16_cls3  [fold 8] full epoch 6/20 train_loss=0.1756 val_loss=1.8409 val_qwk=0.3546 val_f1=0.4833 lr=1.00e-03 (56s)
+2026-10-15 22:53:07  INFO   street_vgg16_cls3  [fold 8] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.9821 val_qwk=0.4482
+2026-10-15 22:53:12  INFO   street_vgg16_cls3  [fold 8] test accuracy=0.5285 f1=0.5280 qwk=0.4783 mean_absolute_error=0.5000 one_off_accuracy=0.9715 majority_accuracy=0.5337
+2026-10-15 22:53:12  INFO   street_vgg16_cls3  [fold 9] train=3453 val=532 (fold 0) test=425
+2026-10-15 22:53:13  INFO   street_vgg16_cls3  [fold 9] view=street backbone=vgg16 weights=torchvision IMAGENET1K
+2026-10-15 22:53:13  INFO   street_vgg16_cls3  [fold 9] phase=full trainable params=138,369,835 lr=0.001
+2026-10-15 22:54:08  INFO   street_vgg16_cls3  [fold 9] full epoch 1/20 train_loss=0.8464 val_loss=0.8624 val_qwk=0.4980 val_f1=0.5476 lr=1.00e-03 * (55s)
+2026-10-15 22:55:02  INFO   street_vgg16_cls3  [fold 9] full epoch 2/20 train_loss=0.7534 val_loss=0.8719 val_qwk=0.4876 val_f1=0.5646 lr=1.00e-03 (54s)
+2026-10-15 22:55:56  INFO   street_vgg16_cls3  [fold 9] full epoch 3/20 train_loss=0.6192 val_loss=1.0852 val_qwk=0.3721 val_f1=0.4611 lr=1.00e-03 (54s)
+2026-10-15 22:56:50  INFO   street_vgg16_cls3  [fold 9] full epoch 4/20 train_loss=0.4319 val_loss=1.1299 val_qwk=0.4665 val_f1=0.5227 lr=1.00e-03 (54s)
+2026-10-15 22:57:45  INFO   street_vgg16_cls3  [fold 9] full epoch 5/20 train_loss=0.2595 val_loss=1.6060 val_qwk=0.4025 val_f1=0.4535 lr=1.00e-03 (54s)
+2026-10-15 22:58:39  INFO   street_vgg16_cls3  [fold 9] full epoch 6/20 train_loss=0.1895 val_loss=1.5449 val_qwk=0.4244 val_f1=0.5071 lr=1.00e-03 (54s)
+2026-10-15 22:58:39  INFO   street_vgg16_cls3  [fold 9] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.8624 val_qwk=0.4980
+2026-10-15 22:58:44  INFO   street_vgg16_cls3  [fold 9] test accuracy=0.5624 f1=0.5220 qwk=0.4402 mean_absolute_error=0.4612 one_off_accuracy=0.9765 majority_accuracy=0.5012
+2026-10-15 22:58:44  INFO   street_vgg16_cls3  [summary] 10 folds -> results/cls_grid/street_vgg16_cls3/summary.csv

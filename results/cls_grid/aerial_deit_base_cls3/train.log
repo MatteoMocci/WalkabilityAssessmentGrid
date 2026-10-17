@@ -1,0 +1,112 @@
+2026-10-16 01:04:59  INFO   aerial_deit_base_cls3  run=aerial_deit_base_cls3 view=aerial device=cuda points=4410 with images=4410
+2026-10-16 01:04:59  INFO   aerial_deit_base_cls3  [fold 0] train=3375 val=503 (fold 1) test=532
+2026-10-16 01:05:00  INFO   aerial_deit_base_cls3  [fold 0] view=aerial backbone=deit_base weights=timm/deit_base_patch16_224.fb_in1k
+2026-10-16 01:05:01  INFO   aerial_deit_base_cls3  [fold 0] phase=full trainable params=86,569,963 lr=2e-05
+2026-10-16 01:05:25  INFO   aerial_deit_base_cls3  [fold 0] full epoch 1/20 train_loss=0.8820 val_loss=0.9376 val_qwk=0.3733 val_f1=0.4659 lr=2.00e-05 * (24s)
+2026-10-16 01:05:44  INFO   aerial_deit_base_cls3  [fold 0] full epoch 2/20 train_loss=0.7006 val_loss=1.0283 val_qwk=0.4273 val_f1=0.5047 lr=2.00e-05 (20s)
+2026-10-16 01:06:04  INFO   aerial_deit_base_cls3  [fold 0] full epoch 3/20 train_loss=0.4784 val_loss=1.2615 val_qwk=0.3629 val_f1=0.4672 lr=2.00e-05 (20s)
+2026-10-16 01:06:24  INFO   aerial_deit_base_cls3  [fold 0] full epoch 4/20 train_loss=0.3296 val_loss=1.4432 val_qwk=0.4010 val_f1=0.4843 lr=2.00e-05 (20s)
+2026-10-16 01:06:44  INFO   aerial_deit_base_cls3  [fold 0] full epoch 5/20 train_loss=0.2496 val_loss=1.6851 val_qwk=0.3758 val_f1=0.4721 lr=2.00e-05 (20s)
+2026-10-16 01:07:04  INFO   aerial_deit_base_cls3  [fold 0] full epoch 6/20 train_loss=0.2002 val_loss=1.7581 val_qwk=0.4160 val_f1=0.4844 lr=2.00e-05 (20s)
+2026-10-16 01:07:04  INFO   aerial_deit_base_cls3  [fold 0] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.9376 val_qwk=0.3733
+2026-10-16 01:07:06  INFO   aerial_deit_base_cls3  [fold 0] test accuracy=0.4793 f1=0.4234 qwk=0.3035 mean_absolute_error=0.5432 one_off_accuracy=0.9774 majority_accuracy=0.4868
+2026-10-16 01:07:06  INFO   aerial_deit_base_cls3  [fold 1] train=3443 val=464 (fold 2) test=503
+2026-10-16 01:07:07  INFO   aerial_deit_base_cls3  [fold 1] view=aerial backbone=deit_base weights=timm/deit_base_patch16_224.fb_in1k
+2026-10-16 01:07:07  INFO   aerial_deit_base_cls3  [fold 1] phase=full trainable params=86,569,963 lr=2e-05
+2026-10-16 01:07:28  INFO   aerial_deit_base_cls3  [fold 1] full epoch 1/20 train_loss=0.8907 val_loss=0.8726 val_qwk=0.4099 val_f1=0.5143 lr=2.00e-05 * (21s)
+2026-10-16 01:07:48  INFO   aerial_deit_base_cls3  [fold 1] full epoch 2/20 train_loss=0.6921 val_loss=0.9899 val_qwk=0.3960 val_f1=0.5078 lr=2.00e-05 (20s)
+2026-10-16 01:08:08  INFO   aerial_deit_base_cls3  [fold 1] full epoch 3/20 train_loss=0.4573 val_loss=1.1955 val_qwk=0.3786 val_f1=0.4868 lr=2.00e-05 (20s)
+2026-10-16 01:08:28  INFO   aerial_deit_base_cls3  [fold 1] full epoch 4/20 train_loss=0.2958 val_loss=1.4299 val_qwk=0.4063 val_f1=0.5015 lr=2.00e-05 (20s)
+2026-10-16 01:08:49  INFO   aerial_deit_base_cls3  [fold 1] full epoch 5/20 train_loss=0.2334 val_loss=1.4801 val_qwk=0.3616 val_f1=0.4854 lr=2.00e-05 (20s)
+2026-10-16 01:09:09  INFO   aerial_deit_base_cls3  [fold 1] full epoch 6/20 train_loss=0.1924 val_loss=1.6725 val_qwk=0.3505 val_f1=0.4704 lr=2.00e-05 (20s)
+2026-10-16 01:09:09  INFO   aerial_deit_base_cls3  [fold 1] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.8726 val_qwk=0.4099
+2026-10-16 01:09:11  INFO   aerial_deit_base_cls3  [fold 1] test accuracy=0.5606 f1=0.5330 qwk=0.4658 mean_absolute_error=0.4513 one_off_accuracy=0.9881 majority_accuracy=0.4672
+2026-10-16 01:09:11  INFO   aerial_deit_base_cls3  [fold 2] train=3462 val=484 (fold 3) test=464
+2026-10-16 01:09:12  INFO   aerial_deit_base_cls3  [fold 2] view=aerial backbone=deit_base weights=timm/deit_base_patch16_224.fb_in1k
+2026-10-16 01:09:12  INFO   aerial_deit_base_cls3  [fold 2] phase=full trainable params=86,569,963 lr=2e-05
+2026-10-16 01:09:33  INFO   aerial_deit_base_cls3  [fold 2] full epoch 1/20 train_loss=0.8849 val_loss=0.9676 val_qwk=0.3904 val_f1=0.4916 lr=2.00e-05 * (21s)
+2026-10-16 01:09:53  INFO   aerial_deit_base_cls3  [fold 2] full epoch 2/20 train_loss=0.6960 val_loss=1.0615 val_qwk=0.3380 val_f1=0.4421 lr=2.00e-05 (20s)
+2026-10-16 01:10:14  INFO   aerial_deit_base_cls3  [fold 2] full epoch 3/20 train_loss=0.4623 val_loss=1.1965 val_qwk=0.3353 val_f1=0.4836 lr=2.00e-05 (20s)
+2026-10-16 01:10:34  INFO   aerial_deit_base_cls3  [fold 2] full epoch 4/20 train_loss=0.3018 val_loss=1.4719 val_qwk=0.3678 val_f1=0.4785 lr=2.00e-05 (20s)
+2026-10-16 01:10:54  INFO   aerial_deit_base_cls3  [fold 2] full epoch 5/20 train_loss=0.2440 val_loss=1.5863 val_qwk=0.3738 val_f1=0.4798 lr=2.00e-05 (20s)
+2026-10-16 01:11:14  INFO   aerial_deit_base_cls3  [fold 2] full epoch 6/20 train_loss=0.2014 val_loss=1.5660 val_qwk=0.4095 val_f1=0.5286 lr=2.00e-05 (20s)
+2026-10-16 01:11:14  INFO   aerial_deit_base_cls3  [fold 2] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.9676 val_qwk=0.3904
+2026-10-16 01:11:17  INFO   aerial_deit_base_cls3  [fold 2] test accuracy=0.4914 f1=0.5070 qwk=0.4373 mean_absolute_error=0.5517 one_off_accuracy=0.9569 majority_accuracy=0.5431
+2026-10-16 01:11:17  INFO   aerial_deit_base_cls3  [fold 3] train=3489 val=437 (fold 4) test=484
+2026-10-16 01:11:18  INFO   aerial_deit_base_cls3  [fold 3] view=aerial backbone=deit_base weights=timm/deit_base_patch16_224.fb_in1k
+2026-10-16 01:11:18  INFO   aerial_deit_base_cls3  [fold 3] phase=full trainable params=86,569,963 lr=2e-05
+2026-10-16 01:11:39  INFO   aerial_deit_base_cls3  [fold 3] full epoch 1/20 train_loss=0.8859 val_loss=0.8782 val_qwk=0.3812 val_f1=0.5039 lr=2.00e-05 * (21s)
+2026-10-16 01:11:59  INFO   aerial_deit_base_cls3  [fold 3] full epoch 2/20 train_loss=0.7122 val_loss=0.9334 val_qwk=0.4823 val_f1=0.5684 lr=2.00e-05 (20s)
+2026-10-16 01:12:20  INFO   aerial_deit_base_cls3  [fold 3] full epoch 3/20 train_loss=0.4904 val_loss=1.1020 val_qwk=0.3972 val_f1=0.5220 lr=2.00e-05 (20s)
+2026-10-16 01:12:40  INFO   aerial_deit_base_cls3  [fold 3] full epoch 4/20 train_loss=0.3214 val_loss=1.2774 val_qwk=0.4363 val_f1=0.5441 lr=2.00e-05 (21s)
+2026-10-16 01:13:01  INFO   aerial_deit_base_cls3  [fold 3] full epoch 5/20 train_loss=0.2345 val_loss=1.5180 val_qwk=0.3581 val_f1=0.4827 lr=2.00e-05 (20s)
+2026-10-16 01:13:21  INFO   aerial_deit_base_cls3  [fold 3] full epoch 6/20 train_loss=0.1912 val_loss=1.6475 val_qwk=0.3884 val_f1=0.5080 lr=2.00e-05 (20s)
+2026-10-16 01:13:21  INFO   aerial_deit_base_cls3  [fold 3] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.8782 val_qwk=0.3812
+2026-10-16 01:13:23  INFO   aerial_deit_base_cls3  [fold 3] test accuracy=0.5599 f1=0.5169 qwk=0.4054 mean_absolute_error=0.4587 one_off_accuracy=0.9814 majority_accuracy=0.5310
+2026-10-16 01:13:23  INFO   aerial_deit_base_cls3  [fold 4] train=3545 val=428 (fold 5) test=437
+2026-10-16 01:13:24  INFO   aerial_deit_base_cls3  [fold 4] view=aerial backbone=deit_base weights=timm/deit_base_patch16_224.fb_in1k
+2026-10-16 01:13:24  INFO   aerial_deit_base_cls3  [fold 4] phase=full trainable params=86,569,963 lr=2e-05
+2026-10-16 01:13:46  INFO   aerial_deit_base_cls3  [fold 4] full epoch 1/20 train_loss=0.8896 val_loss=0.8988 val_qwk=0.3696 val_f1=0.4445 lr=2.00e-05 * (22s)
+2026-10-16 01:14:07  INFO   aerial_deit_base_cls3  [fold 4] full epoch 2/20 train_loss=0.7117 val_loss=1.0101 val_qwk=0.4388 val_f1=0.4958 lr=2.00e-05 (21s)
+2026-10-16 01:14:27  INFO   aerial_deit_base_cls3  [fold 4] full epoch 3/20 train_loss=0.4890 val_loss=1.0860 val_qwk=0.4098 val_f1=0.5390 lr=2.00e-05 (21s)
+2026-10-16 01:14:48  INFO   aerial_deit_base_cls3  [fold 4] full epoch 4/20 train_loss=0.3213 val_loss=1.2756 val_qwk=0.3424 val_f1=0.4990 lr=2.00e-05 (21s)
+2026-10-16 01:15:09  INFO   aerial_deit_base_cls3  [fold 4] full epoch 5/20 train_loss=0.2420 val_loss=1.4917 val_qwk=0.3992 val_f1=0.5227 lr=2.00e-05 (21s)
+2026-10-16 01:15:29  INFO   aerial_deit_base_cls3  [fold 4] full epoch 6/20 train_loss=0.1986 val_loss=1.5241 val_qwk=0.3581 val_f1=0.5029 lr=2.00e-05 (21s)
+2026-10-16 01:15:29  INFO   aerial_deit_base_cls3  [fold 4] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.8988 val_qwk=0.3696
+2026-10-16 01:15:31  INFO   aerial_deit_base_cls3  [fold 4] test accuracy=0.5332 f1=0.4538 qwk=0.3309 mean_absolute_error=0.4920 one_off_accuracy=0.9748 majority_accuracy=0.5011
+2026-10-16 01:15:32  INFO   aerial_deit_base_cls3  [fold 5] train=3620 val=362 (fold 6) test=428
+2026-10-16 01:15:32  INFO   aerial_deit_base_cls3  [fold 5] view=aerial backbone=deit_base weights=timm/deit_base_patch16_224.fb_in1k
+2026-10-16 01:15:32  INFO   aerial_deit_base_cls3  [fold 5] phase=full trainable params=86,569,963 lr=2e-05
+2026-10-16 01:15:54  INFO   aerial_deit_base_cls3  [fold 5] full epoch 1/20 train_loss=0.8810 val_loss=1.0240 val_qwk=0.1847 val_f1=0.3502 lr=2.00e-05 * (22s)
+2026-10-16 01:16:15  INFO   aerial_deit_base_cls3  [fold 5] full epoch 2/20 train_loss=0.6988 val_loss=1.0350 val_qwk=0.2892 val_f1=0.4351 lr=2.00e-05 (21s)
+2026-10-16 01:16:36  INFO   aerial_deit_base_cls3  [fold 5] full epoch 3/20 train_loss=0.4613 val_loss=1.3331 val_qwk=0.2440 val_f1=0.3866 lr=2.00e-05 (21s)
+2026-10-16 01:16:57  INFO   aerial_deit_base_cls3  [fold 5] full epoch 4/20 train_loss=0.2968 val_loss=1.5684 val_qwk=0.2648 val_f1=0.4103 lr=2.00e-05 (21s)
+2026-10-16 01:17:18  INFO   aerial_deit_base_cls3  [fold 5] full epoch 5/20 train_loss=0.2319 val_loss=1.7008 val_qwk=0.2872 val_f1=0.4346 lr=2.00e-05 (21s)
+2026-10-16 01:17:39  INFO   aerial_deit_base_cls3  [fold 5] full epoch 6/20 train_loss=0.1773 val_loss=1.8521 val_qwk=0.1961 val_f1=0.3727 lr=2.00e-05 (21s)
+2026-10-16 01:17:39  INFO   aerial_deit_base_cls3  [fold 5] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=1.0240 val_qwk=0.1847
+2026-10-16 01:17:41  INFO   aerial_deit_base_cls3  [fold 5] test accuracy=0.5491 f1=0.4199 qwk=0.2751 mean_absolute_error=0.4556 one_off_accuracy=0.9953 majority_accuracy=0.5164
+2026-10-16 01:17:41  INFO   aerial_deit_base_cls3  [fold 6] train=3659 val=389 (fold 7) test=362
+2026-10-16 01:17:42  INFO   aerial_deit_base_cls3  [fold 6] view=aerial backbone=deit_base weights=timm/deit_base_patch16_224.fb_in1k
+2026-10-16 01:17:42  INFO   aerial_deit_base_cls3  [fold 6] phase=full trainable params=86,569,963 lr=2e-05
+2026-10-16 01:18:05  INFO   aerial_deit_base_cls3  [fold 6] full epoch 1/20 train_loss=0.8706 val_loss=0.9479 val_qwk=0.3340 val_f1=0.4500 lr=2.00e-05 * (23s)
+2026-10-16 01:18:27  INFO   aerial_deit_base_cls3  [fold 6] full epoch 2/20 train_loss=0.6739 val_loss=1.0913 val_qwk=0.3706 val_f1=0.4495 lr=2.00e-05 (21s)
+2026-10-16 01:18:48  INFO   aerial_deit_base_cls3  [fold 6] full epoch 3/20 train_loss=0.4464 val_loss=1.3395 val_qwk=0.3693 val_f1=0.4742 lr=2.00e-05 (21s)
+2026-10-16 01:19:09  INFO   aerial_deit_base_cls3  [fold 6] full epoch 4/20 train_loss=0.2990 val_loss=1.4520 val_qwk=0.3255 val_f1=0.4662 lr=2.00e-05 (21s)
+2026-10-16 01:19:31  INFO   aerial_deit_base_cls3  [fold 6] full epoch 5/20 train_loss=0.2326 val_loss=1.7421 val_qwk=0.3458 val_f1=0.4901 lr=2.00e-05 (21s)
+2026-10-16 01:19:52  INFO   aerial_deit_base_cls3  [fold 6] full epoch 6/20 train_loss=0.1903 val_loss=1.8395 val_qwk=0.3185 val_f1=0.4590 lr=2.00e-05 (21s)
+2026-10-16 01:19:52  INFO   aerial_deit_base_cls3  [fold 6] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.9479 val_qwk=0.3340
+2026-10-16 01:19:54  INFO   aerial_deit_base_cls3  [fold 6] test accuracy=0.5193 f1=0.4039 qwk=0.2486 mean_absolute_error=0.5000 one_off_accuracy=0.9807 majority_accuracy=0.5276
+2026-10-16 01:19:54  INFO   aerial_deit_base_cls3  [fold 7] train=3635 val=386 (fold 8) test=389
+2026-10-16 01:19:55  INFO   aerial_deit_base_cls3  [fold 7] view=aerial backbone=deit_base weights=timm/deit_base_patch16_224.fb_in1k
+2026-10-16 01:19:55  INFO   aerial_deit_base_cls3  [fold 7] phase=full trainable params=86,569,963 lr=2e-05
+2026-10-16 01:20:17  INFO   aerial_deit_base_cls3  [fold 7] full epoch 1/20 train_loss=0.8810 val_loss=0.9512 val_qwk=0.3938 val_f1=0.4847 lr=2.00e-05 * (22s)
+2026-10-16 01:20:38  INFO   aerial_deit_base_cls3  [fold 7] full epoch 2/20 train_loss=0.7031 val_loss=1.0957 val_qwk=0.2822 val_f1=0.4224 lr=2.00e-05 (21s)
+2026-10-16 01:20:59  INFO   aerial_deit_base_cls3  [fold 7] full epoch 3/20 train_loss=0.4732 val_loss=1.3718 val_qwk=0.3792 val_f1=0.5000 lr=2.00e-05 (21s)
+2026-10-16 01:21:20  INFO   aerial_deit_base_cls3  [fold 7] full epoch 4/20 train_loss=0.3321 val_loss=1.4891 val_qwk=0.3286 val_f1=0.4670 lr=2.00e-05 (21s)
+2026-10-16 01:21:41  INFO   aerial_deit_base_cls3  [fold 7] full epoch 5/20 train_loss=0.2341 val_loss=1.6675 val_qwk=0.3139 val_f1=0.4515 lr=2.00e-05 (21s)
+2026-10-16 01:22:03  INFO   aerial_deit_base_cls3  [fold 7] full epoch 6/20 train_loss=0.2015 val_loss=1.7711 val_qwk=0.3043 val_f1=0.4502 lr=2.00e-05 (21s)
+2026-10-16 01:22:03  INFO   aerial_deit_base_cls3  [fold 7] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.9512 val_qwk=0.3938
+2026-10-16 01:22:04  INFO   aerial_deit_base_cls3  [fold 7] test accuracy=0.5270 f1=0.4763 qwk=0.3662 mean_absolute_error=0.4910 one_off_accuracy=0.9820 majority_accuracy=0.5141
+2026-10-16 01:22:05  INFO   aerial_deit_base_cls3  [fold 8] train=3599 val=425 (fold 9) test=386
+2026-10-16 01:22:05  INFO   aerial_deit_base_cls3  [fold 8] view=aerial backbone=deit_base weights=timm/deit_base_patch16_224.fb_in1k
+2026-10-16 01:22:05  INFO   aerial_deit_base_cls3  [fold 8] phase=full trainable params=86,569,963 lr=2e-05
+2026-10-16 01:22:27  INFO   aerial_deit_base_cls3  [fold 8] full epoch 1/20 train_loss=0.8830 val_loss=1.0224 val_qwk=0.3367 val_f1=0.4711 lr=2.00e-05 * (22s)
+2026-10-16 01:22:48  INFO   aerial_deit_base_cls3  [fold 8] full epoch 2/20 train_loss=0.6990 val_loss=1.0694 val_qwk=0.3424 val_f1=0.4789 lr=2.00e-05 (21s)
+2026-10-16 01:23:09  INFO   aerial_deit_base_cls3  [fold 8] full epoch 3/20 train_loss=0.4603 val_loss=1.4056 val_qwk=0.2875 val_f1=0.4046 lr=2.00e-05 (21s)
+2026-10-16 01:23:30  INFO   aerial_deit_base_cls3  [fold 8] full epoch 4/20 train_loss=0.3018 val_loss=1.7641 val_qwk=0.2547 val_f1=0.4214 lr=2.00e-05 (21s)
+2026-10-16 01:23:51  INFO   aerial_deit_base_cls3  [fold 8] full epoch 5/20 train_loss=0.2328 val_loss=1.6944 val_qwk=0.3631 val_f1=0.4704 lr=2.00e-05 (21s)
+2026-10-16 01:24:12  INFO   aerial_deit_base_cls3  [fold 8] full epoch 6/20 train_loss=0.1944 val_loss=1.9829 val_qwk=0.3065 val_f1=0.4374 lr=2.00e-05 (21s)
+2026-10-16 01:24:12  INFO   aerial_deit_base_cls3  [fold 8] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=1.0224 val_qwk=0.3367
+2026-10-16 01:24:14  INFO   aerial_deit_base_cls3  [fold 8] test accuracy=0.5725 f1=0.5191 qwk=0.4373 mean_absolute_error=0.4508 one_off_accuracy=0.9767 majority_accuracy=0.5337
+2026-10-16 01:24:14  INFO   aerial_deit_base_cls3  [fold 9] train=3453 val=532 (fold 0) test=425
+2026-10-16 01:24:15  INFO   aerial_deit_base_cls3  [fold 9] view=aerial backbone=deit_base weights=timm/deit_base_patch16_224.fb_in1k
+2026-10-16 01:24:15  INFO   aerial_deit_base_cls3  [fold 9] phase=full trainable params=86,569,963 lr=2e-05
+2026-10-16 01:24:36  INFO   aerial_deit_base_cls3  [fold 9] full epoch 1/20 train_loss=0.8644 val_loss=0.9510 val_qwk=0.3694 val_f1=0.4765 lr=2.00e-05 * (21s)
+2026-10-16 01:24:57  INFO   aerial_deit_base_cls3  [fold 9] full epoch 2/20 train_loss=0.6523 val_loss=1.0549 val_qwk=0.3037 val_f1=0.4618 lr=2.00e-05 (20s)
+2026-10-16 01:25:17  INFO   aerial_deit_base_cls3  [fold 9] full epoch 3/20 train_loss=0.4264 val_loss=1.3519 val_qwk=0.3253 val_f1=0.4555 lr=2.00e-05 (21s)
+2026-10-16 01:25:38  INFO   aerial_deit_base_cls3  [fold 9] full epoch 4/20 train_loss=0.2978 val_loss=1.4076 val_qwk=0.3678 val_f1=0.4887 lr=2.00e-05 (20s)
+2026-10-16 01:25:58  INFO   aerial_deit_base_cls3  [fold 9] full epoch 5/20 train_loss=0.2279 val_loss=1.7441 val_qwk=0.2828 val_f1=0.4311 lr=2.00e-05 (20s)
+2026-10-16 01:26:18  INFO   aerial_deit_base_cls3  [fold 9] full epoch 6/20 train_loss=0.1866 val_loss=1.9249 val_qwk=0.2807 val_f1=0.4294 lr=2.00e-05 (20s)
+2026-10-16 01:26:18  INFO   aerial_deit_base_cls3  [fold 9] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.9510 val_qwk=0.3694
+2026-10-16 01:26:20  INFO   aerial_deit_base_cls3  [fold 9] test accuracy=0.4776 f1=0.4446 qwk=0.3586 mean_absolute_error=0.5459 one_off_accuracy=0.9765 majority_accuracy=0.5012
+2026-10-16 01:26:20  INFO   aerial_deit_base_cls3  [summary] 10 folds -> results/cls_grid/aerial_deit_base_cls3/summary.csv

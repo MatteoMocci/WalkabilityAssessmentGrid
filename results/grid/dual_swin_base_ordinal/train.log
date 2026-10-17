@@ -47,3 +47,87 @@
 2026-10-12 19:58:56  INFO   dual_swin_base_ordinal  [fold 3] train=3489 val=437 (fold 4) test=484
 2026-10-12 19:58:57  INFO   dual_swin_base_ordinal  [fold 3] view=dual backbone=swin_base weights=timm/swin_base_patch4_window7_224.ms_in22k_ft_in1k
 2026-10-12 19:58:57  INFO   dual_swin_base_ordinal  [fold 3] phase=full trainable params=176,587,588 lr=5e-05
+2026-10-12 20:01:55  INFO   dual_swin_base_ordinal  [fold 3] full epoch 1/20 train_loss=0.4437 val_loss=0.4273 val_qwk=0.4583 lr=5.00e-05 * (178s)
+2026-10-12 20:02:57  INFO   dual_swin_base_ordinal  [fold 3] full epoch 2/20 train_loss=0.4057 val_loss=0.4334 val_qwk=0.4693 lr=5.00e-05 (62s)
+2026-10-12 20:04:00  INFO   dual_swin_base_ordinal  [fold 3] full epoch 3/20 train_loss=0.3542 val_loss=0.5046 val_qwk=0.4881 lr=5.00e-05 (63s)
+2026-10-12 20:05:03  INFO   dual_swin_base_ordinal  [fold 3] full epoch 4/20 train_loss=0.3037 val_loss=0.5000 val_qwk=0.4662 lr=5.00e-05 (63s)
+2026-10-12 20:06:07  INFO   dual_swin_base_ordinal  [fold 3] full epoch 5/20 train_loss=0.2716 val_loss=0.5874 val_qwk=0.4643 lr=5.00e-05 (64s)
+2026-10-12 20:07:10  INFO   dual_swin_base_ordinal  [fold 3] full epoch 6/20 train_loss=0.2470 val_loss=0.6038 val_qwk=0.4929 lr=5.00e-05 (63s)
+2026-10-12 20:07:10  INFO   dual_swin_base_ordinal  [fold 3] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.4273 val_qwk=0.4583
+2026-10-12 20:07:13  INFO   dual_swin_base_ordinal  [fold 3] thresholds tuned on validation: 0.76 0.46 0.37 0.19
+2026-10-12 20:07:18  INFO   dual_swin_base_ordinal  [fold 3] test accuracy=0.3895 f1=0.2807 mean_absolute_error=0.7531 one_off_accuracy=0.8678 amae=0.9418 qwk=0.4017 tuned_qwk=0.4718 alpha_ordinal=0.4155 score_mae=0.6003 score_spearman=0.5662 monotonicity_violation_pct=0.0000
+2026-10-12 20:07:19  INFO   dual_swin_base_ordinal  [fold 4] train=3545 val=428 (fold 5) test=437
+2026-10-12 20:07:20  INFO   dual_swin_base_ordinal  [fold 4] view=dual backbone=swin_base weights=timm/swin_base_patch4_window7_224.ms_in22k_ft_in1k
+2026-10-12 20:07:20  INFO   dual_swin_base_ordinal  [fold 4] phase=full trainable params=176,587,588 lr=5e-05
+2026-10-12 20:08:26  INFO   dual_swin_base_ordinal  [fold 4] full epoch 1/20 train_loss=0.4427 val_loss=0.4362 val_qwk=0.4680 lr=5.00e-05 * (66s)
+2026-10-12 20:09:31  INFO   dual_swin_base_ordinal  [fold 4] full epoch 2/20 train_loss=0.4024 val_loss=0.4524 val_qwk=0.4410 lr=5.00e-05 (65s)
+2026-10-12 20:10:34  INFO   dual_swin_base_ordinal  [fold 4] full epoch 3/20 train_loss=0.3548 val_loss=0.4832 val_qwk=0.4245 lr=5.00e-05 (64s)
+2026-10-12 20:11:38  INFO   dual_swin_base_ordinal  [fold 4] full epoch 4/20 train_loss=0.3108 val_loss=0.5331 val_qwk=0.4218 lr=5.00e-05 (63s)
+2026-10-12 20:12:42  INFO   dual_swin_base_ordinal  [fold 4] full epoch 5/20 train_loss=0.2821 val_loss=0.5173 val_qwk=0.4523 lr=5.00e-05 (64s)
+2026-10-12 20:13:46  INFO   dual_swin_base_ordinal  [fold 4] full epoch 6/20 train_loss=0.2563 val_loss=0.5718 val_qwk=0.4578 lr=5.00e-05 (65s)
+2026-10-12 20:13:46  INFO   dual_swin_base_ordinal  [fold 4] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.4362 val_qwk=0.4680
+2026-10-12 20:13:50  INFO   dual_swin_base_ordinal  [fold 4] thresholds tuned on validation: 0.75 0.68 0.50 0.32
+2026-10-12 20:13:55  INFO   dual_swin_base_ordinal  [fold 4] test accuracy=0.3707 f1=0.2461 mean_absolute_error=0.7941 one_off_accuracy=0.8593 amae=0.9299 qwk=0.4607 tuned_qwk=0.5569 alpha_ordinal=0.4679 score_mae=0.6158 score_spearman=0.6633 monotonicity_violation_pct=0.0000
+2026-10-12 20:13:55  INFO   dual_swin_base_ordinal  [fold 5] train=3620 val=362 (fold 6) test=428
+2026-10-12 20:13:56  INFO   dual_swin_base_ordinal  [fold 5] view=dual backbone=swin_base weights=timm/swin_base_patch4_window7_224.ms_in22k_ft_in1k
+2026-10-12 20:13:56  INFO   dual_swin_base_ordinal  [fold 5] phase=full trainable params=176,587,588 lr=5e-05
+2026-10-12 20:15:03  INFO   dual_swin_base_ordinal  [fold 5] full epoch 1/20 train_loss=0.4401 val_loss=0.4551 val_qwk=0.4008 lr=5.00e-05 * (66s)
+2026-10-12 20:16:07  INFO   dual_swin_base_ordinal  [fold 5] full epoch 2/20 train_loss=0.3980 val_loss=0.4550 val_qwk=0.4083 lr=5.00e-05 * (65s)
+2026-10-12 20:17:13  INFO   dual_swin_base_ordinal  [fold 5] full epoch 3/20 train_loss=0.3525 val_loss=0.4895 val_qwk=0.4149 lr=5.00e-05 (65s)
+2026-10-12 20:18:17  INFO   dual_swin_base_ordinal  [fold 5] full epoch 4/20 train_loss=0.3054 val_loss=0.5104 val_qwk=0.3765 lr=5.00e-05 (64s)
+2026-10-12 20:19:21  INFO   dual_swin_base_ordinal  [fold 5] full epoch 5/20 train_loss=0.2685 val_loss=0.6260 val_qwk=0.3754 lr=5.00e-05 (64s)
+2026-10-12 20:20:26  INFO   dual_swin_base_ordinal  [fold 5] full epoch 6/20 train_loss=0.2477 val_loss=0.6786 val_qwk=0.3732 lr=5.00e-05 (64s)
+2026-10-12 20:21:30  INFO   dual_swin_base_ordinal  [fold 5] full epoch 7/20 train_loss=0.2310 val_loss=0.5769 val_qwk=0.3929 lr=5.00e-05 (64s)
+2026-10-12 20:21:30  INFO   dual_swin_base_ordinal  [fold 5] full: early stop after 7 epochs, best so far epoch 2 (full) val_loss=0.4550 val_qwk=0.4083
+2026-10-12 20:21:34  INFO   dual_swin_base_ordinal  [fold 5] thresholds tuned on validation: 0.90 0.45 0.46 0.50
+2026-10-12 20:21:38  INFO   dual_swin_base_ordinal  [fold 5] test accuracy=0.3832 f1=0.2845 mean_absolute_error=0.7886 one_off_accuracy=0.8505 amae=0.9188 qwk=0.4684 tuned_qwk=0.5133 alpha_ordinal=0.4736 score_mae=0.5867 score_spearman=0.6460 monotonicity_violation_pct=0.0000
+2026-10-12 20:21:38  INFO   dual_swin_base_ordinal  [fold 6] train=3659 val=389 (fold 7) test=362
+2026-10-12 20:21:41  INFO   dual_swin_base_ordinal  [fold 6] view=dual backbone=swin_base weights=timm/swin_base_patch4_window7_224.ms_in22k_ft_in1k
+2026-10-12 20:21:41  INFO   dual_swin_base_ordinal  [fold 6] phase=full trainable params=176,587,588 lr=5e-05
+2026-10-12 20:22:48  INFO   dual_swin_base_ordinal  [fold 6] full epoch 1/20 train_loss=0.4371 val_loss=0.4566 val_qwk=0.4338 lr=5.00e-05 * (67s)
+2026-10-12 20:23:54  INFO   dual_swin_base_ordinal  [fold 6] full epoch 2/20 train_loss=0.3996 val_loss=0.4726 val_qwk=0.4121 lr=5.00e-05 (65s)
+2026-10-12 20:24:59  INFO   dual_swin_base_ordinal  [fold 6] full epoch 3/20 train_loss=0.3489 val_loss=0.4989 val_qwk=0.4273 lr=5.00e-05 (65s)
+2026-10-12 20:26:05  INFO   dual_swin_base_ordinal  [fold 6] full epoch 4/20 train_loss=0.3053 val_loss=0.5104 val_qwk=0.4095 lr=5.00e-05 (66s)
+2026-10-12 20:27:10  INFO   dual_swin_base_ordinal  [fold 6] full epoch 5/20 train_loss=0.2764 val_loss=0.6230 val_qwk=0.4359 lr=5.00e-05 (65s)
+2026-10-12 20:28:16  INFO   dual_swin_base_ordinal  [fold 6] full epoch 6/20 train_loss=0.2512 val_loss=0.6593 val_qwk=0.4237 lr=5.00e-05 (65s)
+2026-10-12 20:28:16  INFO   dual_swin_base_ordinal  [fold 6] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.4566 val_qwk=0.4338
+2026-10-12 20:28:19  INFO   dual_swin_base_ordinal  [fold 6] thresholds tuned on validation: 0.93 0.38 0.48 0.34
+2026-10-12 20:28:23  INFO   dual_swin_base_ordinal  [fold 6] test accuracy=0.3301 f1=0.2645 mean_absolute_error=0.8633 one_off_accuracy=0.8191 amae=0.9849 qwk=0.3949 tuned_qwk=0.4223 alpha_ordinal=0.3719 score_mae=0.6770 score_spearman=0.5603 monotonicity_violation_pct=0.0000
+2026-10-12 20:28:24  INFO   dual_swin_base_ordinal  [fold 7] train=3635 val=386 (fold 8) test=389
+2026-10-12 20:28:25  INFO   dual_swin_base_ordinal  [fold 7] view=dual backbone=swin_base weights=timm/swin_base_patch4_window7_224.ms_in22k_ft_in1k
+2026-10-12 20:28:25  INFO   dual_swin_base_ordinal  [fold 7] phase=full trainable params=176,587,588 lr=5e-05
+2026-10-12 20:29:31  INFO   dual_swin_base_ordinal  [fold 7] full epoch 1/20 train_loss=0.4390 val_loss=0.4521 val_qwk=0.4367 lr=5.00e-05 * (66s)
+2026-10-12 20:30:38  INFO   dual_swin_base_ordinal  [fold 7] full epoch 2/20 train_loss=0.4014 val_loss=0.4455 val_qwk=0.4316 lr=5.00e-05 * (66s)
+2026-10-12 20:31:43  INFO   dual_swin_base_ordinal  [fold 7] full epoch 3/20 train_loss=0.3542 val_loss=0.4796 val_qwk=0.4284 lr=5.00e-05 (65s)
+2026-10-12 20:32:47  INFO   dual_swin_base_ordinal  [fold 7] full epoch 4/20 train_loss=0.3095 val_loss=0.5073 val_qwk=0.4053 lr=5.00e-05 (65s)
+2026-10-12 20:33:52  INFO   dual_swin_base_ordinal  [fold 7] full epoch 5/20 train_loss=0.2752 val_loss=0.5533 val_qwk=0.4507 lr=5.00e-05 (65s)
+2026-10-12 20:34:58  INFO   dual_swin_base_ordinal  [fold 7] full epoch 6/20 train_loss=0.2526 val_loss=0.5634 val_qwk=0.4214 lr=5.00e-05 (66s)
+2026-10-12 20:36:02  INFO   dual_swin_base_ordinal  [fold 7] full epoch 7/20 train_loss=0.2379 val_loss=0.6242 val_qwk=0.3645 lr=5.00e-05 (65s)
+2026-10-12 20:36:02  INFO   dual_swin_base_ordinal  [fold 7] full: early stop after 7 epochs, best so far epoch 2 (full) val_loss=0.4455 val_qwk=0.4316
+2026-10-12 20:36:06  INFO   dual_swin_base_ordinal  [fold 7] thresholds tuned on validation: 0.79 0.65 0.54 0.21
+2026-10-12 20:36:10  INFO   dual_swin_base_ordinal  [fold 7] test accuracy=0.3586 f1=0.2985 mean_absolute_error=0.8393 one_off_accuracy=0.8278 amae=0.9465 qwk=0.4461 tuned_qwk=0.4578 alpha_ordinal=0.4308 score_mae=0.6420 score_spearman=0.5592 monotonicity_violation_pct=0.0000
+2026-10-12 20:36:11  INFO   dual_swin_base_ordinal  [fold 8] train=3599 val=425 (fold 9) test=386
+2026-10-12 20:36:12  INFO   dual_swin_base_ordinal  [fold 8] view=dual backbone=swin_base weights=timm/swin_base_patch4_window7_224.ms_in22k_ft_in1k
+2026-10-12 20:36:12  INFO   dual_swin_base_ordinal  [fold 8] phase=full trainable params=176,587,588 lr=5e-05
+2026-10-12 20:37:28  INFO   dual_swin_base_ordinal  [fold 8] full epoch 1/20 train_loss=0.4365 val_loss=0.4583 val_qwk=0.4258 lr=5.00e-05 * (76s)
+2026-10-12 20:38:35  INFO   dual_swin_base_ordinal  [fold 8] full epoch 2/20 train_loss=0.3973 val_loss=0.4724 val_qwk=0.3974 lr=5.00e-05 (67s)
+2026-10-12 20:39:40  INFO   dual_swin_base_ordinal  [fold 8] full epoch 3/20 train_loss=0.3510 val_loss=0.4880 val_qwk=0.3853 lr=5.00e-05 (65s)
+2026-10-12 20:40:47  INFO   dual_swin_base_ordinal  [fold 8] full epoch 4/20 train_loss=0.3086 val_loss=0.5087 val_qwk=0.3978 lr=5.00e-05 (66s)
+2026-10-12 20:41:52  INFO   dual_swin_base_ordinal  [fold 8] full epoch 5/20 train_loss=0.2755 val_loss=0.5850 val_qwk=0.3924 lr=5.00e-05 (65s)
+2026-10-12 20:42:58  INFO   dual_swin_base_ordinal  [fold 8] full epoch 6/20 train_loss=0.2543 val_loss=0.6418 val_qwk=0.4005 lr=5.00e-05 (66s)
+2026-10-12 20:42:58  INFO   dual_swin_base_ordinal  [fold 8] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.4583 val_qwk=0.4258
+2026-10-12 20:43:02  INFO   dual_swin_base_ordinal  [fold 8] thresholds tuned on validation: 0.75 0.50 0.34 0.21
+2026-10-12 20:43:06  INFO   dual_swin_base_ordinal  [fold 8] test accuracy=0.3627 f1=0.2822 mean_absolute_error=0.8070 one_off_accuracy=0.8472 amae=0.9340 qwk=0.4458 tuned_qwk=0.4894 alpha_ordinal=0.4564 score_mae=0.6117 score_spearman=0.6188 monotonicity_violation_pct=0.0000
+2026-10-12 20:43:06  INFO   dual_swin_base_ordinal  [fold 9] train=3453 val=532 (fold 0) test=425
+2026-10-12 20:43:08  INFO   dual_swin_base_ordinal  [fold 9] view=dual backbone=swin_base weights=timm/swin_base_patch4_window7_224.ms_in22k_ft_in1k
+2026-10-12 20:43:08  INFO   dual_swin_base_ordinal  [fold 9] phase=full trainable params=176,587,588 lr=5e-05
+2026-10-12 20:44:13  INFO   dual_swin_base_ordinal  [fold 9] full epoch 1/20 train_loss=0.4397 val_loss=0.4245 val_qwk=0.4767 lr=5.00e-05 * (65s)
+2026-10-12 20:45:18  INFO   dual_swin_base_ordinal  [fold 9] full epoch 2/20 train_loss=0.3980 val_loss=0.4338 val_qwk=0.4578 lr=5.00e-05 (65s)
+2026-10-12 20:46:21  INFO   dual_swin_base_ordinal  [fold 9] full epoch 3/20 train_loss=0.3497 val_loss=0.4613 val_qwk=0.4838 lr=5.00e-05 (63s)
+2026-10-12 20:47:26  INFO   dual_swin_base_ordinal  [fold 9] full epoch 4/20 train_loss=0.3017 val_loss=0.4943 val_qwk=0.4335 lr=5.00e-05 (65s)
+2026-10-12 20:48:30  INFO   dual_swin_base_ordinal  [fold 9] full epoch 5/20 train_loss=0.2728 val_loss=0.5821 val_qwk=0.4317 lr=5.00e-05 (63s)
+2026-10-12 20:49:34  INFO   dual_swin_base_ordinal  [fold 9] full epoch 6/20 train_loss=0.2509 val_loss=0.5615 val_qwk=0.4616 lr=5.00e-05 (65s)
+2026-10-12 20:49:34  INFO   dual_swin_base_ordinal  [fold 9] full: early stop after 6 epochs, best so far epoch 1 (full) val_loss=0.4245 val_qwk=0.4767
+2026-10-12 20:49:39  INFO   dual_swin_base_ordinal  [fold 9] thresholds tuned on validation: 0.72 0.34 0.45 0.23
+2026-10-12 20:49:43  INFO   dual_swin_base_ordinal  [fold 9] test accuracy=0.3412 f1=0.2955 mean_absolute_error=0.8882 one_off_accuracy=0.8129 amae=0.9759 qwk=0.4229 tuned_qwk=0.4221 alpha_ordinal=0.4111 score_mae=0.6751 score_spearman=0.5319 monotonicity_violation_pct=0.0000
+2026-10-12 20:49:44  INFO   dual_swin_base_ordinal  [summary] 10 folds -> results/grid/dual_swin_base_ordinal/summary.csv

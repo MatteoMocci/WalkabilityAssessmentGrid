@@ -1,0 +1,4 @@
+test,statistic_name,statistic,expected,p,n_obs,n_sim
+uniformity (KS),D,0.05500000000000006,NA,0.4622012649570538,240,1000
+dispersion,dispersion ratio,1.0710080614082877,1,0.284,240,1000
+outliers,outliers (observed / expected share),0,0.001998001998001998,1,240,1000
