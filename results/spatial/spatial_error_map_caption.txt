@@ -1,4 +1,4 @@
-Absolute ordinal error |predicted class - true class| of the out-of-fold predictions (10-fold spatial cross-validation, boosted predictions) of the best model of each mode (rows) in Cagliari (n = 1,537), Sassari (n = 1,360), Alghero (n = 1,513) (columns). Each point is one observation point; 0 = correct, 1 = one class off, 2 = two classes off. Scale bars: 1 km. Basemap: © OpenStreetMap contributors (ODbL).
+Absolute ordinal error |predicted class - true class| of the out-of-fold predictions (10-fold spatial cross-validation, boosted predictions) of the best model of each mode (columns) in Cagliari (n = 1,537), Sassari (n = 1,360), Alghero (n = 1,513) (rows). Each point is one observation point; 0 = correct, 1 = one class off, 2 = two classes off. Scale bars: 1 km. Basemap: © OpenStreetMap contributors (ODbL).
 
 Error counts 0/1/2 per panel:
   Street View (VGG16): Cagliari 888/616/33; Sassari 810/521/29; Alghero 923/559/31

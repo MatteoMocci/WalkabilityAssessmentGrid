@@ -8,7 +8,7 @@ Global Moran's I of e, computed separately for Cagliari, Sassari and Alghero:
     on a local equirectangular projection, row-standardised weights
   - one-sided permutation test for clustering of similar errors (I above its permutation distribution),
     9,999 permutations; Holm adjustment over the three cities of each mode and k
-Error map: one compact figure, a row per mode and a column per city, every point coloured by its error (same
+Error map: one compact figure, a row per city and a column per mode, every point coloured by its error (same
 colours in all panels, shared legend), on an OpenStreetMap basemap without text (streets,
 coastline and inland water from Overpass, cached in views_output/osm_basemap/); sample sizes and error counts in spatial_error_map_caption.txt.
 
@@ -216,8 +216,8 @@ def scale_bar(ax, lat, length_m, fontsize=6):
 
 
 def error_map(by_mode, path, width_in=7.2):
-    """One compact figure: a row per mode, a column per city (same extent and basemap in every row), shared
-    legend. Column widths follow each city's shape, so the panels need no padding."""
+    """One compact figure: a row per city, a column per mode (same extent and basemap in every column), shared
+    legend. Row heights follow each city's shape, so the panels need no padding."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -235,27 +235,28 @@ def error_map(by_mode, path, width_in=7.2):
         margin = 0.15 * max(np.ptp(lon), np.ptp(lat))  # larger than the panel, so the coastline reaches its edges
         data = fetch_osm(city, (lat.min() - margin, lon.min() - margin, lat.max() + margin, lon.max() + margin))
         layers[city] = basemap_layers(data, extents[city])
-    ratios = [(e[1] - e[0]) / (e[3] - e[2]) for e in (extents[c] for c in CITIES)]
-    left, gap, top, bottom = 0.30, 0.03, 0.18, 0.50  # inches: row labels, between panels, city names, legend
-    h = (width_in - left - gap * (len(CITIES) - 1) - 0.02) / sum(ratios)
-    height_in = top + len(by_mode) * h + gap * (len(by_mode) - 1) + bottom
+    ratios = {c: (e[1] - e[0]) / (e[3] - e[2]) for c, e in extents.items()}  # width / height of each city
+    left, gap, top, bottom = 0.18, 0.03, 0.18, 0.50  # inches: city names, between panels, mode names, legend
+    w = (width_in - left - gap * (len(by_mode) - 1) - 0.02) / len(by_mode)
+    height_in = top + sum(w / ratios[c] for c in CITIES) + gap * (len(CITIES) - 1) + bottom
     fig = plt.figure(figsize=(width_in, height_in))
     titles = {view: title for view, _, title in MODES}
-    for r, (view, rows) in enumerate(by_mode.items()):
-        x_in = left
-        for c, city in enumerate(CITIES):
-            w_in = h * ratios[c]
-            y_in = height_in - top - (r + 1) * h - r * gap
-            ax = fig.add_axes((x_in / width_in, y_in / height_in, w_in / width_in, h / height_in))
-            x_in += w_in + gap
+    y_top = height_in - top
+    for r, city in enumerate(CITIES):
+        h = w / ratios[city]
+        y_in = y_top - h
+        y_top = y_in - gap
+        for c, (view, rows) in enumerate(by_mode.items()):
+            x_in = left + c * (w + gap)
+            ax = fig.add_axes((x_in / width_in, y_in / height_in, w / width_in, h / height_in))
             draw_basemap(ax, layers[city])
             pts = [p for p in rows if p[1] == city]
             x, y = web_mercator(np.array([p[2] for p in pts]), np.array([p[3] for p in pts]))
             e = np.array([p[6] for p in pts])
             for v in (0, 1, 2):  # rarer, larger errors drawn on top
                 m = e == v
-                ax.scatter(x[m], y[m], s=1.6 if v == 0 else 2.6, c=COLOURS[v], edgecolors=EDGES[v],
-                           linewidths=0.15, zorder=2 + v)
+                ax.scatter(x[m], y[m], s=1.2 if v == 0 else 2.0, c=COLOURS[v], edgecolors=EDGES[v],
+                           linewidths=0.12, zorder=2 + v)
             x0, x1, y0, y1 = extents[city]
             ax.set_xlim(x0, x1)
             ax.set_ylim(y0, y1)
@@ -265,10 +266,9 @@ def error_map(by_mode, path, width_in=7.2):
             for spine in ax.spines.values():
                 spine.set_linewidth(0.4)
             if r == 0:
-                ax.set_title(city, fontsize=8, pad=3)
+                ax.set_title(titles[view], fontsize=7, pad=3)
             if c == 0:
-                ax.set_ylabel(titles[view].replace(" (", "\n("), fontsize=7, labelpad=3)
-            if r == len(by_mode) - 1:
+                ax.set_ylabel(city, fontsize=8, labelpad=3)
                 scale_bar(ax, np.degrees(2 * np.arctan(np.exp((y0 + y1) / 2 / 6378137.0)) - np.pi / 2), 1000)
     handles = [Line2D([], [], marker="o", ls="", color=COLOURS[v], markeredgecolor=EDGES[v], markeredgewidth=0.5,
                       markersize=5, label=LABELS[v]) for v in (0, 1, 2)]
@@ -288,8 +288,8 @@ def caption(by_mode, path):
     titles = {view: title for view, _, title in MODES}
     lines = [
         "Absolute ordinal error |predicted class - true class| of the out-of-fold predictions (10-fold spatial "
-        "cross-validation, boosted predictions) of the best model of each mode (rows) in "
-        + ", ".join(f"{c} (n = {n[c]:,})" for c in CITIES) + " (columns). Each point is one observation point; "
+        "cross-validation, boosted predictions) of the best model of each mode (columns) in "
+        + ", ".join(f"{c} (n = {n[c]:,})" for c in CITIES) + " (rows). Each point is one observation point; "
         "0 = correct, 1 = one class off, 2 = two classes off. Scale bars: 1 km. " + ATTRIBUTION + ".",
         "",
         "Error counts 0/1/2 per panel:"]
