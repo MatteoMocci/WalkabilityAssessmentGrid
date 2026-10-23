@@ -7,7 +7,7 @@ Global Moran's I of e, computed separately for Cagliari, Sassari and Alghero:
   - neighbours: the k nearest points of the same city (k = 8; k = 4 and 16 as sensitivity), distances in metres
     on a local equirectangular projection, row-standardised weights
   - one-sided permutation test for clustering of similar errors (I above its permutation distribution),
-    9,999 permutations; Holm adjustment over the three cities of each mode and k
+    9,999 permutations; Holm adjustment over the 12 tests (4 modes x 3 cities) of each k
 Error map: one compact figure, a row per city and a column per mode, every point coloured by its error (same
 colours in all panels, shared legend), on an OpenStreetMap basemap without text (streets,
 coastline and inland water from Overpass, cached in views_output/osm_basemap/); sample sizes and error counts in spatial_error_map_caption.txt.
@@ -315,22 +315,28 @@ def main():
         rows = errors(args.grid, view, backbone, pts)
         per_point += [(view, backbone, *r) for r in rows]
         for k in KS:
-            stats = []
             for c, city in enumerate(CITIES):
                 cr = [r for r in rows if r[1] == city]
                 e = np.array([r[6] for r in cr], dtype=float)
                 w = knn_weights(metres(np.array([r[2] for r in cr]), np.array([r[3] for r in cr])), k)
-                stats.append((city, len(e), e.mean(), *moran(e, w, np.random.default_rng([SEED, m, c, k]))))
-            for (city, n, mean_e, i, p, zs), p_holm in zip(stats, holm([s[4] for s in stats])):
+                i, p, zs = moran(e, w, np.random.default_rng([SEED, m, c, k]))
+                n = len(e)
                 results.append({"mode": view, "model": backbone, "k": k, "main": k == K_MAIN, "city": city, "n": n,
-                                "mean_error": round(mean_e, 4), "moran_i": round(i, 4),
-                                "expected_i": round(-1 / (n - 1), 4), "z_perm": round(zs, 2), "p_perm": round(p, 4),
-                                "p_holm": round(p_holm, 4),
+                                "mean_error": round(e.mean(), 4), "moran_i": round(i, 4),
+                                "expected_i": round(-1 / (n - 1), 4), "z_perm": round(zs, 2), "p_perm": p,
+                                "p_holm": None,
                                 "weights": f"{k} nearest neighbours, row-standardised (each 1/{k})",
                                 "n_permutations": N_PERM, "alternative": "greater (clustering of similar errors)",
                                 "p_definition": "(1 + #permuted I >= observed I) / (1 + n_permutations)",
-                                "holm_family": "the 3 cities of this mode and k", "seed": SEED})
+                                "holm_family": f"all {len(MODES) * len(CITIES)} tests (4 modes x 3 cities) with k = {k}",
+                                "seed": SEED})
         by_mode[view] = rows
+    for k in KS:  # Holm over the 12 tests (4 modes x 3 cities) of each neighbourhood size
+        family = [r for r in results if r["k"] == k]
+        for r, adj in zip(family, holm([r["p_perm"] for r in family])):
+            r["p_holm"] = round(adj, 4)
+    for r in results:
+        r["p_perm"] = round(r["p_perm"], 4)
     caption(by_mode, os.path.join(OUT, "spatial_error_map_caption.txt"))
     if not args.no_maps:
         error_map(by_mode, os.path.join(OUT, "spatial_error_map"))
@@ -343,7 +349,7 @@ def main():
         w.writeheader()
         w.writerows(results)
     print(f"Moran's I of the absolute error, k = {K_MAIN} nearest neighbours ({N_PERM} permutations, one-sided, "
-          "Holm over the three cities):")
+          "Holm over the 12 mode x city tests):")
     for r in results:
         if r["main"]:
             print(f"  {r['mode']:7s} {r['city']:9s} I = {r['moran_i']:+.3f} (E = {r['expected_i']:+.4f}, "
