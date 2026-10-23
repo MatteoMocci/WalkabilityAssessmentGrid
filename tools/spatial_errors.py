@@ -325,7 +325,11 @@ def main():
                 results.append({"mode": view, "model": backbone, "k": k, "main": k == K_MAIN, "city": city, "n": n,
                                 "mean_error": round(mean_e, 4), "moran_i": round(i, 4),
                                 "expected_i": round(-1 / (n - 1), 4), "z_perm": round(zs, 2), "p_perm": round(p, 4),
-                                "p_holm": round(p_holm, 4)})
+                                "p_holm": round(p_holm, 4),
+                                "weights": f"{k} nearest neighbours, row-standardised (each 1/{k})",
+                                "n_permutations": N_PERM, "alternative": "greater (clustering of similar errors)",
+                                "p_definition": "(1 + #permuted I >= observed I) / (1 + n_permutations)",
+                                "holm_family": "the 3 cities of this mode and k", "seed": SEED})
         by_mode[view] = rows
     caption(by_mode, os.path.join(OUT, "spatial_error_map_caption.txt"))
     if not args.no_maps:
