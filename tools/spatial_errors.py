@@ -9,8 +9,8 @@ Global Moran's I of e, computed separately for Cagliari, Sassari and Alghero:
   - one-sided permutation test for clustering of similar errors (I above its permutation distribution),
     9,999 permutations; Holm adjustment over the three cities of each mode and k
 Error map: one compact figure, a row per mode and a column per city, every point coloured by its error (same
-colours in all panels, shared legend), on Esri World Gray Canvas tiles (downloaded when the figure is built:
-needs internet); sample sizes and error counts in spatial_error_map_caption.txt.
+colours in all panels, shared legend), on an OpenStreetMap basemap without text (streets,
+coastline and inland water from Overpass, cached in views_output/osm_basemap/); sample sizes and error counts in spatial_error_map_caption.txt.
 
 Exploratory, post-hoc analysis (not in the manuscript).
 
@@ -18,7 +18,7 @@ Usage (from the repository root):
     python tools/spatial_errors.py [--grid results/cls_grid] [--no-maps]
 Outputs (results/spatial/): spatial_errors_points.csv (per point and mode), spatial_moran.csv,
     spatial_error_map.png/.pdf, spatial_error_map_caption.txt
-The maps need contextily (pip install contextily).
+The map needs shapely and requests (OpenStreetMap download on the first run).
 """
 
 import argparse
@@ -41,7 +41,14 @@ K_MAIN, KS = 8, (4, 8, 16)
 N_PERM, SEED = 9999, 2026
 COLOURS = {0: "#fff5f0", 1: "#ef3b2c", 2: "#67000d"}  # one hue, light to dark: no error, one class, two classes
 EDGES = {0: "#8c8c8c", 1: "white", 2: "white"}
-ATTRIBUTION = "Basemap: Esri World Light Gray Canvas (Esri, HERE, Garmin, © OpenStreetMap contributors, GIS user community)"
+ATTRIBUTION = "Basemap: © OpenStreetMap contributors (ODbL)"
+OVERPASS = "https://overpass-api.de/api/interpreter"
+OSM_CACHE = os.path.join("views_output", "osm_basemap")
+# streets drawn on the basemap (footpaths, service and track roads left out: too dense for small panels)
+MAJOR = {"motorway", "trunk", "primary", "secondary", "motorway_link", "trunk_link", "primary_link",
+         "secondary_link"}
+MINOR = {"tertiary", "tertiary_link", "unclassified", "residential", "living_street", "pedestrian", "road"}
+LAND, WATER, ROAD = "#f6f6f4", "#d9e1e7", "#c9c9c9"
 LABELS = {0: "0  correct", 1: "1  one class off", 2: "2  two classes off"}
 
 
@@ -105,6 +112,96 @@ def web_mercator(lon, lat):
     return r * np.radians(lon), r * np.log(np.tan(np.pi / 4 + np.radians(lat) / 2))
 
 
+def fetch_osm(city, bbox, refresh=False):
+    """Raw Overpass JSON (cached in views_output/osm_basemap/) of the streets, coastline and inland water in
+    bbox (south, west, north, east)."""
+    import json
+    import time
+
+    import requests
+    path = os.path.join(OSM_CACHE, f"{city}.json")
+    if os.path.exists(path) and not refresh:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    s_, w_, n_, e_ = bbox
+    b = f"({s_},{w_},{n_},{e_})"
+    roads = "|".join(sorted(MAJOR | MINOR))
+    query = (f"[out:json][timeout:300];(way[\"highway\"~\"^({roads})$\"]{b};way[\"natural\"=\"coastline\"]{b};"
+             f"way[\"natural\"=\"water\"]{b};relation[\"natural\"=\"water\"]{b};);out geom;")
+    for attempt in range(4):
+        r = requests.post(OVERPASS, data={"data": query}, timeout=600,
+                          headers={"User-Agent": "perceived-walkability-study/1.0"})
+        if r.status_code == 200:
+            break
+        print(f"  {city}: Overpass HTTP {r.status_code}, retrying in {30 * (attempt + 1)} s")
+        time.sleep(30 * (attempt + 1))
+    r.raise_for_status()
+    data = r.json()
+    os.makedirs(OSM_CACHE, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f)
+    return data
+
+
+def basemap_layers(data, extent):
+    """Web Mercator geometries for one panel: sea and inland water polygons, major and minor street lines.
+    The sea is the part of the panel on the right of the coastline (OSM coastlines have the land on the left)."""
+    from shapely.geometry import LineString, box
+    from shapely.ops import polygonize, unary_union
+
+    def line(geom):
+        x, y = web_mercator(np.array([g["lon"] for g in geom]), np.array([g["lat"] for g in geom]))
+        return LineString(np.c_[x, y])
+
+    frame = box(extent[0], extent[2], extent[1], extent[3])
+    major, minor, coast, water = [], [], [], []
+    for el in data["elements"]:
+        tags = el.get("tags", {})
+        if el["type"] == "way" and len(el.get("geometry", [])) > 1:
+            ln = line(el["geometry"])
+            if tags.get("natural") == "coastline":
+                coast.append(ln)
+            elif tags.get("natural") == "water":
+                water += list(polygonize([ln]))
+            elif tags.get("highway") in MAJOR:
+                major.append(ln)
+            elif tags.get("highway") in MINOR:
+                minor.append(ln)
+        elif el["type"] == "relation" and tags.get("natural") == "water":
+            outer = [line(m["geometry"]) for m in el.get("members", [])
+                     if m.get("role") == "outer" and len(m.get("geometry", [])) > 1]
+            water += list(polygonize(unary_union(outer))) if outer else []
+    sea = []
+    if coast:
+        edges = unary_union([*(c.intersection(frame) for c in coast), frame.exterior])
+        for face in polygonize(edges):
+            pt = face.representative_point()
+            c = min(coast, key=lambda ln: ln.distance(pt))
+            d = c.project(c.interpolate(c.project(pt)))  # direction of the nearest coastline segment
+            a, b = c.interpolate(max(d - 1, 0)), c.interpolate(min(d + 1, c.length))
+            if (b.x - a.x) * (pt.y - a.y) - (b.y - a.y) * (pt.x - a.x) < 0:  # right of the coastline: sea
+                sea.append(face)
+    clip = lambda gs: [g.intersection(frame) for g in gs if g.intersects(frame)]  # noqa: E731
+    return clip(sea), clip(water), clip(major), clip(minor)
+
+
+def draw_basemap(ax, layers):
+    from matplotlib.collections import LineCollection, PatchCollection
+    from matplotlib.patches import Polygon as MplPolygon
+    sea, water, major, minor = layers
+    ax.set_facecolor(LAND)
+
+    def parts(g):
+        return list(g.geoms) if hasattr(g, "geoms") else [g]
+    polys = [MplPolygon(np.asarray(p.exterior.coords)) for g in sea + water for p in parts(g)
+             if p.geom_type == "Polygon" and not p.is_empty]
+    ax.add_collection(PatchCollection(polys, facecolor=WATER, edgecolor="none", zorder=0.1, rasterized=True))
+    for lines, lw in ((minor, 0.25), (major, 0.6)):
+        segs = [np.asarray(ln.coords) for g in lines for ln in parts(g)
+                if ln.geom_type == "LineString" and not ln.is_empty]
+        ax.add_collection(LineCollection(segs, colors=ROAD, linewidths=lw, zorder=0.2, rasterized=True))
+
+
 def scale_bar(ax, lat, length_m, fontsize=6):
     """Horizontal scale bar of length_m metres (Web Mercator stretches distances by 1 / cos(latitude))."""
     import matplotlib.patheffects as pe
@@ -121,23 +218,23 @@ def scale_bar(ax, lat, length_m, fontsize=6):
 def error_map(by_mode, path, width_in=7.2):
     """One compact figure: a row per mode, a column per city (same extent and basemap in every row), shared
     legend. Column widths follow each city's shape, so the panels need no padding."""
-    import contextily as cx
     import matplotlib
-    import xyzservices.providers as xyz
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from matplotlib.lines import Line2D
 
-    source = xyz.Esri.WorldGrayCanvas
     first = next(iter(by_mode.values()))
-    extents, tiles = {}, {}
+    extents, layers = {}, {}
     for city in CITIES:  # the points are the same in every mode: one extent and one basemap per city
         x, y = web_mercator(np.array([r[2] for r in first if r[1] == city]),
                             np.array([r[3] for r in first if r[1] == city]))
         pad = 0.03 * max(np.ptp(x), np.ptp(y))
         extents[city] = (x.min() - pad, x.max() + pad, y.min() - pad, y.max() + pad)
-        x0, x1, y0, y1 = extents[city]
-        tiles[city] = cx.bounds2img(x0, y0, x1, y1, zoom=14, source=source)
+        lon = np.array([r[2] for r in first if r[1] == city])
+        lat = np.array([r[3] for r in first if r[1] == city])
+        margin = 0.15 * max(np.ptp(lon), np.ptp(lat))  # larger than the panel, so the coastline reaches its edges
+        data = fetch_osm(city, (lat.min() - margin, lon.min() - margin, lat.max() + margin, lon.max() + margin))
+        layers[city] = basemap_layers(data, extents[city])
     ratios = [(e[1] - e[0]) / (e[3] - e[2]) for e in (extents[c] for c in CITIES)]
     left, gap, top, bottom = 0.30, 0.03, 0.18, 0.50  # inches: row labels, between panels, city names, legend
     h = (width_in - left - gap * (len(CITIES) - 1) - 0.02) / sum(ratios)
@@ -151,8 +248,7 @@ def error_map(by_mode, path, width_in=7.2):
             y_in = height_in - top - (r + 1) * h - r * gap
             ax = fig.add_axes((x_in / width_in, y_in / height_in, w_in / width_in, h / height_in))
             x_in += w_in + gap
-            img, ext = tiles[city]
-            ax.imshow(img, extent=ext, interpolation="bilinear", zorder=0)
+            draw_basemap(ax, layers[city])
             pts = [p for p in rows if p[1] == city]
             x, y = web_mercator(np.array([p[2] for p in pts]), np.array([p[3] for p in pts]))
             e = np.array([p[6] for p in pts])
