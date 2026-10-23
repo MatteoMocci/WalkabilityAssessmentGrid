@@ -16,8 +16,9 @@ Exploratory, post-hoc analysis (not in the manuscript).
 
 Usage (from the repository root):
     python tools/spatial_errors.py [--grid results/cls_grid] [--no-maps]
-Outputs (results/spatial/): spatial_summary_table.csv/.tex (macro-F1, MAE, Moran's I, adjusted p per city
-    and configuration, all from the same predictions), spatial_errors_points.csv (per point and mode), spatial_moran.csv,
+Outputs (results/spatial/): spatial_summary_table.csv/.tex (macro-F1 and MAE^M per city as mean ± SD over the
+    10 test folds, as in Table 2, Moran's I and adjusted p; all from the same predictions; per-fold values in
+    spatial_summary_table_folds.csv), spatial_errors_points.csv (per point and mode), spatial_moran.csv,
     spatial_error_map.png/.pdf, spatial_error_map_caption.txt
 The map needs shapely and requests (OpenStreetMap download on the first run).
 """
@@ -284,44 +285,54 @@ def error_map(by_mode, path, width_in=7.2):
     plt.close(fig)
 
 
-def summary_table(by_mode, results, path):
+def summary_table(by_mode, results, fold, path):
     """Predictive performance and spatial autocorrelation per city and configuration, from the same out-of-fold
-    predictions: macro-F1 and MAE over the city's points (pooled over the 10 test folds), Moran's I of the absolute
-    error with k = K_MAIN and its Holm-adjusted p (12 tests). Writes <path>.csv and <path>.tex."""
+    predictions. Macro-F1 and MAE^M as in Table 2 (classification_metrics, boosted predictions): computed on each
+    city's points within each test fold, then mean and SD (ddof = 1) over the 10 folds. Moran's I of the absolute
+    error with k = K_MAIN and its Holm-adjusted p (12 tests). Writes <path>.csv, <path>.tex and the per-fold
+    values to <path>_folds.csv."""
     titles = {"street": "Street View", "aerial": "Aerial", "late": "Late fusion", "dual": "Dual encoder"}
     moran_main = {(r["mode"], r["city"]): r for r in results if r["k"] == K_MAIN}
-    rows = []
+    rows, per_fold = [], []
     for city in CITIES:
         for view, pts in by_mode.items():
-            cp = [p for p in pts if p[1] == city]
-            y, pred, e = (np.array([p[j] for p in cp]) for j in (4, 5, 6))
-            met = classification_metrics(pred, y, 3)
-            assert abs(met["mean_absolute_error"] - e.mean()) < 1e-12  # MAE = mean of the mapped errors
+            scores = []
+            for k in sorted({fold[p[0]] for p in pts}):
+                cp = [p for p in pts if p[1] == city and fold[p[0]] == k]
+                met = classification_metrics(np.array([p[5] for p in cp]), np.array([p[4] for p in cp]), 3)
+                scores.append((met["f1"], met["amae"]))
+                per_fold.append({"city": city, "configuration": titles[view], "fold": k, "n": len(cp),
+                                 "macro_f1": round(met["f1"], 4), "mae_m": round(met["amae"], 4)})
+            f1, amae = np.array(scores).T
             m = moran_main[(view, city)]
-            rows.append({"city": city, "configuration": titles[view], "model": m["model"], "n": len(cp),
-                         "macro_f1": round(met["f1"], 4), "mae": round(met["mean_absolute_error"], 4),
+            rows.append({"city": city, "configuration": titles[view], "model": m["model"], "n_folds": len(f1),
+                         "macro_f1_mean": round(f1.mean(), 4), "macro_f1_sd": round(f1.std(ddof=1), 4),
+                         "mae_m_mean": round(amae.mean(), 4), "mae_m_sd": round(amae.std(ddof=1), 4),
                          "moran_i": m["moran_i"], "p_holm": m["p_holm"]})
-    with open(f"{path}.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0]))
-        w.writeheader()
-        w.writerows(rows)
+    for name, data in ((f"{path}.csv", rows), (f"{path}_folds.csv", per_fold)):
+        with open(name, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=list(data[0]))
+            w.writeheader()
+            w.writerows(data)
     p_fmt = lambda p: "<.001" if p < 0.001 else f"{p:.4f}".lstrip("0")  # noqa: E731
     body = []
     for i, r in enumerate(rows):
         city = rf"\multirow{{4}}{{*}}{{{r['city']}}}" if i % 4 == 0 else ""
-        body.append(f"{city} & {r['configuration']} & {r['macro_f1']:.4f} & {r['mae']:.4f} & "
-                    f"{r['moran_i']:.4f}".replace("-", "$-$") + f" & {p_fmt(r['p_holm'])} \\\\")
+        body.append(f"{city} & {r['configuration']} & {r['macro_f1_mean']:.4f} $\\pm$ {r['macro_f1_sd']:.4f} & "
+                    f"{r['mae_m_mean']:.4f} $\\pm$ {r['mae_m_sd']:.4f} & "
+                    + f"{r['moran_i']:.4f}".replace("-", "$-$") + f" & {p_fmt(r['p_holm'])} \\\\")
         if i % 4 == 3 and i < len(rows) - 1:
             body.append(r"\midrule")
     tex = "\n".join([
         r"\begin{table}", r"\centering",
         r"\caption{Predictive performance and spatial autocorrelation of the errors of the best model of each "
-        r"configuration, per city. Macro-F1 and MAE (mean absolute ordinal error) over the city's out-of-fold "
-        rf"predictions; Moran's $I$ of the absolute error with {K_MAIN} nearest neighbours (row-standardised), "
-        rf"one-sided permutation test ({N_PERM:,} permutations), $p$ Holm-adjusted over the 12 configuration "
-        r"$\times$ city tests.}", r"\label{tab:spatial_errors}",
+        r"configuration, per city. Macro-F1 and MAE$^{M}$: mean $\pm$ standard deviation over the 10 spatial test "
+        r"folds of the values computed on the city's points in each fold (as in Table 2). Moran's $I$ of the "
+        rf"absolute ordinal error of the same out-of-fold predictions, {K_MAIN} nearest neighbours "
+        rf"(row-standardised), one-sided permutation test ({N_PERM:,} permutations), $p$ Holm-adjusted over the "
+        r"12 configuration $\times$ city tests.}", r"\label{tab:spatial_errors}",
         r"\begin{tabular}{llcccc}", r"\toprule",
-        r"City & Configuration & Macro-F1 & MAE & Moran's $I$ & Adjusted $p$ \\", r"\midrule",
+        r"City & Configuration & Macro-F1 & MAE$^{M}$ & Moran's $I$ & Adjusted $p$ \\", r"\midrule",
         *body, r"\bottomrule", r"\end{tabular}", r"\end{table}", ""])
     with open(f"{path}.tex", "w", encoding="utf-8") as f:
         f.write(tex)
@@ -383,7 +394,8 @@ def main():
             r["p_holm"] = round(adj, 4)
     for r in results:
         r["p_perm"] = round(r["p_perm"], 4)
-    table = summary_table(by_mode, results, os.path.join(OUT, "spatial_summary_table"))
+    table = summary_table(by_mode, results, {i: int(r["fold"]) for i, r in pts.items()},
+                          os.path.join(OUT, "spatial_summary_table"))
     caption(by_mode, os.path.join(OUT, "spatial_error_map_caption.txt"))
     if not args.no_maps:
         error_map(by_mode, os.path.join(OUT, "spatial_error_map"))
@@ -395,10 +407,11 @@ def main():
         w = csv.DictWriter(f, fieldnames=list(results[0]))
         w.writeheader()
         w.writerows(results)
-    print(f"{'City':9s} {'Configuration':13s} {'Macro-F1':>8s} {'MAE':>7s} {'Moran I':>8s} {'Adj. p':>7s}")
+    print(f"{'City':9s} {'Configuration':13s} {'Macro-F1 (mean ± SD)':>20s} {'MAE^M (mean ± SD)':>18s} "
+          f"{'Moran I':>8s} {'Adj. p':>7s}")
     for r in table:
-        print(f"{r['city']:9s} {r['configuration']:13s} {r['macro_f1']:8.4f} {r['mae']:7.4f} {r['moran_i']:+8.4f} "
-              f"{r['p_holm']:7.4f}")
+        print(f"{r['city']:9s} {r['configuration']:13s} {r['macro_f1_mean']:11.4f} ± {r['macro_f1_sd']:.4f} "
+              f"{r['mae_m_mean']:9.4f} ± {r['mae_m_sd']:.4f} {r['moran_i']:+8.4f} {r['p_holm']:7.4f}")
     print()
     print(f"Moran's I of the absolute error, k = {K_MAIN} nearest neighbours ({N_PERM} permutations, one-sided, "
           "Holm over the 12 mode x city tests):")

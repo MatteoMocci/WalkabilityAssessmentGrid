@@ -1,13 +1,13 @@
-city,configuration,model,n,macro_f1,mae,moran_i,p_holm
-Cagliari,Street View,vgg16,1537,0.5456,0.4437,-0.002,0.5854
-Cagliari,Aerial,swin_base,1537,0.4889,0.5088,0.0297,0.099
-Cagliari,Late fusion,vgg16,1537,0.532,0.4645,0.0056,0.5854
-Cagliari,Dual encoder,swin_base,1537,0.5565,0.4301,0.0216,0.2154
-Sassari,Street View,vgg16,1360,0.5847,0.4257,0.0271,0.1584
-Sassari,Aerial,swin_base,1360,0.537,0.4897,0.053,0.0012
-Sassari,Late fusion,vgg16,1360,0.5885,0.4213,0.0206,0.2154
-Sassari,Dual encoder,swin_base,1360,0.5965,0.4096,0.0136,0.3858
-Alghero,Street View,vgg16,1513,0.6081,0.4104,0.0214,0.2154
-Alghero,Aerial,swin_base,1513,0.5231,0.5182,0.0254,0.1656
-Alghero,Late fusion,vgg16,1513,0.5853,0.4342,0.0235,0.2107
-Alghero,Dual encoder,swin_base,1513,0.6013,0.423,0.028,0.129
+city,configuration,model,n_folds,macro_f1_mean,macro_f1_sd,mae_m_mean,mae_m_sd,moran_i,p_holm
+Cagliari,Street View,vgg16,10,0.5337,0.0424,0.5029,0.0394,-0.002,0.5854
+Cagliari,Aerial,swin_base,10,0.4682,0.0847,0.5594,0.0532,0.0297,0.099
+Cagliari,Late fusion,vgg16,10,0.5207,0.0664,0.5226,0.0671,0.0056,0.5854
+Cagliari,Dual encoder,swin_base,10,0.5437,0.0587,0.4894,0.0584,0.0216,0.2154
+Sassari,Street View,vgg16,10,0.5536,0.0584,0.472,0.0692,0.0271,0.1584
+Sassari,Aerial,swin_base,10,0.5114,0.082,0.5225,0.0882,0.053,0.0012
+Sassari,Late fusion,vgg16,10,0.5506,0.0763,0.4764,0.0897,0.0206,0.2154
+Sassari,Dual encoder,swin_base,10,0.5618,0.0689,0.4748,0.0786,0.0136,0.3858
+Alghero,Street View,vgg16,10,0.5667,0.0731,0.4505,0.0867,0.0214,0.2154
+Alghero,Aerial,swin_base,10,0.4956,0.0678,0.5458,0.0918,0.0254,0.1656
+Alghero,Late fusion,vgg16,10,0.5525,0.0627,0.4732,0.0674,0.0235,0.2107
+Alghero,Dual encoder,swin_base,10,0.549,0.0762,0.465,0.0774,0.028,0.129
