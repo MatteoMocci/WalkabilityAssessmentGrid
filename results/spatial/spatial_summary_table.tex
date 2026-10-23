@@ -1,0 +1,25 @@
+\begin{table}
+\centering
+\caption{Predictive performance and spatial autocorrelation of the errors of the best model of each configuration, per city. Macro-F1 and MAE (mean absolute ordinal error) over the city's out-of-fold predictions; Moran's $I$ of the absolute error with 8 nearest neighbours (row-standardised), one-sided permutation test (9,999 permutations), $p$ Holm-adjusted over the 12 configuration $\times$ city tests.}
+\label{tab:spatial_errors}
+\begin{tabular}{llcccc}
+\toprule
+City & Configuration & Macro-F1 & MAE & Moran's $I$ & Adjusted $p$ \\
+\midrule
+\multirow{4}{*}{Cagliari} & Street View & 0.5456 & 0.4437 & $-$0.0020 & .5854 \\
+ & Aerial & 0.4889 & 0.5088 & 0.0297 & .0990 \\
+ & Late fusion & 0.5320 & 0.4645 & 0.0056 & .5854 \\
+ & Dual encoder & 0.5565 & 0.4301 & 0.0216 & .2154 \\
+\midrule
+\multirow{4}{*}{Sassari} & Street View & 0.5847 & 0.4257 & 0.0271 & .1584 \\
+ & Aerial & 0.5370 & 0.4897 & 0.0530 & .0012 \\
+ & Late fusion & 0.5885 & 0.4213 & 0.0206 & .2154 \\
+ & Dual encoder & 0.5965 & 0.4096 & 0.0136 & .3858 \\
+\midrule
+\multirow{4}{*}{Alghero} & Street View & 0.6081 & 0.4104 & 0.0214 & .2154 \\
+ & Aerial & 0.5231 & 0.5182 & 0.0254 & .1656 \\
+ & Late fusion & 0.5853 & 0.4342 & 0.0235 & .2107 \\
+ & Dual encoder & 0.6013 & 0.4230 & 0.0280 & .1290 \\
+\bottomrule
+\end{tabular}
+\end{table}

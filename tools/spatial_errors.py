@@ -16,7 +16,8 @@ Exploratory, post-hoc analysis (not in the manuscript).
 
 Usage (from the repository root):
     python tools/spatial_errors.py [--grid results/cls_grid] [--no-maps]
-Outputs (results/spatial/): spatial_errors_points.csv (per point and mode), spatial_moran.csv,
+Outputs (results/spatial/): spatial_summary_table.csv/.tex (macro-F1, MAE, Moran's I, adjusted p per city
+    and configuration, all from the same predictions), spatial_errors_points.csv (per point and mode), spatial_moran.csv,
     spatial_error_map.png/.pdf, spatial_error_map_caption.txt
 The map needs shapely and requests (OpenStreetMap download on the first run).
 """
@@ -30,6 +31,7 @@ from scipy import sparse
 from scipy.spatial import cKDTree
 
 from density_sensitivity import boosted_predictions  # boosts tuned on each fold's validation predictions
+from metrics_utils import classification_metrics  # noqa: E402  (repo root added to sys.path by density_sensitivity)
 
 GRID = os.path.join("results", "cls_grid")
 OUT = os.path.join("results", "spatial")
@@ -282,6 +284,50 @@ def error_map(by_mode, path, width_in=7.2):
     plt.close(fig)
 
 
+def summary_table(by_mode, results, path):
+    """Predictive performance and spatial autocorrelation per city and configuration, from the same out-of-fold
+    predictions: macro-F1 and MAE over the city's points (pooled over the 10 test folds), Moran's I of the absolute
+    error with k = K_MAIN and its Holm-adjusted p (12 tests). Writes <path>.csv and <path>.tex."""
+    titles = {"street": "Street View", "aerial": "Aerial", "late": "Late fusion", "dual": "Dual encoder"}
+    moran_main = {(r["mode"], r["city"]): r for r in results if r["k"] == K_MAIN}
+    rows = []
+    for city in CITIES:
+        for view, pts in by_mode.items():
+            cp = [p for p in pts if p[1] == city]
+            y, pred, e = (np.array([p[j] for p in cp]) for j in (4, 5, 6))
+            met = classification_metrics(pred, y, 3)
+            assert abs(met["mean_absolute_error"] - e.mean()) < 1e-12  # MAE = mean of the mapped errors
+            m = moran_main[(view, city)]
+            rows.append({"city": city, "configuration": titles[view], "model": m["model"], "n": len(cp),
+                         "macro_f1": round(met["f1"], 4), "mae": round(met["mean_absolute_error"], 4),
+                         "moran_i": m["moran_i"], "p_holm": m["p_holm"]})
+    with open(f"{path}.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+    p_fmt = lambda p: "<.001" if p < 0.001 else f"{p:.4f}".lstrip("0")  # noqa: E731
+    body = []
+    for i, r in enumerate(rows):
+        city = rf"\multirow{{4}}{{*}}{{{r['city']}}}" if i % 4 == 0 else ""
+        body.append(f"{city} & {r['configuration']} & {r['macro_f1']:.4f} & {r['mae']:.4f} & "
+                    f"{r['moran_i']:.4f}".replace("-", "$-$") + f" & {p_fmt(r['p_holm'])} \\\\")
+        if i % 4 == 3 and i < len(rows) - 1:
+            body.append(r"\midrule")
+    tex = "\n".join([
+        r"\begin{table}", r"\centering",
+        r"\caption{Predictive performance and spatial autocorrelation of the errors of the best model of each "
+        r"configuration, per city. Macro-F1 and MAE (mean absolute ordinal error) over the city's out-of-fold "
+        rf"predictions; Moran's $I$ of the absolute error with {K_MAIN} nearest neighbours (row-standardised), "
+        rf"one-sided permutation test ({N_PERM:,} permutations), $p$ Holm-adjusted over the 12 configuration "
+        r"$\times$ city tests.}", r"\label{tab:spatial_errors}",
+        r"\begin{tabular}{llcccc}", r"\toprule",
+        r"City & Configuration & Macro-F1 & MAE & Moran's $I$ & Adjusted $p$ \\", r"\midrule",
+        *body, r"\bottomrule", r"\end{tabular}", r"\end{table}", ""])
+    with open(f"{path}.tex", "w", encoding="utf-8") as f:
+        f.write(tex)
+    return rows
+
+
 def caption(by_mode, path):
     """Caption text with the sample sizes and the error counts of every panel."""
     n = {c: sum(1 for p in next(iter(by_mode.values())) if p[1] == c) for c in CITIES}
@@ -337,6 +383,7 @@ def main():
             r["p_holm"] = round(adj, 4)
     for r in results:
         r["p_perm"] = round(r["p_perm"], 4)
+    table = summary_table(by_mode, results, os.path.join(OUT, "spatial_summary_table"))
     caption(by_mode, os.path.join(OUT, "spatial_error_map_caption.txt"))
     if not args.no_maps:
         error_map(by_mode, os.path.join(OUT, "spatial_error_map"))
@@ -348,6 +395,11 @@ def main():
         w = csv.DictWriter(f, fieldnames=list(results[0]))
         w.writeheader()
         w.writerows(results)
+    print(f"{'City':9s} {'Configuration':13s} {'Macro-F1':>8s} {'MAE':>7s} {'Moran I':>8s} {'Adj. p':>7s}")
+    for r in table:
+        print(f"{r['city']:9s} {r['configuration']:13s} {r['macro_f1']:8.4f} {r['mae']:7.4f} {r['moran_i']:+8.4f} "
+              f"{r['p_holm']:7.4f}")
+    print()
     print(f"Moran's I of the absolute error, k = {K_MAIN} nearest neighbours ({N_PERM} permutations, one-sided, "
           "Holm over the 12 mode x city tests):")
     for r in results:
