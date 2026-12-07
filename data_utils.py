@@ -3,6 +3,7 @@
 # data_utils.py
 import csv
 import glob
+import json
 import os
 import random
 from collections import defaultdict
@@ -359,6 +360,41 @@ def load_points(labels_csv: str, folds_csv: str):
     return points
 
 
+NO_RATERS = np.full((2, 2), -1, dtype=np.int64)  # dataset filler for points without rater identities
+
+
+def attach_raters(points, participants_csv: str) -> int:
+    """
+    Add each point's two individual ratings with the raters' identities (CrowdLayer).
+
+    participants_csv has one row per rater: user_id (the rater pair, 0..146), street_01..street_30
+    (ratings 1..5) and point_ids (JSON list of the 30 points, in the same order). Both raters of a
+    pair rate the same 30 points. Rater index = 2 * user_id + position of the row within its pair.
+
+    Sets p["raters"] = int64 [[rater, class], [rater, class]] with class 0..4, and checks the two
+    ratings against rater_lo / rater_hi from point_labels.csv. Returns the number of raters.
+    """
+    by_pair = defaultdict(list)
+    with open(participants_csv, newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            by_pair[int(r["user_id"])].append(r)
+    ratings = defaultdict(list)
+    for pair, rows in by_pair.items():
+        if len(rows) != 2:
+            raise SystemExit(f"{participants_csv}: rater pair {pair} has {len(rows)} rows, expected 2")
+        for pos, r in enumerate(rows):
+            ids = json.loads(r["point_ids"])
+            for j, pid in enumerate(ids, start=1):
+                ratings[pid].append((2 * pair + pos, int(r[f"street_{j:02d}"]) - 1))
+    for p in points:
+        got = ratings.get(p["point_id"], [])
+        if len(got) != 2 or sorted(c + 1 for _, c in got) != [p["rater_lo"], p["rater_hi"]]:
+            raise SystemExit(f"{p['point_id']}: ratings in {participants_csv} ({got}) do not match "
+                             f"point_labels.csv ({p['rater_lo']}, {p['rater_hi']})")
+        p["raters"] = np.array(got, dtype=np.int64)
+    return 2 * len(by_pair)
+
+
 def street_paths(street_dir: str, point_id: str):
     """Return the (front, back) Street View image paths of a point."""
     return (os.path.join(street_dir, f"{point_id}_front.png"),
@@ -395,7 +431,7 @@ class PointViewDataset(Dataset):
       street       the 4 native 90-degree Street View tiles [4, 3, H, W]
       aerial       the aerial patch as a single tile [1, 3, H, W]
       dual / late  (street tiles, aerial tile)
-    plus the point's targets and its index.
+    plus the point's targets, its index and its raters ([2, 2] rater index and class, -1 if not loaded).
 
     In training with aug_copies > 0 the dataset holds every original once plus
     aug_copies augmented versions (one article op drawn per tile, aerial included).
@@ -447,7 +483,8 @@ class PointViewDataset(Dataset):
         return (x,
                 torch.from_numpy(p["y_cum"]),
                 torch.from_numpy(p["y_soft"]),
-                i % len(self.points))
+                i % len(self.points),
+                torch.from_numpy(p.get("raters", NO_RATERS)))
 
 
 StreetTileDataset = PointViewDataset  # street view is the default

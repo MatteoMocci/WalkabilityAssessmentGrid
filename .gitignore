@@ -28,6 +28,7 @@ run_registry_full.json.tmp
 !folds.csv
 # images stay out of git (11 GB)
 views_output/
+views_output.zip
 # results: small files (metrics, predictions, summaries, logs, status) are tracked;
 # model weights (*.pt, ignored above) stay on the machine that trained them
 !results/**/*.csv

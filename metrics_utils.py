@@ -123,7 +123,7 @@ def cumulative_from_output(outputs: np.ndarray, head: str) -> np.ndarray:
     outputs = np.asarray(outputs, dtype=np.float64)
     if head == "ordinal":
         return 1.0 / (1.0 + np.exp(-outputs))
-    if head == "ce":
+    if head in ("ce", "crowd"):  # crowd: the base model's 5 logits (the crowd layer is training-only)
         z = outputs - outputs.max(axis=1, keepdims=True)
         p = np.exp(z)
         p /= p.sum(axis=1, keepdims=True)

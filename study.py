@@ -9,6 +9,7 @@
     python study.py classify                    # Swin, binned mean rating (3 and 4 levels) x 4 modalities, plain CE
     python study.py tune                        # hyperparameter search for 3-class Swin street, selected on macro-F1
     python study.py cls-grid                    # 3-class classifier, 6 backbones x 4 modalities, t15 recipe, boosts
+    python study.py crowd                       # Swin, 5-class soft-label CE vs CrowdLayer (VW+B), 4 modalities
     python study.py glmm                        # beta GLMM of the 3-class grid on macro-F1 (--metrics f1 accuracy ...)
     python study.py report                     # one comparison per experiment in results/report/ (no training)
 
@@ -497,6 +498,29 @@ def cls_grid(opts, extra):
     s.log(f"3-class grid finished: {out}/tables.md (with boosts), {out}/tables_argmax.md")
 
 
+CROWD_RECIPE = []  # training settings shared by both heads; [] = run_ordinal defaults (lr 5e-5, wd 0.01, 1 copy)
+
+
+def crowd(opts, extra):
+    """
+    5-class soft-label CE baseline vs CrowdLayer (VW+B on the individual raters), one backbone, four
+    modalities: street and aerial (weights saved for late fusion), then late fusion and dual encoder,
+    first for the baseline, then for the CrowdLayer. Ends with the comparison on argmax macro-F1.
+    """
+    out, m = opts.out_dir, opts.model
+    s = Study(out, "crowd")
+    s.log(f"CrowdLayer study start: model={m} recipe={' '.join(CROWD_RECIPE) or 'defaults'} "
+          f"extra args: {' '.join(extra)}")
+    for head in ("ce", "crowd"):
+        for view in ("street", "aerial", "late", "dual"):
+            args = ["--head", head, "--view", view, "--model", m, "--out-dir", out, *CROWD_RECIPE]
+            if view in ("street", "aerial"):
+                args.append("--save-weights")
+            s.train(f"{head} {view}", [*args, *extra])
+    s.tool("compare_crowd.py", out, "--model", m)
+    s.log(f"CrowdLayer study finished: {out}/comparison.txt")
+
+
 GLMM_METRICS = ["f1", "accuracy", "qwk", "recall", "amae"]  # amae = macro-averaged MAE (MAE^M)
 
 
@@ -582,6 +606,10 @@ def main():
     p.add_argument("--backbones", nargs="+", default=BACKBONES, choices=BACKBONES)
     p.add_argument("--out-dir", default=os.path.join("results", "cls_grid"))
     p.set_defaults(func=cls_grid)
+    p = sub.add_parser("crowd", help="5-class soft-label CE vs CrowdLayer (VW+B), 4 modalities, argmax macro-F1")
+    p.add_argument("--model", default="swin_base")
+    p.add_argument("--out-dir", default=os.path.join("results", "crowd"))
+    p.set_defaults(func=crowd)
     p = sub.add_parser("glmm", help="beta GLMM of the 3-class grid: Holm modality contrasts + forest plot")
     p.add_argument("--metrics", nargs="+", default=["f1"], choices=GLMM_METRICS)
     p.add_argument("--grid", default=os.path.join("results", "cls_grid"))

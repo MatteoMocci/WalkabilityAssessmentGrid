@@ -9,6 +9,8 @@ For each of the 10 spatial folds k (folds.csv):
 Heads:
   ordinal : Linear(..., 4), loss = mean_k BCEWithLogits(z_k, y_k) on soft cumulative targets
   ce      : Linear(..., 5), loss = CE against the raters' soft class distribution
+  crowd   : Linear(..., 5) + CrowdLayer VW+B per rater (crowd_layer.py), loss = mean CE of the two raters;
+            evaluated like ce on the base softmax
 
 Outputs (results/<run>/): fold_<k>_preds.csv, fold_<k>_metrics.json, summary.csv
 Re-running skips folds whose metrics file exists (use --overwrite to redo).
@@ -42,8 +44,9 @@ from torch.utils.data import DataLoader
 from tqdm import tqdm
 from tqdm.contrib.logging import logging_redirect_tqdm
 
-from data_utils import (VIEWS_WITH_AERIAL, VIEWS_WITH_STREET, PointViewDataset, aerial_index, has_street_images,
-                        load_points, seed_worker)
+from crowd_layer import CrowdLayerVWB, CrowdLoss
+from data_utils import (VIEWS_WITH_AERIAL, VIEWS_WITH_STREET, PointViewDataset, aerial_index, attach_raters,
+                        has_street_images, load_points, seed_worker)
 from dual_encoder import FusionModel, TileMeanModel
 from logging_utils import get_logger
 from losses import get_criterion
@@ -82,10 +85,17 @@ def is_transformer(model_name: str) -> bool:
     return any(h in model_name.lower() for h in TRANSFORMER_HINTS)
 
 
-def make_optimizer(model, model_name: str, schedule: str = "constant", lr=None, wd=None):
+def crowd_group(model, crowd_lr: float):
+    """Optimizer group of the CrowdLayer (--head crowd): its own lr, no weight decay (decay would pull w to 0)."""
+    return [{"params": list(model.crowd.parameters()), "lr": crowd_lr, "weight_decay": 0.0, "crowd": True}] \
+        if hasattr(model, "crowd") else []
+
+
+def make_optimizer(model, model_name: str, schedule: str = "constant", lr=None, wd=None, crowd_lr=None):
     """
     constant: AdamW for transformers, SGD with momentum for CNNs (settings of the previous study);
-              lr overrides the default learning rate.
+              lr overrides the default learning rate. A CrowdLayer (model.crowd) gets its own group
+              at crowd_lr without weight decay.
     article:  AdamW with layer-wise lr decay over the backbone (top layer x1, each layer below x0.9),
               no weight decay on norms/biases; the tile head trains at the full lr.
     """
@@ -99,9 +109,13 @@ def make_optimizer(model, model_name: str, schedule: str = "constant", lr=None, 
         for g in groups:
             g["lr"] = ART_LR * g.get("lr_scale", 1.0)
         return optim.AdamW(groups, lr=ART_LR)
+    params = model.parameters()
+    if hasattr(model, "crowd"):
+        crowd = set(model.crowd.parameters())
+        params = [{"params": [p for p in model.parameters() if p not in crowd]}] + crowd_group(model, crowd_lr)
     if is_transformer(model_name):
-        return optim.AdamW(model.parameters(), lr=lr or TF_LR, weight_decay=TF_WD if wd is None else wd)
-    return optim.SGD(model.parameters(), lr=lr or CNN_LR, momentum=CNN_MOMENTUM,
+        return optim.AdamW(params, lr=lr or TF_LR, weight_decay=TF_WD if wd is None else wd)
+    return optim.SGD(params, lr=lr or CNN_LR, momentum=CNN_MOMENTUM,
                      weight_decay=CNN_WD if wd is None else wd)
 
 
@@ -166,12 +180,13 @@ def run_epoch(model, loader, criterion, head, device, optimizer=None, scaler=Non
     total_batches = len(loader) if limit is None else min(limit, len(loader))
     bar = tqdm(total=total_batches, desc=desc, unit="batch", leave=False, dynamic_ncols=True)
     with torch.set_grad_enabled(train):
-        for b, (x, y_cum, y_soft, idx) in enumerate(loader, start=1):
+        for b, (x, y_cum, y_soft, idx, raters) in enumerate(loader, start=1):
             if limit is not None and b > limit:
                 break
             # single view: tiles [B, T, 3, H, W]; fused views: (street tiles, aerial tile)
             inputs = [t.to(device, non_blocking=True) for t in (x if isinstance(x, (list, tuple)) else [x])]
-            target = y_cum if head in ("ordinal", "cls_ord") else (y_soft.argmax(dim=1) if head == "cls" else y_soft)
+            target = (y_cum if head in ("ordinal", "cls_ord") else raters if head == "crowd"
+                      else y_soft.argmax(dim=1) if head == "cls" else y_soft)
             target = target.to(device, non_blocking=True)
             with torch.autocast(device_type=device.type, enabled=use_amp):
                 out = model(*inputs)
@@ -209,7 +224,7 @@ def evaluate_outputs(outputs, points, head, thresholds=None):
     """
     Compute metrics for one head's outputs. Discrete metrics use the 0.5 rule; with
     thresholds (tuned on validation), the same discrete metrics are added as tuned_*.
-    For the CE baseline, the native argmax decision is added as argmax_* (reference).
+    For the CE baseline and the CrowdLayer, the native argmax decision is added as argmax_*.
     """
     cum = cumulative_from_output(outputs, head)
     lo = np.array([p["rater_lo"] for p in points])
@@ -218,7 +233,7 @@ def evaluate_outputs(outputs, points, head, thresholds=None):
     if thresholds is not None:
         tuned = ordinal_metrics(cum, lo, hi, pred_override=decode_thresholds(cum, thresholds))
         metrics.update({f"tuned_{k}": tuned[k] for k in DISCRETE_KEYS})
-    if head == "ce":
+    if head in ("ce", "crowd"):
         argmax = ordinal_metrics(cum, lo, hi, pred_override=outputs.argmax(axis=1) + 1)
         metrics.update({f"argmax_{k}": argmax[k] for k in DISCRETE_KEYS})
     return cum, metrics
@@ -332,7 +347,9 @@ def build_model(args, k, out_dim, logger):
             raise SystemExit(f"late fusion needs the trained {view}-only model of fold {k}: {path} is missing "
                              f"(run the {view} view with --save-weights)")
         single = TileMeanModel(backbone()[0], out_dim)
-        single.load_state_dict(torch.load(path, map_location="cpu"))
+        state = torch.load(path, map_location="cpu")
+        # a CrowdLayer run also saved its rater layer (crowd.*): only the encoder is reused
+        single.load_state_dict({n: t for n, t in state.items() if not n.startswith("crowd.")})
         encoders.append(single.ex)
         logger.info(f"[fold {k}] late fusion: {view} encoder from {path}")
     return FusionModel(*encoders, out_dim), f"trained {args.street_run} + {args.aerial_run}"
@@ -354,9 +371,12 @@ def train_fold(k, points, args, device, logger, run_dir, aerial_paths=None):
 
     seed = args.seed + k
     seed_everything(seed)
-    out_dim = 4 if args.head == "ordinal" else (5 if args.head == "ce" else
+    out_dim = 4 if args.head == "ordinal" else (5 if args.head in ("ce", "crowd") else
                                                 (args.levels - 1 if args.run_head == "cls_ord" else args.levels))
     model, weights = build_model(args, k, out_dim, logger)
+    if args.head == "crowd":
+        # submodule of the model: moved to the device and included in the best-epoch snapshot
+        model.crowd = CrowdLayerVWB(args.n_raters, out_dim)
     if args.head_type == "coral" and args.coral_init == "prior":
         # CORAL thresholds differ only by their biases: start them at the training fold's
         # threshold rates, logit P(Y > k), so their spacing need not be learned at a small lr
@@ -387,6 +407,8 @@ def train_fold(k, points, args, device, logger, run_dir, aerial_paths=None):
                                    device=device)
             logger.info(f"[fold {k}] class weights " + " ".join(f"{w:.2f}" for w in class_w.tolist()))
         criterion = torch.nn.CrossEntropyLoss(weight=class_w, label_smoothing=args.label_smoothing)
+    elif args.head == "crowd":
+        criterion = CrowdLoss(model.crowd)  # also the validation loss used for model selection
     else:
         criterion = get_criterion("ORDINAL" if args.head == "ordinal" else "SOFT_CE", num_classes=5)
     scaler = torch.amp.GradScaler("cuda") if (device.type == "cuda" and not args.no_amp) else None
@@ -401,12 +423,14 @@ def train_fold(k, points, args, device, logger, run_dir, aerial_paths=None):
         for p in list(model.st_ex.parameters()) + list(model.sa_ex.parameters()):
             p.requires_grad_(False)
         model.freeze_encoders = True  # encoders stay in eval mode: no BatchNorm updates, no dropout
-        phases = [("fusion_head", lambda: optim.AdamW(model.head.parameters(), lr=args.head_lr,
-                                                      weight_decay=wd), None, None)]
+        phases = [("fusion_head", lambda: optim.AdamW([{"params": list(model.head.parameters())}]
+                                                      + crowd_group(model, args.head_lr),
+                                                      lr=args.head_lr, weight_decay=wd), None, None)]
     elif args.finetune == "full":
         if args.schedule == "article" and args.view != "street":
             raise SystemExit("--schedule article is implemented for the street view only")
-        optimizer = make_optimizer(model, args.model, args.schedule, args.lr, args.weight_decay)
+        optimizer = make_optimizer(model, args.model, args.schedule, args.lr, args.weight_decay,
+                                   crowd_lr=args.head_lr)
         scheduler, clip = None, None
         if args.schedule == "cosine":
             # same optimizer, learning rate with 10% linear warmup then cosine decay to 0 over --epochs
@@ -447,7 +471,7 @@ def train_fold(k, points, args, device, logger, run_dir, aerial_paths=None):
         optimizer = make_opt()
         n_train = sum(p.numel() for g in optimizer.param_groups for p in g["params"])
         logger.info(f"[fold {k}] phase={phase} trainable params={n_train:,} "
-                    f"lr={max(g['lr'] for g in optimizer.param_groups):g}")
+                    f"lr={max(g['lr'] for g in optimizer.param_groups if not g.get('crowd')):g}")
         bad = 0
         ep_bar = tqdm(total=args.epochs, desc=f"fold {k} {phase} epochs", unit="ep", leave=False, dynamic_ncols=True)
         for ep in range(1, args.epochs + 1):
@@ -455,7 +479,7 @@ def train_fold(k, points, args, device, logger, run_dir, aerial_paths=None):
             tr_loss, _, _ = run_epoch(model, tr_ld, criterion, args.run_head, device, optimizer, scaler,
                                       limit=args.limit_batches, desc=f"{phase} epoch {ep} train",
                                       scheduler=scheduler, clip=clip)
-            lr_now = max(g["lr"] for g in optimizer.param_groups)
+            lr_now = max(g["lr"] for g in optimizer.param_groups if not g.get("crowd"))  # model lr, not the CrowdLayer's
             vl_loss, vl_out, vl_idx = run_epoch(model, vl_ld, criterion, args.run_head, device,
                                                 limit=args.limit_batches, desc=f"{phase} epoch {ep} val")
             vs = validation_scores(vl_out, vl_idx, val, args.run_head)
@@ -587,9 +611,13 @@ def main():
     3) Write the per-run summary.
     """
     ap = argparse.ArgumentParser(description="Ordinal walkability: street-only, ordinal vs CE head")
-    ap.add_argument("--head", choices=["ordinal", "ce", "cls"], required=True,
+    ap.add_argument("--head", choices=["ordinal", "ce", "cls", "crowd"], required=True,
                     help="ordinal: 4 cumulative outputs, soft targets; ce: 5 classes, soft targets; "
-                         "cls: image classification of the binned mean rating (see --levels), cross-entropy")
+                         "cls: image classification of the binned mean rating (see --levels), cross-entropy; "
+                         "crowd: 5 classes trained on the individual ratings through a per-rater CrowdLayer "
+                         "(VW+B, lr --head-lr, no weight decay); evaluated like ce, without the crowd layer")
+    ap.add_argument("--participants", default="walkability_by_participant.csv",
+                    help="--head crowd: per-rater ratings (not published; one row per rater)")
     ap.add_argument("--cls-head", choices=["softmax", "ordinal"], default="softmax",
                     help="--head cls: K-way softmax with cross-entropy, or K-1 cumulative outputs with BCE "
                          "(same binned labels)")
@@ -658,6 +686,8 @@ def main():
 
     if args.head_type == "coral" and (args.head != "ordinal" or args.view not in ("street", "aerial")):
         raise SystemExit("--head-type coral is for the ordinal head of single-view models")
+    if args.head == "crowd" and (args.finetune != "full" or args.schedule == "article"):
+        raise SystemExit("--head crowd is implemented for full fine-tuning without --schedule article")
     args.run_head = "cls_ord" if (args.head == "cls" and args.cls_head == "ordinal") else args.head
     if args.run_head == "cls_ord" and (args.class_weights != "none" or args.label_smoothing):
         raise SystemExit("--cls-head ordinal does not use --class-weights / --label-smoothing")
@@ -677,6 +707,9 @@ def main():
 
     device = pick_device(args.device)
     points = load_points(args.labels, args.folds_csv)
+    if args.head == "crowd":
+        args.n_raters = attach_raters(points, args.participants)
+        logger.info(f"CrowdLayer: {args.n_raters} raters from {args.participants}, layer lr={args.head_lr:g}")
     if args.head == "cls":
         # one hard label per point: the bin of the mean rating; one-hot targets make the soft-label CE plain CE
         for p in points:
